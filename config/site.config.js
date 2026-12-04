@@ -216,8 +216,8 @@ export const SITE_CONFIG = {
       title: "Forming Incense & Sculptural Dhoop",
       subtitle: "Slow Curing for an Even, Quiet Burn",
       desc: "The botanical dough is formed into slender incense sticks and coreless dhoop cones, then cured in small batches so each piece burns with a steady, understated wisp of smoke.",
-      image: "/images/products/punarva-dhoop-cones-ceramic-dish.webp",
-      imageFallback: "/images/products/punarva-dhoop-cones-ceramic-dish.jpg",
+      image: "/images/editorial/punarva-dhoop-cones-ceramic-dish.webp",
+      imageFallback: "/images/editorial/punarva-dhoop-cones-ceramic-dish.jpg",
       imageWidth: 1200,
       imageHeight: 896,
       imageAlt:
@@ -229,8 +229,8 @@ export const SITE_CONFIG = {
       title: "Minimalist Packaging & Renewal",
       subtitle: "Unbleached Paper Cylinders & Community Stewardship",
       desc: "Finished pieces are housed in recyclable paper tubes and botanical cartons. Where formal operating partnerships are established with temples, a portion of finished incense is returned for sanctum use.",
-      image: "/images/products/punarva-incense-marigold-vetiver-tube.webp",
-      imageFallback: "/images/products/punarva-incense-marigold-vetiver-tube.jpg",
+      image: "/images/editorial/punarva-incense-marigold-vetiver-tube.webp",
+      imageFallback: "/images/editorial/punarva-incense-marigold-vetiver-tube.jpg",
       imageWidth: 1200,
       imageHeight: 896,
       imageAlt:

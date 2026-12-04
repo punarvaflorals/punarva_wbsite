@@ -187,8 +187,8 @@
           "md:col-span-2 bg-cream/40 border border-charcoal/10 grid grid-cols-1 md:grid-cols-12 overflow-hidden";
         preview.innerHTML =
           '<div class="md:col-span-5 editorial-img-wrap aspect-[4/3] md:aspect-auto bg-cream">' +
-          '<picture><source srcset="/images/products/punarva-dhoop-cones-ceramic-dish.webp" type="image/webp" />' +
-          '<img src="/images/products/punarva-dhoop-cones-ceramic-dish.jpg" alt="PUNARVA Botanical Dhoop visual preview" width="1200" height="896" loading="lazy" decoding="async" class="w-full h-full object-cover" /></picture>' +
+          '<picture><source srcset="/images/editorial/punarva-dhoop-cones-ceramic-dish.webp" type="image/webp" />' +
+          '<img src="/images/editorial/punarva-dhoop-cones-ceramic-dish.jpg" alt="PUNARVA Botanical Dhoop visual preview" width="1200" height="896" loading="lazy" decoding="async" class="w-full h-full object-cover" /></picture>' +
           "</div>" +
           '<div class="md:col-span-7 p-8 sm:p-10 flex flex-col justify-between">' +
           "<div>" +
