@@ -176,38 +176,9 @@
         (p) => activeCategoryFilter === "All" || p.collection === activeCategoryFilter
       );
       if (countLabel) {
-        countLabel.textContent =
-          filtered.length > 0
-            ? `Showing ${filtered.length} Product Edition${filtered.length === 1 ? "" : "s"}`
-            : "Botanical Dhoop — Upcoming Expression";
-      }
-      if (filtered.length === 0) {
-        const preview = document.createElement("article");
-        preview.className =
-          "md:col-span-2 bg-cream/40 border border-charcoal/10 grid grid-cols-1 md:grid-cols-12 overflow-hidden";
-        preview.innerHTML =
-          '<div class="md:col-span-5 editorial-img-wrap aspect-[4/3] md:aspect-auto bg-cream">' +
-          '<picture><source srcset="/images/editorial/punarva-dhoop-cones-ceramic-dish.webp" type="image/webp" />' +
-          '<img src="/images/editorial/punarva-dhoop-cones-ceramic-dish.jpg" alt="PUNARVA Botanical Dhoop visual preview" width="1200" height="896" loading="lazy" decoding="async" class="w-full h-full object-cover" /></picture>' +
-          "</div>" +
-          '<div class="md:col-span-7 p-8 sm:p-10 flex flex-col justify-between">' +
-          "<div>" +
-          '<span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Upcoming Expression · Visual Preview</span>' +
-          '<h2 class="font-serif text-3xl text-charcoal mt-2">PUNARVA Botanical Dhoop</h2>' +
-          '<p class="mt-3 text-sm text-charcoal/85 font-light leading-relaxed">' +
-          "Our coreless botanical dhoop collection is currently in development and not yet listed for ordering. Our active product listings feature our 20-stick Floral Incense Sticks (Earth Edition and Ivory Edition)." +
-          "</p>" +
-          "</div>" +
-          '<div class="mt-6 pt-4 border-t border-charcoal/10 flex flex-wrap gap-3">' +
-          '<button type="button" data-cat-btn-reset="Incense" class="px-5 py-3 bg-forest text-ivory text-[10px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">View Floral Incense Sticks</button>' +
-          '<a href="/contact" class="px-5 py-3 border border-forest text-forest text-[10px] uppercase tracking-nav hover:bg-forest hover:text-ivory transition-colors">Enquire About Upcoming Dhoop</a>' +
-          "</div>" +
-          "</div>";
-        catGrid.appendChild(preview);
-        const resetFilterBtn = preview.querySelector("[data-cat-btn-reset]");
-        if (resetFilterBtn) {
-          resetFilterBtn.addEventListener("click", () => setCategoryFilter("Incense"));
-        }
+        countLabel.textContent = `Showing ${filtered.length} Product Edition${
+          filtered.length === 1 ? "" : "s"
+        }`;
       }
       filtered.forEach((prod) => {
         const card = document.createElement("article");
@@ -960,16 +931,16 @@
         id: "floral-incense-ivory-box",
       },
       dusk: {
-        tag: "Recommended Ritual · PUNARVA Incense",
-        title: "PUNARVA Floral Incense Sticks — Earth Edition",
-        desc: "Suited for grounded evening rituals and quiet contemplation. Crafted from recycled temple flowers in our earth-toned 20-stick box.",
-        id: "floral-incense-earth-box",
+        tag: "Recommended Ritual · PUNARVA Dhoop",
+        title: "PUNARVA Sandalwood Dhoop Cones — Earth Edition",
+        desc: "Crafted for evening grounding. Twelve sandalwood botanical dhoop cones made from recycled temple flowers in our earth-toned box.",
+        id: "sandalwood-dhoop-earth-box",
       },
       sanctuary: {
-        tag: "Recommended Ritual · PUNARVA Incense",
-        title: "PUNARVA Floral Incense Sticks — Ivory Edition",
-        desc: "Designed for reading, study, and calm indoor spaces—honouring sacred floral origins with unhurried fragrance.",
-        id: "floral-incense-ivory-box",
+        tag: "Recommended Ritual · PUNARVA Dhoop",
+        title: "PUNARVA Sandalwood Dhoop Cones — Ivory Edition",
+        desc: "Warm sandalwood and temple floral undertones suited for reading, quiet reflection, and calm indoor spaces.",
+        id: "sandalwood-dhoop-ivory-box",
       },
     };
 

@@ -68,9 +68,9 @@ export const SITE_CONFIG = {
     },
   },
 
-  // Product catalogue: strictly limited to PUNARVA's 2 verified product editions.
-  // Missing details (final price, exact net weight, full ingredient list, scent notes)
-  // are clearly marked as pending until confirmed.
+  // Product catalogue: 4 verified PUNARVA product editions (2 Incense Sticks, 2 Dhoop Cones).
+  // Missing details (final price, exact net weight, full ingredient breakdown) are clearly
+  // marked as pending until confirmed.
   products: [
     {
       id: "floral-incense-earth-box",
@@ -84,7 +84,7 @@ export const SITE_CONFIG = {
       price: null, // Price not yet confirmed — set numeric INR value when confirmed
       priceCurrency: "INR",
       weight: "20 sticks (Net weight to be confirmed)",
-      notes: "To be confirmed (Botanical floral blend)",
+      notes: "Floral botanical blend (detailed notes to be confirmed)",
       ingredients:
         "Recycled temple flowers, natural botanical binders (complete ingredient list to be confirmed)",
       availability: "Demo Preview · Price Pending",
@@ -109,7 +109,7 @@ export const SITE_CONFIG = {
       price: null,
       priceCurrency: "INR",
       weight: "20 sticks (Net weight to be confirmed)",
-      notes: "To be confirmed (Botanical floral blend)",
+      notes: "Floral botanical blend (detailed notes to be confirmed)",
       ingredients:
         "Recycled temple flowers, natural botanical binders (complete ingredient list to be confirmed)",
       availability: "Demo Preview · Price Pending",
@@ -121,6 +121,56 @@ export const SITE_CONFIG = {
         "PUNARVA Floral Incense Sticks Ivory Edition — ivory and gold botanical box with 20 natural floral incense sticks and dried marigold flowers",
       description:
         "Premium natural floral incense sticks made from recycled post-ritual temple flowers in Mysuru, housed in PUNARVA's minimalist ivory and gold 20-stick box.",
+    },
+    {
+      id: "sandalwood-dhoop-earth-box",
+      slug: "punarva-sandalwood-dhoop-cones-earth-edition",
+      collection: "Dhoop",
+      collectionTitle: "PUNARVA Dhoop",
+      name: "PUNARVA Sandalwood Dhoop Cones — Earth Edition",
+      seoTitle: "PUNARVA Sandalwood Dhoop Cones — Earth Edition (12 Cones) | Botanical Dhoop",
+      seoDescription:
+        "Sandalwood botanical dhoop cones (12 cones) made from recycled post-ritual temple flowers in Mysuru, presented in PUNARVA's earth-toned archival box.",
+      price: null,
+      priceCurrency: "INR",
+      weight: "12 Cones (Net weight to be confirmed)",
+      notes: "Sandalwood & Botanical Floral Undertones",
+      ingredients:
+        "Recycled temple flowers, sandalwood aromatics, natural botanical binders (complete ingredient list to be confirmed)",
+      availability: "Demo Preview · Price Pending",
+      image: "/images/products/punarva-sandalwood-dhoop-cones-brown-box.webp",
+      imageFallback: "/images/products/punarva-sandalwood-dhoop-cones-brown-box.jpg",
+      imageWidth: 1200,
+      imageHeight: 1502,
+      imageAlt:
+        "PUNARVA Sandalwood Dhoop Cones Earth Edition — dark brown and gold box of 12 botanical dhoop cones made from recycled temple flowers with sandalwood and marigold petals",
+      description:
+        "Sandalwood botanical dhoop cones crafted from recycled post-ritual temple flowers in Mysuru, packaged as 12 coreless cones in our earth-toned edition.",
+    },
+    {
+      id: "sandalwood-dhoop-ivory-box",
+      slug: "punarva-sandalwood-dhoop-cones-ivory-edition",
+      collection: "Dhoop",
+      collectionTitle: "PUNARVA Dhoop",
+      name: "PUNARVA Sandalwood Dhoop Cones — Ivory Edition",
+      seoTitle: "PUNARVA Sandalwood Dhoop Cones — Ivory Edition (12 Cones) | Botanical Dhoop",
+      seoDescription:
+        "Sandalwood botanical dhoop cones (12 cones) crafted from recycled temple flowers in Mysuru, presented in PUNARVA's minimalist ivory and gold box.",
+      price: null,
+      priceCurrency: "INR",
+      weight: "12 Cones (Net weight to be confirmed)",
+      notes: "Sandalwood & Botanical Floral Undertones",
+      ingredients:
+        "Recycled temple flowers, sandalwood aromatics, natural botanical binders (complete ingredient list to be confirmed)",
+      availability: "Demo Preview · Price Pending",
+      image: "/images/products/punarva-sandalwood-dhoop-cones-ivory-box.webp",
+      imageFallback: "/images/products/punarva-sandalwood-dhoop-cones-ivory-box.jpg",
+      imageWidth: 1200,
+      imageHeight: 1502,
+      imageAlt:
+        "PUNARVA Sandalwood Dhoop Cones Ivory Edition — ivory and gold box of 12 botanical dhoop cones made from recycled temple flowers with sandalwood and marigold petals",
+      description:
+        "Sandalwood botanical dhoop cones crafted from recycled post-ritual temple flowers in Mysuru, packaged as 12 coreless cones in our ivory and gold edition.",
     },
   ],
 
