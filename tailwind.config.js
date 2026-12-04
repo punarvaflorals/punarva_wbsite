@@ -3,6 +3,8 @@ export default {
   content: [
     "./src/**/*.{html,js}",
     "./config/**/*.js",
+    "./lib/**/*.js",
+    "./vite.config.js",
   ],
   theme: {
     extend: {
