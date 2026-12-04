@@ -13,7 +13,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
       <span class="hidden sm:inline-block text-gold/90">Mysuru, Karnataka</span>
       <p id="announcement-text" class="text-center mx-auto truncate">
-        Sacred Temple Botanicals · Small-Batch Botanical Incense &amp; Dhoop Crafted in Mysuru
+        Sacred Origins. Renewed Purpose. · Botanical Incense &amp; Dhoop Crafted in Mysuru
       </p>
       <div class="flex items-center gap-4 shrink-0">
         <button id="open-config-top-btn" type="button" class="text-[10px] tracking-nav uppercase text-gold hover:text-ivory transition-colors underline underline-offset-4" title="Edit Central Brand & Product Configuration">
@@ -32,22 +32,24 @@
   <header id="main-header" class="sticky top-0 left-0 right-0 z-40 transition-all duration-500 bg-forest/95 backdrop-blur-md text-ivory border-b border-ivory/10">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
 
-      <!-- Brand Logo Asset (Preserved Proportions & Spelling) -->
+      <!-- Official PUNARVA Logo (Actual Transparent Asset on Contrast-Safe Ivory Crest) -->
       <a href="/" id="nav-logo-link" class="group flex items-center gap-3.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="PUNARVA Home">
         <div id="brand-logo-container" class="flex items-center gap-3.5">
-          <!-- Vector Emblem: Sacred Marigold & Rising Smoke Circle -->
-          <svg class="w-9 h-9 text-gold shrink-0 transition-transform duration-700 group-hover:rotate-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.2" stroke-dasharray="180 6" />
-            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.5" />
-            <path d="M32 50C26 45 23 39 26 33C28 37 30 40 32 42C34 40 36 37 38 33C41 39 38 45 32 50Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.12" />
-            <path d="M25 48C19 44 17 37 21 32C22 36 24 39 27 42" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
-            <path d="M39 48C45 44 47 37 43 32C42 36 40 39 37 42" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
-            <path d="M32 34C29 28 36 23 32 16C30 13 32 10 33 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-            <circle cx="32" cy="53" r="1.5" fill="currentColor" />
-          </svg>
+          <div class="bg-ivory p-1 border border-gold/50 shrink-0 shadow-sm transition-transform duration-500 group-hover:scale-[1.03]">
+            <picture>
+              <source srcset="/images/brand/punarva-logo-transparent.webp" type="image/webp" />
+              <img
+                src="/images/brand/punarva-logo-transparent.png"
+                alt="PUNARVA — Sacred Origins. Renewed Purpose. Official Logo"
+                width="48"
+                height="48"
+                class="w-11 h-11 sm:w-12 sm:h-12 object-contain block"
+              />
+            </picture>
+          </div>
           <div>
-            <span class="block font-serif text-2xl sm:text-[27px] tracking-[0.26em] font-normal leading-none">PUNARVA</span>
-            <span class="block text-[9px] tracking-[0.3em] uppercase text-gold/95 mt-1 font-light">Mysuru · India</span>
+            <span class="block font-serif text-2xl sm:text-[26px] tracking-[0.26em] font-normal leading-none text-ivory">PUNARVA</span>
+            <span class="block text-[9px] tracking-[0.28em] uppercase text-gold/95 mt-1 font-light">Mysuru · India</span>
           </div>
         </div>
       </a>
@@ -61,7 +63,7 @@
           Our Story
         </a>
         <a href="/collection" data-nav-key="collection" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_collection}}">
-          The Collection
+          Collection
         </a>
         <a href="/our-process" data-nav-key="process" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_process}}">
           Our Process
@@ -105,8 +107,19 @@
   <div id="mobile-menu-overlay" class="fixed inset-0 z-50 bg-forest-deep text-ivory hidden flex-col justify-between p-6 sm:p-10 transition-opacity duration-500" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
     <div class="flex items-center justify-between border-b border-ivory/15 pb-6">
       <div class="flex items-center gap-3">
-        <span class="font-serif text-2xl tracking-[0.26em] text-ivory">PUNARVA</span>
-        <span class="text-[10px] tracking-nav uppercase text-gold">Mysuru</span>
+        <div class="bg-ivory p-1 border border-gold/40">
+          <img
+            src="/images/brand/punarva-logo-transparent.png"
+            alt="PUNARVA Logo"
+            width="36"
+            height="36"
+            class="w-9 h-9 object-contain block"
+          />
+        </div>
+        <div>
+          <span class="font-serif text-2xl tracking-[0.26em] text-ivory block leading-none">PUNARVA</span>
+          <span class="text-[9px] tracking-nav uppercase text-gold block mt-1">Mysuru · India</span>
+        </div>
       </div>
       <button id="mobile-menu-close-btn" type="button" class="p-2 text-ivory/85 hover:text-gold text-xs uppercase tracking-nav flex items-center gap-2">
         <span>Close</span>
@@ -131,7 +144,7 @@
         <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">05</span>Sustainability
       </a>
       <a href="/contact" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
-        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">06</span>Contact
+        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">06</span>Contact &amp; Enquiries
       </a>
       <a href="/order" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-gold hover:text-ivory transition-colors">
         <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">07</span>Order Request (Demo)

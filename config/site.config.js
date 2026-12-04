@@ -1,12 +1,13 @@
 /**
  * PUNARVA — Central Site, Brand, Contact, Product & SEO Configuration
  * -------------------------------------------------------------------
- * Update this single file when confirming final domain, pricing,
- * ingredients, business address, phone number, social URLs, or
- * Google Business Profile details.
+ * Single source of truth for domain URL, brand identity, verified
+ * product details, ingredient formulations, contact coordinates,
+ * Instagram/YouTube URLs, and future Google Business Profile fields.
  *
- * IMPORTANT: Do not add unverified claims, prices, ratings, or contact
- * coordinates here until confirmed.
+ * IMPORTANT: Do not add unverified prices, weights, burn times,
+ * formulations, addresses, phone numbers, ratings, or social URLs
+ * until confirmed.
  */
 
 export function getSiteUrl() {
@@ -19,20 +20,22 @@ export function getSiteUrl() {
 }
 
 export const SITE_CONFIG = {
-  // Configurable domain (override with VITE_SITE_URL env var in Vercel or update default below)
+  // Configurable domain (override with VITE_SITE_URL env var in Vercel or update default above)
   siteUrl: getSiteUrl(),
 
   brand: {
     name: "PUNARVA",
     legalName: "PUNARVA",
     tagline: "Sacred Origins. Renewed Purpose.",
-    category: "Botanical fragrances, incense sticks, and botanical dhoop made using recovered post-ritual temple flowers",
+    category:
+      "Botanical fragrances, floral incense sticks, and botanical dhoop made using recovered post-ritual temple flowers",
     concept: "From sacred temple flowers to timeless fragrance.",
     logoPath: "/images/brand/punarva-logo-transparent.png",
+    logoWebpPath: "/images/brand/punarva-logo-transparent.webp",
     ogImagePath: "/images/brand/punarva-og-share.jpg",
     themeColor: "#173D30",
     announcement:
-      "Sacred Temple Botanicals · Small-Batch Botanical Incense & Dhoop Crafted in Mysuru",
+      "Sacred Origins. Renewed Purpose. · Botanical Incense & Dhoop Crafted in Mysuru",
   },
 
   // Verified location context + configurable Google Business Profile fields
@@ -54,123 +57,192 @@ export const SITE_CONFIG = {
     googleBusinessProfileUrl: "",
   },
 
-  // Configurable social channels — leave url empty ("") until accounts are ready
+  // Configurable social channels — populate url when official accounts launch
   social: {
     instagram: {
+      key: "instagram",
       label: "Instagram",
       handle: "",
       url: "",
     },
     youtube: {
+      key: "youtube",
       label: "YouTube",
       handle: "",
       url: "",
     },
   },
 
-  // Product catalogue: 4 verified PUNARVA product editions (2 Incense Sticks, 2 Dhoop Cones).
-  // Missing details (final price, exact net weight, full ingredient breakdown) are clearly
-  // marked as pending until confirmed.
+  // Product catalogue: 4 verified PUNARVA product editions.
+  // Verified formulations are included strictly for Floral Incense Sticks.
+  // Sandalwood Dhoop Cones formulations and unconfirmed prices/specs remain clearly marked as awaiting verification.
   products: [
     {
       id: "floral-incense-earth-box",
-      slug: "punarva-floral-incense-sticks-earth-edition",
+      slug: "floral-incense-sticks-brown-earth-edition",
       collection: "Incense",
-      collectionTitle: "PUNARVA Incense",
-      name: "PUNARVA Floral Incense Sticks — Earth Edition",
-      seoTitle: "PUNARVA Floral Incense Sticks — Earth Edition (20 Sticks) | Botanical Incense",
+      collectionTitle: "Floral Incense Sticks",
+      edition: "Brown / Earth Edition",
+      name: "Floral Incense Sticks — Brown/Earth Edition",
+      seoTitle:
+        "Floral Incense Sticks — Brown/Earth Edition | Upcycled Temple Flower Incense | PUNARVA",
       seoDescription:
-        "Premium natural floral incense sticks crafted from recycled post-ritual temple flowers in Mysuru, presented in PUNARVA's signature earth-toned 20-stick box.",
-      price: null, // Price not yet confirmed — set numeric INR value when confirmed
+        "PUNARVA Floral Incense Sticks (Brown/Earth Edition, 20 sticks) crafted from 45% recycled dried temple flower powder, 18% sandalwood powder, and natural botanicals in Mysuru.",
+      price: null, // Confirmed retail price to be added later
       priceCurrency: "INR",
-      weight: "20 sticks (Net weight to be confirmed)",
-      notes: "Floral botanical blend (detailed notes to be confirmed)",
-      ingredients:
-        "Recycled temple flowers, natural botanical binders (complete ingredient list to be confirmed)",
+      weight: "20 sticks",
+      specifications: {
+        packCount: "20 sticks",
+        netWeight: "Awaiting confirmation",
+        burnTime: "Awaiting confirmation",
+        origin: "Mysuru, Karnataka, India",
+      },
+      shortDescription:
+        "20-stick floral incense crafted from recycled temple flowers, sandalwood powder, dried rose petals, agarwood, and frankincense.",
+      description:
+        "Crafted in Mysuru from recovered post-ritual temple flowers blended with sandalwood powder, dried rose petals, agarwood (oud), frankincense (loban), vetiver, and natural botanical binders. Presented in PUNARVA's archival brown and gold 20-stick box.",
+      notes: "Recycled Temple Flowers, Sandalwood, Rose Petal, Agarwood & Loban",
+      ingredientsSummary:
+        "Recycled Dried Temple Flower Powder (45%), Sandalwood Powder (18%), Jigat Powder (15%), Dried Rose Petal Powder (6%), Agarwood (Oud) Powder (4%), Frankincense (Loban) Powder (4%), Vetiver (Khus) Powder (3%), Fine Wood Powder (3%), Clove Powder (2%).",
+      ingredients: [
+        { name: "Recycled Dried Temple Flower Powder", percentage: 45 },
+        { name: "Sandalwood Powder", percentage: 18 },
+        { name: "Jigat Powder", percentage: 15 },
+        { name: "Dried Rose Petal Powder", percentage: 6 },
+        { name: "Agarwood (Oud) Powder", percentage: 4 },
+        { name: "Frankincense (Loban) Powder", percentage: 4 },
+        { name: "Vetiver (Khus) Powder", percentage: 3 },
+        { name: "Fine Wood Powder", percentage: 3 },
+        { name: "Clove Powder", percentage: 2 },
+      ],
+      ingredientsStatus: "Verified Formulation (100%)",
       availability: "Demo Preview · Price Pending",
       image: "/images/products/punarva-floral-incense-brown-box.webp",
       imageFallback: "/images/products/punarva-floral-incense-brown-box.jpg",
       imageWidth: 1200,
       imageHeight: 1600,
       imageAlt:
-        "PUNARVA Floral Incense Sticks Earth Edition — dark brown and gold botanical box with 20 natural floral incense sticks and marigold petals",
-      description:
-        "Premium natural floral incense sticks crafted from recycled post-ritual temple flowers in Mysuru, presented in PUNARVA's signature earth-toned 20-stick packaging.",
+        "PUNARVA Floral Incense Sticks — Brown/Earth Edition 20-stick box made from recycled temple flowers",
     },
     {
       id: "floral-incense-ivory-box",
-      slug: "punarva-floral-incense-sticks-ivory-edition",
+      slug: "floral-incense-sticks-ivory-edition",
       collection: "Incense",
-      collectionTitle: "PUNARVA Incense",
-      name: "PUNARVA Floral Incense Sticks — Ivory Edition",
-      seoTitle: "PUNARVA Floral Incense Sticks — Ivory Edition (20 Sticks) | Botanical Incense",
+      collectionTitle: "Floral Incense Sticks",
+      edition: "Ivory Edition",
+      name: "Floral Incense Sticks — Ivory Edition",
+      seoTitle:
+        "Floral Incense Sticks — Ivory Edition | Botanical Temple Flower Incense | PUNARVA",
       seoDescription:
-        "Premium natural floral incense sticks made from recycled temple flowers in Mysuru, housed in PUNARVA's minimalist ivory and gold 20-stick box.",
-      price: null,
+        "PUNARVA Floral Incense Sticks (Ivory Edition, 20 sticks) crafted with 50% recycled dried temple flower powder, jigat, coconut husk, tulsi, and clove in Mysuru.",
+      price: null, // Confirmed retail price to be added later
       priceCurrency: "INR",
-      weight: "20 sticks (Net weight to be confirmed)",
-      notes: "Floral botanical blend (detailed notes to be confirmed)",
-      ingredients:
-        "Recycled temple flowers, natural botanical binders (complete ingredient list to be confirmed)",
+      weight: "20 sticks",
+      specifications: {
+        packCount: "20 sticks",
+        netWeight: "Awaiting confirmation",
+        burnTime: "Awaiting confirmation",
+        origin: "Mysuru, Karnataka, India",
+      },
+      shortDescription:
+        "20-stick floral incense anchored by 50% recycled dried temple flower powder, jigat, coconut husk, desi cow dung, tulsi, and clove.",
+      description:
+        "A serene botanical composition led by 50% recycled dried temple flower powder paired with jigat, coconut husk, processed desi cow dung powder, fine wood, tulsi, and clove. Housed in PUNARVA's signature ivory and gold 20-stick box.",
+      notes: "Recycled Temple Flowers, Tulsi, Clove & Natural Botanicals",
+      ingredientsSummary:
+        "Recycled Dried Temple Flower Powder (50%), Jigat Powder (15%), Coconut Husk Powder (12%), Processed Desi Cow Dung Powder (8%), Fine Wood Powder (8%), Tulsi Powder (3%), Clove Powder (2%), Charcoal Powder (2%).",
+      ingredients: [
+        { name: "Recycled Dried Temple Flower Powder", percentage: 50 },
+        { name: "Jigat Powder", percentage: 15 },
+        { name: "Coconut Husk Powder", percentage: 12 },
+        { name: "Processed Desi Cow Dung Powder", percentage: 8 },
+        { name: "Fine Wood Powder", percentage: 8 },
+        { name: "Tulsi Powder", percentage: 3 },
+        { name: "Clove Powder", percentage: 2 },
+        { name: "Charcoal Powder", percentage: 2 },
+      ],
+      ingredientsStatus: "Verified Formulation (100%)",
       availability: "Demo Preview · Price Pending",
       image: "/images/products/punarva-floral-incense-ivory-box.webp",
       imageFallback: "/images/products/punarva-floral-incense-ivory-box.jpg",
       imageWidth: 1200,
       imageHeight: 1502,
       imageAlt:
-        "PUNARVA Floral Incense Sticks Ivory Edition — ivory and gold botanical box with 20 natural floral incense sticks and dried marigold flowers",
-      description:
-        "Premium natural floral incense sticks made from recycled post-ritual temple flowers in Mysuru, housed in PUNARVA's minimalist ivory and gold 20-stick box.",
+        "PUNARVA Floral Incense Sticks — Ivory Edition 20-stick box made from recycled temple flowers",
     },
     {
       id: "sandalwood-dhoop-earth-box",
-      slug: "punarva-sandalwood-dhoop-cones-earth-edition",
+      slug: "sandalwood-dhoop-cones-brown-earth-edition",
       collection: "Dhoop",
-      collectionTitle: "PUNARVA Dhoop",
-      name: "PUNARVA Sandalwood Dhoop Cones — Earth Edition",
-      seoTitle: "PUNARVA Sandalwood Dhoop Cones — Earth Edition (12 Cones) | Botanical Dhoop",
+      collectionTitle: "Sandalwood Dhoop Cones",
+      edition: "Brown / Earth Edition",
+      name: "Sandalwood Dhoop Cones — Brown/Earth Edition",
+      seoTitle:
+        "Sandalwood Dhoop Cones — Brown/Earth Edition (12 Cones) | Botanical Dhoop | PUNARVA",
       seoDescription:
-        "Sandalwood botanical dhoop cones (12 cones) made from recycled post-ritual temple flowers in Mysuru, presented in PUNARVA's earth-toned archival box.",
-      price: null,
+        "PUNARVA Sandalwood Dhoop Cones (Brown/Earth Edition, 12 cones) made from recycled post-ritual temple flowers in Mysuru.",
+      price: null, // Confirmed retail price to be added later
       priceCurrency: "INR",
-      weight: "12 Cones (Net weight to be confirmed)",
-      notes: "Sandalwood & Botanical Floral Undertones",
-      ingredients:
-        "Recycled temple flowers, sandalwood aromatics, natural botanical binders (complete ingredient list to be confirmed)",
+      weight: "12 Cones",
+      specifications: {
+        packCount: "12 Cones",
+        netWeight: "Awaiting confirmation",
+        burnTime: "Awaiting confirmation",
+        origin: "Mysuru, Karnataka, India",
+      },
+      shortDescription:
+        "12 sandalwood botanical dhoop cones made from recycled temple flowers, presented in PUNARVA's earth-toned archival box.",
+      description:
+        "Botanical sandalwood dhoop cones crafted in Mysuru from recycled post-ritual temple flowers. Packaged as 12 cones in PUNARVA's brown and gold archival box.",
+      notes: "Sandalwood (detailed fragrance notes awaiting confirmation)",
+      ingredientsSummary:
+        "Made from recycled temple flowers (full ingredient formulation awaiting verified product information).",
+      ingredients: null, // Explicitly withheld until verified formulation is supplied
+      ingredientsStatus: "Awaiting Verified Formulation",
       availability: "Demo Preview · Price Pending",
       image: "/images/products/punarva-sandalwood-dhoop-cones-brown-box.webp",
       imageFallback: "/images/products/punarva-sandalwood-dhoop-cones-brown-box.jpg",
       imageWidth: 1200,
       imageHeight: 1502,
       imageAlt:
-        "PUNARVA Sandalwood Dhoop Cones Earth Edition — dark brown and gold box of 12 botanical dhoop cones made from recycled temple flowers with sandalwood and marigold petals",
-      description:
-        "Sandalwood botanical dhoop cones crafted from recycled post-ritual temple flowers in Mysuru, packaged as 12 coreless cones in our earth-toned edition.",
+        "PUNARVA Sandalwood Dhoop Cones — Brown/Earth Edition 12-cone box made from recycled temple flowers",
     },
     {
       id: "sandalwood-dhoop-ivory-box",
-      slug: "punarva-sandalwood-dhoop-cones-ivory-edition",
+      slug: "sandalwood-dhoop-cones-ivory-edition",
       collection: "Dhoop",
-      collectionTitle: "PUNARVA Dhoop",
-      name: "PUNARVA Sandalwood Dhoop Cones — Ivory Edition",
-      seoTitle: "PUNARVA Sandalwood Dhoop Cones — Ivory Edition (12 Cones) | Botanical Dhoop",
+      collectionTitle: "Sandalwood Dhoop Cones",
+      edition: "Ivory Edition",
+      name: "Sandalwood Dhoop Cones — Ivory Edition",
+      seoTitle:
+        "Sandalwood Dhoop Cones — Ivory Edition (12 Cones) | Botanical Dhoop | PUNARVA",
       seoDescription:
-        "Sandalwood botanical dhoop cones (12 cones) crafted from recycled temple flowers in Mysuru, presented in PUNARVA's minimalist ivory and gold box.",
-      price: null,
+        "PUNARVA Sandalwood Dhoop Cones (Ivory Edition, 12 cones) crafted from recycled post-ritual temple flowers in Mysuru.",
+      price: null, // Confirmed retail price to be added later
       priceCurrency: "INR",
-      weight: "12 Cones (Net weight to be confirmed)",
-      notes: "Sandalwood & Botanical Floral Undertones",
-      ingredients:
-        "Recycled temple flowers, sandalwood aromatics, natural botanical binders (complete ingredient list to be confirmed)",
+      weight: "12 Cones",
+      specifications: {
+        packCount: "12 Cones",
+        netWeight: "Awaiting confirmation",
+        burnTime: "Awaiting confirmation",
+        origin: "Mysuru, Karnataka, India",
+      },
+      shortDescription:
+        "12 sandalwood botanical dhoop cones made from recycled temple flowers, presented in PUNARVA's ivory and gold box.",
+      description:
+        "Botanical sandalwood dhoop cones crafted in Mysuru from recycled post-ritual temple flowers. Packaged as 12 cones in PUNARVA's minimalist ivory and gold box.",
+      notes: "Sandalwood (detailed fragrance notes awaiting confirmation)",
+      ingredientsSummary:
+        "Made from recycled temple flowers (full ingredient formulation awaiting verified product information).",
+      ingredients: null, // Explicitly withheld until verified formulation is supplied
+      ingredientsStatus: "Awaiting Verified Formulation",
       availability: "Demo Preview · Price Pending",
       image: "/images/products/punarva-sandalwood-dhoop-cones-ivory-box.webp",
       imageFallback: "/images/products/punarva-sandalwood-dhoop-cones-ivory-box.jpg",
       imageWidth: 1200,
       imageHeight: 1502,
       imageAlt:
-        "PUNARVA Sandalwood Dhoop Cones Ivory Edition — ivory and gold box of 12 botanical dhoop cones made from recycled temple flowers with sandalwood and marigold petals",
-      description:
-        "Sandalwood botanical dhoop cones crafted from recycled post-ritual temple flowers in Mysuru, packaged as 12 coreless cones in our ivory and gold edition.",
+        "PUNARVA Sandalwood Dhoop Cones — Ivory Edition 12-cone box made from recycled temple flowers",
     },
   ],
 
@@ -178,42 +250,42 @@ export const SITE_CONFIG = {
     {
       step: "Step 01 of 06 · Active Node",
       title: "Temple Offering",
-      desc: "Every morning in Mysuru and across Karnataka, fresh marigold and jasmine blossoms are offered in temple sanctums. Once daily rituals conclude, these botanicals remain rich in natural essential oils and pigment.",
+      desc: "Every morning in Mysuru and across Karnataka, fresh marigold, rose, and jasmine blossoms are offered in temple rituals. Once ceremonies conclude, these botanicals remain rich in natural aroma and fibre.",
     },
     {
       step: "Step 02 of 06 · Active Node",
       title: "Flower Collection",
-      desc: "Rather than entering municipal waste streams or waterways, post-ritual blossoms are respectfully gathered in ventilated woven baskets from participating temple partners.",
+      desc: "Instead of entering routine disposal streams, post-ritual flowers are gathered and sorted for recovery and reuse.",
     },
     {
       step: "Step 03 of 06 · Active Node",
       title: "Segregation & Processing",
-      desc: "At the Mysuru studio, flowers are hand-sorted on stone surfaces to remove cotton garland threads and stems, then gently dehydrated and milled into a pure botanical base.",
+      desc: "Petals are separated from garland threads and stems, then dried carefully and milled into a clean, fine recycled floral powder.",
     },
     {
       step: "Step 04 of 06 · Active Node",
       title: "Incense & Dhoop Craft",
-      desc: "The milled floral powder is blended in small batches with aromatic woods, roots, and natural binders to form PUNARVA incense sticks and coreless dhoop cones.",
+      desc: "Milled temple flower powder is blended with jigat, aromatic woods, roots, and natural resins to form PUNARVA floral incense sticks and dhoop cones.",
     },
     {
       step: "Step 05 of 06 · Active Node",
       title: "Consumer Ritual",
-      desc: "Packaged in minimalist recyclable botanical cartons, the finished fragrance enters homes and contemplative spaces—inviting quiet daily rituals.",
+      desc: "Packaged in minimal recyclable botanical paper cartons, the finished fragrance enters homes and contemplative spaces for quiet daily rituals.",
     },
     {
       step: "Step 06 of 06 · Active Node",
       title: "Renewed Purpose",
-      desc: "The botanical cycle completes: sacred flowers are honoured with a second life, and where formal temple operating arrangements permit, finished offerings are shared back with originating temple communities.",
+      desc: "The botanical cycle completes: recovered post-ritual flowers receive a thoughtful second life as natural aromatic products.",
     },
   ],
 
   processStages: [
     {
       num: "01",
-      status: "Core Operational Stage",
-      title: "Respectful Temple Collection",
-      subtitle: "Post-Ritual Gathering in Mysuru",
-      desc: "Once morning and midday temple rituals conclude, sacred marigold garlands and jasmine blossoms are collected in breathable bamboo baskets to prevent dampness and preserve petal integrity.",
+      status: "Stage 01 · Recovery",
+      title: "Post-Ritual Flower Gathering",
+      subtitle: "Collection in Mysuru",
+      desc: "Following daily temple rituals, offered marigolds, roses, and jasmine blossoms are gathered in breathable baskets to preserve botanical character.",
       image: "/images/editorial/punarva-mysuru-marigold-jasmine-basket.webp",
       imageFallback: "/images/editorial/punarva-mysuru-marigold-jasmine-basket.jpg",
       imageWidth: 1200,
@@ -223,68 +295,68 @@ export const SITE_CONFIG = {
     },
     {
       num: "02",
-      status: "Core Operational Stage",
-      title: "Manual Segregation & Petal Selection",
+      status: "Stage 02 · Segregation",
+      title: "Manual Sorting & Petal Selection",
       subtitle: "Isolating Usable Botanical Material",
-      desc: "Every batch is inspected by hand on clean stone worktables. Non-botanical garland threads, banana fibres, and wilted stems are separated so only clean, vibrant petals proceed to drying.",
+      desc: "Garland threads, stems, and non-floral materials are removed by hand so only clean usable petals proceed to drying.",
       image: "/images/editorial/punarva-craft-petal-sorting-stone-table.webp",
       imageFallback: "/images/editorial/punarva-craft-petal-sorting-stone-table.jpg",
       imageWidth: 1376,
       imageHeight: 768,
       imageAlt:
-        "Artisan hands sorting marigold and jasmine petals on a stone worktable beside dried botanical powder",
+        "Hands sorting marigold and jasmine petals on a stone worktable beside dried botanical powder",
     },
     {
       num: "03",
-      status: "Core Operational Stage",
-      title: "Solar & Shade Dehydration",
-      subtitle: "Preserving Warmth and Natural Character",
-      desc: "Selected petals are spread in thin layers across aerated trays. Controlled drying removes moisture steadily without scorching the delicate floral cellular structure.",
+      status: "Stage 03 · Dehydration",
+      title: "Controlled Drying",
+      subtitle: "Preparing Petals for Milling",
+      desc: "Sorted petals are spread in thin layers on aerated woven trays to remove moisture steadily without scorching natural aromatics.",
       image: "/images/editorial/punarva-process-sun-drying-flower-petals.webp",
       imageFallback: "/images/editorial/punarva-process-sun-drying-flower-petals.jpg",
       imageWidth: 1200,
       imageHeight: 896,
       imageAlt:
-        "Woven bamboo trays of marigold, rose, and jasmine petals drying in a sunlit Mysuru courtyard",
+        "Woven bamboo trays of marigold, rose, and jasmine petals drying in sunlight",
     },
     {
       num: "04",
-      status: "Core Operational Stage",
+      status: "Stage 04 · Formulation",
       title: "Botanical Milling & Blending",
-      subtitle: "Balancing Floral Powder with Woods & Resins",
-      desc: "Dried blossoms are milled into a fine terracotta-hued powder and combined with traditional aromatic woods, roots, and natural tree-bark binders.",
+      subtitle: "Combining Recycled Flower Powder with Woods & Resins",
+      desc: "Dried petals are milled into recycled temple flower powder and blended in measured proportions with botanicals such as sandalwood, jigat, vetiver, loban, tulsi, and clove.",
       image: "/images/editorial/punarva-process-botanical-milling-powder.webp",
       imageFallback: "/images/editorial/punarva-process-botanical-milling-powder.jpg",
       imageWidth: 1200,
       imageHeight: 896,
       imageAlt:
-        "Stone mortar and pestle surrounded by milled marigold powder, dried jasmine buds, aromatic bark, and natural resin",
+        "Stone mortar and pestle surrounded by milled floral powder, dried buds, aromatic wood, and natural resin",
     },
     {
       num: "05",
-      status: "Core Operational Stage",
-      title: "Forming Incense & Sculptural Dhoop",
-      subtitle: "Slow Curing for an Even, Quiet Burn",
-      desc: "The botanical dough is formed into slender incense sticks and coreless dhoop cones, then cured in small batches so each piece burns with a steady, understated wisp of smoke.",
+      status: "Stage 05 · Forming",
+      title: "Incense Sticks & Dhoop Cones",
+      subtitle: "Slow Curing for Steady Fragrance Release",
+      desc: "The blended botanical paste is formed into floral incense sticks and sandalwood dhoop cones, then cured evenly in small batches.",
       image: "/images/editorial/punarva-dhoop-cones-ceramic-dish.webp",
       imageFallback: "/images/editorial/punarva-dhoop-cones-ceramic-dish.jpg",
       imageWidth: 1200,
       imageHeight: 896,
       imageAlt:
-        "Coreless botanical dhoop cones resting on a ceramic dish with subtle rising incense smoke",
+        "Botanical dhoop cones resting on a ceramic dish with subtle rising incense smoke",
     },
     {
       num: "06",
-      status: "Core Stage + Planned Temple Return",
-      title: "Minimalist Packaging & Renewal",
-      subtitle: "Botanical Paper Cartons & Community Stewardship",
-      desc: "Finished incense sticks and sandalwood dhoop cones are housed in recyclable botanical paper cartons. Where formal operating partnerships are established with temples, a portion of finished offerings is returned for sanctum use.",
+      status: "Stage 06 · Presentation",
+      title: "Considered Packaging & Renewal",
+      subtitle: "Botanical Paper Cartons",
+      desc: "Finished incense sticks and sandalwood dhoop cones are housed in PUNARVA's signature Brown/Earth and Ivory botanical paper cartons.",
       image: "/images/editorial/punarva-collection-lineup-stone.webp",
       imageFallback: "/images/editorial/punarva-collection-lineup-stone.jpg",
       imageWidth: 1027,
       imageHeight: 1532,
       imageAlt:
-        "Complete PUNARVA packaging lineup showing Earth and Ivory Floral Incense Sticks and Sandalwood Dhoop Cones on stone",
+        "Complete PUNARVA packaging lineup showing Brown/Earth and Ivory editions of Floral Incense Sticks and Sandalwood Dhoop Cones",
     },
   ],
 
@@ -294,7 +366,7 @@ export const SITE_CONFIG = {
       file: "index.html",
       title: "PUNARVA — Sacred Origins. Renewed Purpose. | Mysuru Botanical Fragrance House",
       description:
-        "PUNARVA is a botanical fragrance house in Mysuru, Karnataka, transforming recovered post-ritual temple flowers into refined floral incense sticks and botanical dhoop.",
+        "PUNARVA is a botanical fragrance brand in Mysuru, Karnataka, transforming recovered post-ritual temple flowers into floral incense sticks and botanical dhoop.",
       robots: "index, follow",
       includeInSitemap: true,
       priority: "1.0",
@@ -303,9 +375,9 @@ export const SITE_CONFIG = {
     story: {
       path: "/our-story",
       file: "our-story.html",
-      title: "Our Story — Upcycled Temple Flowers & Heritage Craft | PUNARVA Mysuru",
+      title: "Our Story — Upcycled Temple Flowers & Botanical Craft | PUNARVA Mysuru",
       description:
-        "Discover how PUNARVA in Mysuru, Karnataka bridges sacred temple floral offerings with contemporary botanical incense and eco-conscious fragrance craft.",
+        "Discover how PUNARVA in Mysuru, Karnataka transforms post-ritual temple flowers into thoughtful botanical incense sticks and dhoop.",
       robots: "index, follow",
       includeInSitemap: true,
       priority: "0.8",
@@ -316,7 +388,7 @@ export const SITE_CONFIG = {
       file: "collection.html",
       title: "The Collection — Botanical Incense Sticks & Dhoop Cones | PUNARVA",
       description:
-        "Explore PUNARVA flower-based incense sticks and botanical dhoop crafted from upcycled temple flowers in Mysuru. View product details and place a demo order request.",
+        "Explore all four PUNARVA editions: Floral Incense Sticks (Brown/Earth & Ivory) and Sandalwood Dhoop Cones (Brown/Earth & Ivory) crafted from recycled temple flowers.",
       robots: "index, follow",
       includeInSitemap: true,
       priority: "0.9",
@@ -327,7 +399,7 @@ export const SITE_CONFIG = {
       file: "our-process.html",
       title: "Our Process — From Post-Ritual Temple Flowers to Incense | PUNARVA",
       description:
-        "Follow PUNARVA's six-stage botanical craft in Mysuru: respectful temple flower collection, hand sorting, dehydration, milling, blending, and minimalist packaging.",
+        "Explore PUNARVA's six-stage process in Mysuru: post-ritual flower gathering, hand sorting, dehydration, milling, botanical blending, and minimalist packaging.",
       robots: "index, follow",
       includeInSitemap: true,
       priority: "0.8",
@@ -336,9 +408,9 @@ export const SITE_CONFIG = {
     sustainability: {
       path: "/sustainability",
       file: "sustainability.html",
-      title: "Sustainability & Circular Temple Stewardship | PUNARVA Mysuru",
+      title: "Sustainability — Temple Flower Recovery & Material Reuse | PUNARVA",
       description:
-        "Learn how PUNARVA practices honest circularity with upcycled temple flowers, plastic-free outer packaging, and transparent botanical batch estimation in Mysuru.",
+        "Learn how PUNARVA practices responsible flower recovery, upcycling of post-ritual blossoms, and honest botanical fragrance production in Mysuru.",
       robots: "index, follow",
       includeInSitemap: true,
       priority: "0.8",
@@ -347,9 +419,9 @@ export const SITE_CONFIG = {
     contact: {
       path: "/contact",
       file: "contact.html",
-      title: "Contact & Enquiries — Mysuru Botanical Fragrance House | PUNARVA",
+      title: "Contact & Enquiries — PUNARVA Mysuru | punarvaflorals@gmail.com",
       description:
-        "Contact PUNARVA in Mysuru, Karnataka for private client allocations, boutique retail partnerships, or temple floral collection collaborations via punarvaflorals@gmail.com.",
+        "Contact PUNARVA in Mysuru, Karnataka via punarvaflorals@gmail.com for product enquiries, wholesale requests, or collaborations.",
       robots: "index, follow",
       includeInSitemap: true,
       priority: "0.7",
@@ -360,7 +432,7 @@ export const SITE_CONFIG = {
       file: "order.html",
       title: "Demo Order Request — Ritual Selection | PUNARVA",
       description:
-        "Assemble your PUNARVA botanical incense and dhoop selection and submit a demonstration order request. No live payments are processed on this demo site.",
+        "Review your selected PUNARVA floral incense sticks or sandalwood dhoop cones and submit a demonstration order request.",
       robots: "noindex, follow",
       includeInSitemap: false,
       priority: "0.3",

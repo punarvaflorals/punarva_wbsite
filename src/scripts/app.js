@@ -30,10 +30,92 @@
   };
 
   const STORAGE_KEYS = {
-    config: "punarva_studio_preview_v3",
-    bag: "punarva_ritual_bag_v3",
+    config: "punarva_studio_preview_v4",
+    bag: "punarva_ritual_bag_v4",
     announcementDismissed: "punarva_announcement_dismissed_v1",
   };
+
+  const COMPOSITION_PALETTE = [
+    "#173D30",
+    "#215241",
+    "#8B9B7C",
+    "#B89552",
+    "#CDB076",
+    "#9E7E40",
+    "#5A4E43",
+    "#302820",
+    "#A7B599",
+  ];
+
+  function getSocialIconSvg(key) {
+    if (key === "instagram") {
+      return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>';
+    }
+    return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" /><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" /></svg>';
+  }
+
+  function buildIngredientsAccordionHtml(prod, isOpenByDefault) {
+    const hasFormulation = Array.isArray(prod.ingredients) && prod.ingredients.length > 0;
+    const openAttr = isOpenByDefault ? " open" : "";
+
+    let bodyHtml = "";
+    if (hasFormulation) {
+      const stackedSegments = prod.ingredients
+        .map((item, idx) => {
+          const color = COMPOSITION_PALETTE[idx % COMPOSITION_PALETTE.length];
+          return `<div style="width:${Number(item.percentage)}%;background-color:${color};" title="${escapeHtml(item.name)}: ${Number(item.percentage)}%"></div>`;
+        })
+        .join("");
+
+      const rows = prod.ingredients
+        .map((item, idx) => {
+          const color = COMPOSITION_PALETTE[idx % COMPOSITION_PALETTE.length];
+          const pct = Number(item.percentage);
+          return (
+            '<li class="py-1.5 border-b border-charcoal/10 last:border-b-0">' +
+            '<div class="flex items-center justify-between gap-3 text-xs">' +
+            `<span class="flex items-center gap-2 text-charcoal min-w-0"><span class="w-2 h-2 shrink-0" style="background-color:${color};" aria-hidden="true"></span><span class="text-charcoal-muted font-mono text-[10px]">${idx + 1}.</span> <span class="truncate sm:whitespace-normal">${escapeHtml(item.name)}</span></span>` +
+            `<span class="font-medium text-forest shrink-0 tabular-nums">${pct}%</span>` +
+            "</div>" +
+            '<div class="mt-1 h-1 w-full bg-cream overflow-hidden">' +
+            `<div class="h-full" style="width:${pct}%;background-color:${color};"></div>` +
+            "</div>" +
+            "</li>"
+          );
+        })
+        .join("");
+
+      const totalPct = prod.ingredients.reduce((sum, item) => sum + Number(item.percentage || 0), 0);
+
+      bodyHtml =
+        `<div class="mt-3 space-y-3">` +
+        `<div class="h-2.5 w-full flex overflow-hidden border border-charcoal/15 bg-cream" role="img" aria-label="Horizontal botanical composition breakdown totaling ${totalPct}%">${stackedSegments}</div>` +
+        `<ol class="space-y-0.5">${rows}</ol>` +
+        `<div class="pt-2 border-t border-charcoal/15 flex items-center justify-between text-[11px] uppercase tracking-nav">` +
+        `<span class="text-charcoal-muted">Verified Formulation</span>` +
+        `<span class="text-forest font-semibold">Total: ${totalPct}%</span>` +
+        `</div>` +
+        `</div>`;
+    } else {
+      bodyHtml =
+        '<div class="mt-3 p-3 bg-cream/65 border border-charcoal/10 text-xs text-charcoal/80 leading-relaxed">' +
+        `<p>${escapeHtml(prod.ingredientsSummary || "Awaiting verified ingredient formulation details.")}</p>` +
+        "</div>";
+    }
+
+    return (
+      `<details class="group/ing border border-charcoal/15 bg-ivory/80 px-4 py-3"${openAttr}>` +
+      `<summary class="flex items-center justify-between gap-2 cursor-pointer list-none text-[11px] uppercase tracking-nav text-forest font-semibold select-none">` +
+      `<span>Ingredients &amp; Composition</span>` +
+      `<span class="flex items-center gap-2 text-[10px] font-normal text-charcoal-muted">` +
+      `<span>${hasFormulation ? "100% Verified" : "Pending"}</span>` +
+      `<svg class="w-3.5 h-3.5 transition-transform duration-200 group-open/ing:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 7.5l5 5 5-5"/></svg>` +
+      `</span>` +
+      `</summary>` +
+      bodyHtml +
+      `</details>`
+    );
+  }
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -156,7 +238,7 @@
           "</div>" +
           `<h4 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-forest" data-open-prod="${escapeHtml(prod.id)}">${escapeHtml(prod.name)}</h4>` +
           `<p class="mt-2 text-xs text-charcoal/80 font-light line-clamp-2">${escapeHtml(prod.notes)}</p>` +
-          `<span class="inline-block mt-3 text-[9px] uppercase tracking-editorial px-2 py-0.5 bg-gold/15 text-charcoal/80">${escapeHtml(prod.availability)}</span>` +
+          `<span class="inline-block mt-3 text-[9px] uppercase tracking-editorial px-2 py-0.5 bg-gold/15 text-charcoal/80">${escapeHtml(prod.edition || prod.availability)}</span>` +
           "</div>" +
           "</div>" +
           '<div class="px-5 pb-5 pt-3 border-t border-charcoal/5 flex flex-wrap items-center justify-between gap-2">' +
@@ -192,23 +274,22 @@
           "</div>" +
           '<div class="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between">' +
           "<div>" +
-          '<div class="flex items-center justify-between gap-2">' +
-          `<span class="text-[10px] uppercase tracking-nav text-gold font-semibold">${escapeHtml(prod.collectionTitle)}</span>` +
+          '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+          `<span class="text-[10px] uppercase tracking-nav text-gold font-semibold">${escapeHtml(prod.collectionTitle)} · ${escapeHtml(prod.edition || "")}</span>` +
           `<span class="font-serif text-lg text-forest">${escapeHtml(priceLabel)}</span>` +
           "</div>" +
           `<h2 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2 cursor-pointer hover:text-forest" data-open-prod="${escapeHtml(prod.id)}">${escapeHtml(prod.name)}</h2>` +
-          `<p class="mt-2.5 text-xs sm:text-sm text-charcoal/85 font-light leading-relaxed">${escapeHtml(prod.description)}</p>` +
+          `<p class="mt-2.5 text-xs sm:text-sm text-charcoal/85 font-light leading-relaxed">${escapeHtml(prod.shortDescription || prod.description)}</p>` +
           '<div class="mt-4 pt-4 border-t border-charcoal/10 space-y-1.5 text-xs">' +
-          `<div><span class="text-charcoal-muted uppercase text-[10px] tracking-nav">Ingredients: </span><span class="text-charcoal">${escapeHtml(prod.ingredients)}</span></div>` +
-          `<div><span class="text-charcoal-muted uppercase text-[10px] tracking-nav">Notes: </span><span class="text-charcoal">${escapeHtml(prod.notes)}</span></div>` +
-          `<div><span class="text-charcoal-muted uppercase text-[10px] tracking-nav">Format: </span><span class="text-charcoal">${escapeHtml(prod.weight)}</span></div>` +
+          `<div><span class="text-charcoal-muted uppercase text-[10px] tracking-nav">Pack Count: </span><span class="text-charcoal font-medium">${escapeHtml(prod.weight)}</span></div>` +
           `<div><span class="text-charcoal-muted uppercase text-[10px] tracking-nav">Status: </span><span class="text-forest font-medium">${escapeHtml(prod.availability)}</span></div>` +
           "</div>" +
+          `<div class="mt-4">${buildIngredientsAccordionHtml(prod, false)}</div>` +
           "</div>" +
           '<div class="mt-6 pt-4 border-t border-charcoal/10 flex flex-wrap items-center gap-2.5">' +
           `<button type="button" data-order-now="${escapeHtml(prod.id)}" class="px-5 py-3 bg-forest text-ivory text-[10px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">Order (Demo)</button>` +
           `<button type="button" data-add-bag="${escapeHtml(prod.id)}" class="px-4 py-3 border border-forest text-forest text-[10px] uppercase tracking-nav hover:bg-forest hover:text-ivory transition-colors">+ Ritual Bag</button>` +
-          `<button type="button" data-open-prod="${escapeHtml(prod.id)}" class="px-4 py-3 border border-charcoal/20 text-[10px] uppercase tracking-nav text-charcoal hover:bg-cream transition-colors">Details</button>` +
+          `<button type="button" data-open-prod="${escapeHtml(prod.id)}" class="px-4 py-3 border border-charcoal/20 text-[10px] uppercase tracking-nav text-charcoal hover:bg-cream transition-colors">Full Details</button>` +
           "</div>" +
           "</div>";
         catGrid.appendChild(card);
@@ -310,10 +391,11 @@
       const channels = [SITE_CONFIG.social.instagram, SITE_CONFIG.social.youtube];
       contactSocial.innerHTML = channels
         .map((ch) => {
+          const icon = getSocialIconSvg(ch.key);
           if (ch.url && ch.url.trim()) {
-            return `<a href="${escapeHtml(ch.url.trim())}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border border-forest text-forest uppercase tracking-nav text-[11px] hover:bg-forest hover:text-ivory transition-colors">${escapeHtml(ch.label)}</a>`;
+            return `<a href="${escapeHtml(ch.url.trim())}" target="_blank" rel="noopener noreferrer" aria-label="PUNARVA on ${escapeHtml(ch.label)}" class="inline-flex items-center gap-2 px-4 py-2.5 border border-forest text-forest uppercase tracking-nav text-[11px] hover:bg-forest hover:text-ivory transition-colors">${icon}<span>${escapeHtml(ch.label)}</span></a>`;
           }
-          return `<span class="px-3.5 py-2 border border-charcoal/20 text-charcoal-muted uppercase tracking-nav text-[10px]">${escapeHtml(ch.label)} · Coming Soon</span>`;
+          return `<button type="button" data-social-pending="${escapeHtml(ch.key)}" aria-label="${escapeHtml(ch.label)} (Configurable)" class="inline-flex items-center gap-2 px-4 py-2.5 border border-charcoal/25 text-charcoal hover:border-forest hover:text-forest uppercase tracking-nav text-[10px] transition-colors">${icon}<span>${escapeHtml(ch.label)} · Link Pending</span></button>`;
         })
         .join("");
     }
@@ -375,6 +457,8 @@
     activeProductModalId = prod.id;
 
     document.getElementById("modal-product-collection").textContent = prod.collectionTitle;
+    const editionEl = document.getElementById("modal-product-edition");
+    if (editionEl) editionEl.textContent = prod.edition || "";
     const imgEl = document.getElementById("modal-product-img");
     imgEl.src = prod.imageFallback || prod.image;
     imgEl.alt = prod.imageAlt || prod.name;
@@ -384,7 +468,20 @@
     document.getElementById("modal-product-desc").textContent = prod.description;
     document.getElementById("modal-product-notes").textContent = prod.notes;
     document.getElementById("modal-product-weight").textContent = prod.weight;
-    document.getElementById("modal-product-ingredients").textContent = prod.ingredients;
+    const netEl = document.getElementById("modal-product-netweight");
+    if (netEl) {
+      netEl.textContent =
+        (prod.specifications && prod.specifications.netWeight) || "Awaiting confirmation";
+    }
+    const origEl = document.getElementById("modal-product-origin");
+    if (origEl) {
+      origEl.textContent =
+        (prod.specifications && prod.specifications.origin) || "Mysuru, Karnataka, India";
+    }
+    const ingPanel = document.getElementById("modal-product-ingredients-panel");
+    if (ingPanel) {
+      ingPanel.innerHTML = buildIngredientsAccordionHtml(prod, true);
+    }
 
     const modal = document.getElementById("product-detail-modal");
     modal.classList.remove("hidden");
@@ -570,7 +667,8 @@
     document.getElementById("cfg-prod-weight").value = prod.weight;
     document.getElementById("cfg-prod-notes").value = prod.notes;
     document.getElementById("cfg-prod-availability").value = prod.availability;
-    document.getElementById("cfg-prod-ingredients").value = prod.ingredients;
+    document.getElementById("cfg-prod-ingredients").value =
+      prod.ingredientsSummary || (typeof prod.ingredients === "string" ? prod.ingredients : "");
   }
 
   function saveConfigChanges() {
@@ -591,8 +689,8 @@
       prod.weight = document.getElementById("cfg-prod-weight").value.trim() || prod.weight;
       prod.notes = document.getElementById("cfg-prod-notes").value.trim() || prod.notes;
       prod.availability = document.getElementById("cfg-prod-availability").value;
-      prod.ingredients =
-        document.getElementById("cfg-prod-ingredients").value.trim() || prod.ingredients;
+      const ingVal = document.getElementById("cfg-prod-ingredients").value.trim();
+      if (ingVal) prod.ingredientsSummary = ingVal;
     }
 
     try {
@@ -636,6 +734,9 @@
         opt.textContent = `${p.name} (${p.collectionTitle})`;
         quickSelect.appendChild(opt);
       });
+      if (paramProduct && SITE_CONFIG.products.some((p) => p.id === paramProduct)) {
+        quickSelect.value = paramProduct;
+      }
     }
 
     if (quickBtn && quickSelect) {
@@ -861,6 +962,13 @@
       const incEl = e.target.closest("[data-bag-inc]");
       if (incEl) {
         updateBagQty(incEl.getAttribute("data-bag-inc"), 1);
+        return;
+      }
+      const socialPending = e.target.closest("[data-social-pending]");
+      if (socialPending) {
+        const chKey = socialPending.getAttribute("data-social-pending");
+        const chLabel = chKey === "instagram" ? "Instagram" : "YouTube";
+        showToast(`Official ${chLabel} URL will be linked in config/site.config.js once launched`);
       }
     });
 
@@ -1130,6 +1238,8 @@
         e.preventDefault();
         const name = document.getElementById("enq-name").value.trim();
         const email = document.getElementById("enq-email").value.trim();
+        const subjectEl = document.getElementById("enq-subject");
+        const subject = subjectEl ? subjectEl.value.trim() : "";
         const type = document.getElementById("enq-type").value;
         const loc = document.getElementById("enq-location").value.trim();
         const msg = document.getElementById("enq-message").value.trim();
@@ -1138,6 +1248,7 @@
         const errs = [];
         if (!name) errs.push("Full Name is required.");
         if (!email || !isValidEmail(email)) errs.push("Please enter a valid Email Address.");
+        if (subjectEl && !subject) errs.push("Subject is required.");
         if (!msg) errs.push("Please include an enquiry message.");
 
         if (errs.length > 0) {
@@ -1147,16 +1258,17 @@
         }
 
         const targetEmail = SITE_CONFIG.contact.email || "punarvaflorals@gmail.com";
-        const mailSubject = encodeURIComponent(`PUNARVA Enquiry — ${type} (${name})`);
+        const emailTitle = subject ? `PUNARVA — ${subject} (${name})` : `PUNARVA Enquiry — ${type} (${name})`;
+        const mailSubject = encodeURIComponent(emailTitle);
         const mailBody = encodeURIComponent(
-          `Name: ${name}\nEmail: ${email}\nCategory: ${type}\nLocation/Organisation: ${loc || "Not specified"}\n\nMessage:\n${msg}`
+          `Name: ${name}\nEmail: ${email}\nSubject: ${subject || type}\nCategory: ${type}\nLocation/Organisation: ${loc || "Not specified"}\n\nMessage:\n${msg}`
         );
 
         feedback.className =
           "p-5 text-xs border border-forest bg-forest/10 text-charcoal block space-y-2";
         feedback.innerHTML =
           '<div class="font-semibold text-forest uppercase tracking-nav text-[10px]">Enquiry Validated &amp; Ready</div>' +
-          `<p>Thank you, <strong>${escapeHtml(name)}</strong>. Your inquiry regarding <em>${escapeHtml(type)}</em> is ready to send to PUNARVA.</p>` +
+          `<p>Thank you, <strong>${escapeHtml(name)}</strong>. Your inquiry regarding <em>${escapeHtml(subject || type)}</em> is ready to send to PUNARVA.</p>` +
           '<div class="pt-2">' +
           `<a href="mailto:${escapeHtml(targetEmail)}?subject=${mailSubject}&body=${mailBody}" class="inline-block px-5 py-2.5 bg-forest text-ivory text-[10px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">` +
           `Open Email Client (${escapeHtml(targetEmail)}) →` +

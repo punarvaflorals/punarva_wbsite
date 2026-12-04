@@ -16,14 +16,22 @@ function escapeHtmlAttr(str) {
     .replace(/>/g, "&gt;");
 }
 
+function getSocialSvgIcon(key) {
+  if (key === "instagram") {
+    return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>`;
+  }
+  return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" /><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" /></svg>`;
+}
+
 function buildFooterSocialHtml() {
   const channels = [SITE_CONFIG.social.instagram, SITE_CONFIG.social.youtube];
   return channels
     .map((ch) => {
+      const icon = getSocialSvgIcon(ch.key);
       if (ch.url && ch.url.trim()) {
-        return `<a href="${escapeHtmlAttr(ch.url.trim())}" target="_blank" rel="noopener noreferrer" class="text-ivory/85 hover:text-gold underline underline-offset-4 transition-colors">${escapeHtmlAttr(ch.label)}</a>`;
+        return `<a href="${escapeHtmlAttr(ch.url.trim())}" target="_blank" rel="noopener noreferrer" aria-label="PUNARVA on ${escapeHtmlAttr(ch.label)}" class="inline-flex items-center gap-2 px-3 py-1.5 border border-gold/40 text-ivory hover:bg-gold hover:text-forest-deep transition-colors">${icon}<span>${escapeHtmlAttr(ch.label)}</span></a>`;
       }
-      return `<span class="text-ivory/60 border border-ivory/15 px-2.5 py-1 text-[10px]">${escapeHtmlAttr(ch.label)} (Configurable)</span>`;
+      return `<button type="button" data-social-pending="${escapeHtmlAttr(ch.key)}" aria-label="${escapeHtmlAttr(ch.label)} (Configurable)" class="inline-flex items-center gap-2 px-3 py-1.5 border border-ivory/20 text-ivory/80 hover:border-gold hover:text-gold transition-colors">${icon}<span>${escapeHtmlAttr(ch.label)}</span></button>`;
     })
     .join("\n            ");
 }

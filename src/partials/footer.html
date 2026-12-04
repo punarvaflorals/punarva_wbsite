@@ -5,21 +5,31 @@
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-ivory/10">
 
-        <!-- Brand Column -->
+        <!-- Brand Column with Official Transparent PUNARVA Logo -->
         <div class="lg:col-span-5 space-y-5">
-          <div class="flex items-center gap-3.5">
-            <svg class="w-8 h-8 text-gold shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.2" />
-              <path d="M32 50C26 45 23 39 26 33C28 37 30 40 32 42C34 40 36 37 38 33C41 39 38 45 32 50Z" stroke="currentColor" stroke-width="1.2" />
-              <path d="M32 34C29 28 36 23 32 16C30 13 32 10 33 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-            </svg>
-            <span class="font-serif text-2xl tracking-[0.28em] text-ivory">PUNARVA</span>
-          </div>
-          <p class="font-serif italic text-xl text-gold">
-            Sacred Origins. Renewed Purpose.
-          </p>
+          <a href="/" class="inline-flex items-center gap-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="PUNARVA Home">
+            <div class="bg-ivory p-2.5 border border-gold/40 shrink-0 shadow-sm">
+              <picture>
+                <source srcset="/images/brand/punarva-logo-transparent.webp" type="image/webp" />
+                <img
+                  src="/images/brand/punarva-logo-transparent.png"
+                  alt="PUNARVA — Sacred Origins. Renewed Purpose. Official Logo"
+                  width="76"
+                  height="76"
+                  decoding="async"
+                  class="w-[72px] h-[72px] object-contain block"
+                />
+              </picture>
+            </div>
+            <div>
+              <span class="block font-serif text-2xl tracking-[0.28em] text-ivory">PUNARVA</span>
+              <span class="block font-serif italic text-lg text-gold mt-1">
+                Sacred Origins. Renewed Purpose.
+              </span>
+            </div>
+          </a>
           <p class="text-xs text-ivory/80 font-light max-w-sm leading-relaxed">
-            A contemporary Indian botanical fragrance house transforming recovered post-ritual temple flowers into refined incense sticks and botanical dhoop. Crafted with intention in Mysuru, Karnataka, India.
+            A contemporary Indian botanical fragrance house transforming recovered post-ritual temple flowers into floral incense sticks and botanical dhoop. Crafted with intention in Mysuru, Karnataka, India.
           </p>
         </div>
 
@@ -37,7 +47,7 @@
           </ul>
         </div>
 
-        <!-- Atelier & Governance -->
+        <!-- Atelier & Social Channels -->
         <div class="lg:col-span-4 space-y-4">
           <span class="block text-[10px] uppercase tracking-nav text-gold mb-4">Atelier &amp; Correspondence</span>
           <p id="footer-origin-text" class="text-xs text-ivory/85 font-light">
@@ -46,7 +56,7 @@
           <p class="text-xs text-ivory/80 font-light">
             Email: <a id="footer-email-link" href="mailto:punarvaflorals@gmail.com" class="text-ivory underline underline-offset-4 hover:text-gold">punarvaflorals@gmail.com</a>
           </p>
-          <div id="footer-social-links" class="pt-1 flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-nav text-ivory/75">
+          <div id="footer-social-links" class="pt-1 flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-nav text-ivory/80">
             {{FOOTER_SOCIAL_HTML}}
           </div>
           <div class="pt-3 flex flex-wrap gap-4">
