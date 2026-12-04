@@ -30,8 +30,8 @@
   };
 
   const STORAGE_KEYS = {
-    config: "punarva_studio_preview_v2",
-    bag: "punarva_ritual_bag_v2",
+    config: "punarva_studio_preview_v3",
+    bag: "punarva_ritual_bag_v3",
     announcementDismissed: "punarva_announcement_dismissed_v1",
   };
 

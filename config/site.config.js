@@ -198,7 +198,7 @@ export const SITE_CONFIG = {
     {
       step: "Step 05 of 06 · Active Node",
       title: "Consumer Ritual",
-      desc: "Packaged in minimalist unbleached paper cylinders and botanical cartons, the finished fragrance enters homes and contemplative spaces—inviting quiet daily rituals.",
+      desc: "Packaged in minimalist recyclable botanical cartons, the finished fragrance enters homes and contemplative spaces—inviting quiet daily rituals.",
     },
     {
       step: "Step 06 of 06 · Active Node",
@@ -277,14 +277,14 @@ export const SITE_CONFIG = {
       num: "06",
       status: "Core Stage + Planned Temple Return",
       title: "Minimalist Packaging & Renewal",
-      subtitle: "Unbleached Paper Cylinders & Community Stewardship",
-      desc: "Finished pieces are housed in recyclable paper tubes and botanical cartons. Where formal operating partnerships are established with temples, a portion of finished incense is returned for sanctum use.",
-      image: "/images/editorial/punarva-incense-marigold-vetiver-tube.webp",
-      imageFallback: "/images/editorial/punarva-incense-marigold-vetiver-tube.jpg",
-      imageWidth: 1200,
-      imageHeight: 896,
+      subtitle: "Botanical Paper Cartons & Community Stewardship",
+      desc: "Finished incense sticks and sandalwood dhoop cones are housed in recyclable botanical paper cartons. Where formal operating partnerships are established with temples, a portion of finished offerings is returned for sanctum use.",
+      image: "/images/editorial/punarva-collection-lineup-stone.webp",
+      imageFallback: "/images/editorial/punarva-collection-lineup-stone.jpg",
+      imageWidth: 1027,
+      imageHeight: 1532,
       imageAlt:
-        "Finished botanical incense sticks beside a minimalist cylindrical kraft paper tube and fresh petals",
+        "Complete PUNARVA packaging lineup showing Earth and Ivory Floral Incense Sticks and Sandalwood Dhoop Cones on stone",
     },
   ],
 
