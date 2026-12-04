@@ -68,7 +68,9 @@ export const SITE_CONFIG = {
     },
   },
 
-  // Product catalogue: verified information preserved; missing fields explicitly marked
+  // Product catalogue: strictly limited to PUNARVA's 2 verified product editions.
+  // Missing details (final price, exact net weight, full ingredient list, scent notes)
+  // are clearly marked as pending until confirmed.
   products: [
     {
       id: "floral-incense-earth-box",
@@ -119,106 +121,6 @@ export const SITE_CONFIG = {
         "PUNARVA Floral Incense Sticks Ivory Edition — ivory and gold botanical box with 20 natural floral incense sticks and dried marigold flowers",
       description:
         "Premium natural floral incense sticks made from recycled post-ritual temple flowers in Mysuru, housed in PUNARVA's minimalist ivory and gold 20-stick box.",
-    },
-    {
-      id: "incense-marigold",
-      slug: "sacred-marigold-vetiver-incense",
-      collection: "Incense",
-      collectionTitle: "PUNARVA Incense",
-      name: "Sacred Marigold & Vetiver Incense",
-      seoTitle: "Sacred Marigold & Vetiver Botanical Incense | PUNARVA Mysuru",
-      seoDescription:
-        "Flower-based botanical incense sticks shaped from renewed temple marigold petals and southern vetiver root, presented in an unbleached paper cylinder.",
-      price: null,
-      priceCurrency: "INR",
-      weight: "30 Sticks · 45g (Configurable)",
-      notes: "Sun-warmed Marigold Floret, Earthy Khus Vetiver, Soft Bark",
-      ingredients:
-        "Renewed temple marigold petals (Tagetes erecta), vetiver root, natural botanical binder (Configurable Spec)",
-      availability: "Pre-Release / Configurable Spec",
-      image: "/images/products/punarva-incense-marigold-vetiver-tube.webp",
-      imageFallback: "/images/products/punarva-incense-marigold-vetiver-tube.jpg",
-      imageWidth: 1200,
-      imageHeight: 896,
-      imageAlt:
-        "PUNARVA Sacred Marigold and Vetiver Incense — natural botanical incense sticks beside a minimalist cylindrical kraft paper container and marigold petals",
-      description:
-        "An understated ritual of fragrance shaped by renewed saffron and orange marigold petals gathered from Mysuru temples, grounded with quiet notes of southern vetiver.",
-    },
-    {
-      id: "incense-jasmine",
-      slug: "mysuru-mallige-sandalwood-note-incense",
-      collection: "Incense",
-      collectionTitle: "PUNARVA Incense",
-      name: "Mysuru Mallige & Sandalwood Note Incense",
-      seoTitle: "Mysuru Mallige & Sandalwood Note Botanical Incense | PUNARVA",
-      seoDescription:
-        "Botanical incense inspired by dawn offerings of Mysuru mallige jasmine petals balanced with warm woody undertones.",
-      price: null,
-      priceCurrency: "INR",
-      weight: "30 Sticks · 45g (Configurable)",
-      notes: "Cream Jasmine Blossom, Warm Heartwood, Gentle Resin",
-      ingredients:
-        "Renewed temple jasmine blossoms (Jasminum sambac), aromatic wood powder, natural botanical binder (Configurable Spec)",
-      availability: "Pre-Release / Configurable Spec",
-      image: "/images/products/punarva-incense-mysuru-mallige-sandalwood.webp",
-      imageFallback: "/images/products/punarva-incense-mysuru-mallige-sandalwood.jpg",
-      imageWidth: 1200,
-      imageHeight: 896,
-      imageAlt:
-        "PUNARVA Mysuru Mallige and Sandalwood Note Incense — floral incense sticks resting on terracotta dish beside jasmine blossoms and vetiver roots",
-      description:
-        "Inspired by dawn offerings of Mysuru mallige jasmine, delicately balanced with warm woody undertones for serene morning or evening contemplation.",
-    },
-    {
-      id: "dhoop-marigold",
-      slug: "temple-botanica-dhoop-cones",
-      collection: "Dhoop",
-      collectionTitle: "PUNARVA Dhoop",
-      name: "Temple Botanica Dhoop Cones",
-      seoTitle: "Temple Botanica Botanical Dhoop Cones | PUNARVA Mysuru",
-      seoDescription:
-        "Coreless bamboo-free botanical dhoop cones crafted from recovered temple flowers for unhurried evening fragrance rituals.",
-      price: null,
-      priceCurrency: "INR",
-      weight: "18 Cones · 60g (Configurable)",
-      notes: "Roasted Marigold Petal, Frankincense Tear, Warm Earth",
-      ingredients:
-        "Dried temple marigold & jasmine petals, natural loban resin, wood base (Configurable Spec)",
-      availability: "Pre-Release / Configurable Spec",
-      image: "/images/products/punarva-dhoop-cones-ceramic-dish.webp",
-      imageFallback: "/images/products/punarva-dhoop-cones-ceramic-dish.jpg",
-      imageWidth: 1200,
-      imageHeight: 896,
-      imageAlt:
-        "PUNARVA Temple Botanica Dhoop Cones — coreless botanical dhoop cones on a handcrafted ceramic resting dish with marigold petals",
-      description:
-        "A deeper expression of ritual crafted from renewed temple flowers formed into coreless cones. Releases a rich, sculptural plume of warm botanical smoke.",
-    },
-    {
-      id: "dhoop-amber",
-      slug: "sacred-floret-natural-resin-dhoop",
-      collection: "Dhoop",
-      collectionTitle: "PUNARVA Dhoop",
-      name: "Sacred Floret & Natural Resin Dhoop",
-      seoTitle: "Sacred Floret & Natural Resin Botanical Dhoop | PUNARVA Mysuru",
-      seoDescription:
-        "Botanical dhoop cones pairing sun-dried temple petals with traditional Indian tree resins for grounding late-afternoon rituals.",
-      price: null,
-      priceCurrency: "INR",
-      weight: "18 Cones · 60g (Configurable)",
-      notes: "Dried Temple Blossoms, Golden Tree Resin, Cedar",
-      ingredients:
-        "Segregated temple floral powder, natural forest resin, aromatic bark binder (Configurable Spec)",
-      availability: "Pre-Release / Configurable Spec",
-      image: "/images/products/punarva-dhoop-floret-natural-resin.webp",
-      imageFallback: "/images/products/punarva-dhoop-floret-natural-resin.jpg",
-      imageWidth: 1200,
-      imageHeight: 896,
-      imageAlt:
-        "PUNARVA Sacred Floret and Natural Resin Dhoop — botanical dhoop cones arranged on brass plate with dried rose petals and natural tree resin",
-      description:
-        "Formulated for unhurried late-afternoon rituals, pairing sun-dried temple petals with traditional Indian tree resins.",
     },
   ],
 

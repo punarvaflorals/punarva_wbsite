@@ -30,8 +30,8 @@
   };
 
   const STORAGE_KEYS = {
-    config: "punarva_studio_preview_v1",
-    bag: "punarva_ritual_bag_v1",
+    config: "punarva_studio_preview_v2",
+    bag: "punarva_ritual_bag_v2",
     announcementDismissed: "punarva_announcement_dismissed_v1",
   };
 
@@ -145,7 +145,7 @@
         const priceLabel = formatPriceDisplay(prod.price);
         card.innerHTML =
           "<div>" +
-          `<div class="editorial-img-wrap aspect-square bg-cream cursor-pointer" data-open-prod="${escapeHtml(prod.id)}">` +
+          `<div class="editorial-img-wrap aspect-[4/5] bg-cream cursor-pointer" data-open-prod="${escapeHtml(prod.id)}">` +
           buildPictureHtml(prod, "w-full h-full object-cover", false) +
           `<div class="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[9px] uppercase tracking-nav text-forest">${escapeHtml(prod.collectionTitle)}</div>` +
           "</div>" +
@@ -176,9 +176,38 @@
         (p) => activeCategoryFilter === "All" || p.collection === activeCategoryFilter
       );
       if (countLabel) {
-        countLabel.textContent = `Showing ${filtered.length} Botanical Edition${
-          filtered.length === 1 ? "" : "s"
-        }`;
+        countLabel.textContent =
+          filtered.length > 0
+            ? `Showing ${filtered.length} Product Edition${filtered.length === 1 ? "" : "s"}`
+            : "Botanical Dhoop — Upcoming Expression";
+      }
+      if (filtered.length === 0) {
+        const preview = document.createElement("article");
+        preview.className =
+          "md:col-span-2 bg-cream/40 border border-charcoal/10 grid grid-cols-1 md:grid-cols-12 overflow-hidden";
+        preview.innerHTML =
+          '<div class="md:col-span-5 editorial-img-wrap aspect-[4/3] md:aspect-auto bg-cream">' +
+          '<picture><source srcset="/images/products/punarva-dhoop-cones-ceramic-dish.webp" type="image/webp" />' +
+          '<img src="/images/products/punarva-dhoop-cones-ceramic-dish.jpg" alt="PUNARVA Botanical Dhoop visual preview" width="1200" height="896" loading="lazy" decoding="async" class="w-full h-full object-cover" /></picture>' +
+          "</div>" +
+          '<div class="md:col-span-7 p-8 sm:p-10 flex flex-col justify-between">' +
+          "<div>" +
+          '<span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Upcoming Expression · Visual Preview</span>' +
+          '<h2 class="font-serif text-3xl text-charcoal mt-2">PUNARVA Botanical Dhoop</h2>' +
+          '<p class="mt-3 text-sm text-charcoal/85 font-light leading-relaxed">' +
+          "Our coreless botanical dhoop collection is currently in development and not yet listed for ordering. Our active product listings feature our 20-stick Floral Incense Sticks (Earth Edition and Ivory Edition)." +
+          "</p>" +
+          "</div>" +
+          '<div class="mt-6 pt-4 border-t border-charcoal/10 flex flex-wrap gap-3">' +
+          '<button type="button" data-cat-btn-reset="Incense" class="px-5 py-3 bg-forest text-ivory text-[10px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">View Floral Incense Sticks</button>' +
+          '<a href="/contact" class="px-5 py-3 border border-forest text-forest text-[10px] uppercase tracking-nav hover:bg-forest hover:text-ivory transition-colors">Enquire About Upcoming Dhoop</a>' +
+          "</div>" +
+          "</div>";
+        catGrid.appendChild(preview);
+        const resetFilterBtn = preview.querySelector("[data-cat-btn-reset]");
+        if (resetFilterBtn) {
+          resetFilterBtn.addEventListener("click", () => setCategoryFilter("Incense"));
+        }
       }
       filtered.forEach((prod) => {
         const card = document.createElement("article");
@@ -925,22 +954,22 @@
 
     const ritualMoods = {
       dawn: {
-        tag: "Recommended Ritual · Collection One",
-        title: "Sacred Marigold & Vetiver Incense",
-        desc: "Ideal for early-morning stillness beside an open window. Releases a fine, unhurried stream of warm botanical fragrance.",
-        id: "incense-marigold",
+        tag: "Recommended Ritual · PUNARVA Incense",
+        title: "PUNARVA Floral Incense Sticks — Ivory Edition",
+        desc: "Ideal for early-morning stillness beside an open window. Crafted from recycled post-ritual temple flowers in our ivory 20-stick box.",
+        id: "floral-incense-ivory-box",
       },
       dusk: {
-        tag: "Recommended Ritual · Collection Two",
-        title: "Temple Botanica Dhoop Cones",
-        desc: "Crafted for evening transitions. Coreless botanical cones release an earthy, grounding plume over raw stoneware.",
-        id: "dhoop-marigold",
+        tag: "Recommended Ritual · PUNARVA Incense",
+        title: "PUNARVA Floral Incense Sticks — Earth Edition",
+        desc: "Suited for grounded evening rituals and quiet contemplation. Crafted from recycled temple flowers in our earth-toned 20-stick box.",
+        id: "floral-incense-earth-box",
       },
       sanctuary: {
-        tag: "Recommended Ritual · Collection One",
-        title: "Mysuru Mallige & Sandalwood Note Incense",
-        desc: "Soft cream jasmine petals paired with warm heartwood notes—suited for reading, study, and unhurried reflection.",
-        id: "incense-jasmine",
+        tag: "Recommended Ritual · PUNARVA Incense",
+        title: "PUNARVA Floral Incense Sticks — Ivory Edition",
+        desc: "Designed for reading, study, and calm indoor spaces—honouring sacred floral origins with unhurried fragrance.",
+        id: "floral-incense-ivory-box",
       },
     };
 
