@@ -256,6 +256,13 @@
     document.getElementById("modal-product-status").textContent = prod.collectionTitle;
     const packBadgeEl = document.getElementById("modal-product-packbadge");
     if (packBadgeEl) packBadgeEl.textContent = prod.weight;
+    const modalPriceEl = document.getElementById("modal-product-price");
+    if (modalPriceEl) {
+      modalPriceEl.textContent =
+        typeof prod.price === "number" && prod.price > 0
+          ? `₹${prod.price.toLocaleString("en-IN")}`
+          : "";
+    }
     document.getElementById("modal-product-name").textContent = prod.name;
     document.getElementById("modal-product-desc").textContent = prod.description;
     document.getElementById("modal-product-notes").textContent = prod.notes;
@@ -445,8 +452,13 @@
       ? SITE_CONFIG.products.find((p) => p.id === paramProductId || p.slug === paramProductId)
       : null;
 
+    const priceTag =
+      matchedProd && typeof matchedProd.price === "number" && matchedProd.price > 0
+        ? `₹${matchedProd.price.toLocaleString("en-IN")}`
+        : "";
+
     if (matchedProd && prodEl) {
-      const fullOptionValue = `${matchedProd.name} (${matchedProd.weight})`;
+      const fullOptionValue = `${matchedProd.name} (${matchedProd.weight}${priceTag ? ` · ${priceTag}` : ""})`;
       const optExists = Array.from(prodEl.options).some((o) => o.value === fullOptionValue);
       if (optExists) prodEl.value = fullOptionValue;
     }
@@ -469,7 +481,7 @@
         subjectEl.value = `${actionLabel} — ${matchedProd.name}`;
       }
       if (messageEl && !messageEl.value) {
-        messageEl.value = `Hello PUNARVA,\n\nI would like to submit a ${actionLabel.toLowerCase()} for:\n- ${matchedProd.name} (${matchedProd.weight})\n\nCould you please share current pricing, pack availability, and dispatch timelines?\n\nThank you.`;
+        messageEl.value = `Hello PUNARVA,\n\nI would like to submit a ${actionLabel.toLowerCase()} for:\n- ${matchedProd.name} (${matchedProd.weight}${priceTag ? ` · ${priceTag}` : ""})\n\nCould you please share batch availability and dispatch details?\n\nThank you.`;
       }
     } else if (paramIntent === "wholesale") {
       if (subjectEl && !subjectEl.value) {

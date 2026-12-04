@@ -124,10 +124,8 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
   }
 
   if (pageKey === "collection" || pageKey === "home") {
-    const productItems = SITE_CONFIG.products.map((prod, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      item: {
+    const productItems = SITE_CONFIG.products.map((prod, idx) => {
+      const productEntity = {
         "@type": "Product",
         name: prod.name,
         description: prod.description,
@@ -146,8 +144,21 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
           name: SITE_CONFIG.brand.name,
         },
         material: "Recovered post-ritual temple flowers and natural botanical binders",
-      },
-    }));
+      };
+      if (typeof prod.price === "number" && prod.price > 0) {
+        productEntity.offers = {
+          "@type": "Offer",
+          priceCurrency: prod.priceCurrency || "INR",
+          price: String(prod.price),
+          url: `${siteUrl}/collection#${prod.slug}`,
+        };
+      }
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        item: productEntity,
+      };
+    });
 
     graph.push({
       "@type": "ItemList",
