@@ -55,13 +55,13 @@ export const SITE_CONFIG = {
     googleBusinessProfileUrl: "",
   },
 
-  // Configurable social channels — populate url when official accounts launch
+  // Configurable social channels
   social: {
     instagram: {
       key: "instagram",
       label: "Instagram",
-      handle: "",
-      url: "",
+      handle: "@punarva_florals",
+      url: "https://www.instagram.com/punarva_florals?bqrl=MW8zMGxkeWEyaHQ4ZQ==",
     },
     youtube: {
       key: "youtube",
