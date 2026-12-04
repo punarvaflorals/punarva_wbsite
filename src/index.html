@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+{{HEAD_SEO}}
+</head>
+<body class="bg-ivory text-charcoal selection:bg-forest selection:text-ivory paper-texture min-h-screen flex flex-col">
+{{HEADER}}
+
+  <main id="app-main" class="flex-grow">
+    <!-- SECTION 1 — FULL-SCREEN HERO -->
+    <section class="relative min-h-[88vh] lg:min-h-[92vh] w-full flex items-end lg:items-center overflow-hidden bg-charcoal text-ivory">
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <picture>
+          <source srcset="/images/editorial/punarva-hero-temple-marigold-jasmine-smoke.webp" type="image/webp" />
+          <img
+            src="/images/editorial/punarva-hero-temple-marigold-jasmine-smoke.jpg"
+            alt="Freshly offered saffron and orange marigold flowers, scattered cream jasmine petals, subtle botanical foliage, and rising incense smoke in warm dawn light"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-full object-cover object-center animate-hero-zoom"
+          />
+        </picture>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#12100E]/90 via-[#12100E]/55 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#12100E]/85 via-transparent to-[#12100E]/30"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-3 mb-6 reveal-up">
+            <span class="w-8 h-[1px] bg-gold"></span>
+            <span id="hero-origin-badge" class="text-[11px] uppercase tracking-wideLabel text-gold font-medium">
+              Mysuru, Karnataka, India · Botanical Fragrance House
+            </span>
+          </div>
+
+          <h1 id="hero-headline" class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[82px] leading-[1.03] tracking-tight text-ivory reveal-up delay-100">
+            Sacred Origins.<br />
+            <span class="italic font-light text-cream">Renewed Purpose.</span>
+          </h1>
+
+          <p id="hero-subtext" class="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-ivory/90 font-light max-w-lg leading-relaxed reveal-up delay-200">
+            From sacred temple flowers to timeless fragrance—botanical incense sticks and botanical dhoop crafted in Mysuru.
+          </p>
+
+          <div class="mt-10 sm:mt-12 flex flex-wrap items-center gap-4 sm:gap-6 reveal-up delay-300">
+            <a
+              href="/our-story"
+              class="px-8 py-4 bg-forest text-ivory text-xs uppercase tracking-nav border border-gold/50 hover:bg-gold hover:text-forest-deep transition-all duration-500 shadow-lg"
+            >
+              Discover Our Story
+            </a>
+            <a
+              href="/collection"
+              class="px-8 py-4 bg-ivory/10 backdrop-blur-sm text-ivory text-xs uppercase tracking-nav border border-ivory/35 hover:bg-ivory hover:text-charcoal transition-all duration-500"
+            >
+              Explore the Collection
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-16 lg:mt-24 pt-6 border-t border-ivory/15 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-3xl text-xs text-ivory/80 reveal-up delay-400">
+          <div>
+            <span class="block text-[10px] uppercase tracking-nav text-gold/95 mb-1">Botanical Source</span>
+            <span class="font-serif text-base text-ivory">Upcycled Temple Marigold &amp; Jasmine</span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-nav text-gold/95 mb-1">Core Expressions</span>
+            <span class="font-serif text-base text-ivory">Floral Incense Sticks &amp; Botanical Dhoop</span>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <span class="block text-[10px] uppercase tracking-nav text-gold/95 mb-1">Ethos</span>
+            <span class="font-serif text-base text-ivory">Circular Temple Stewardship</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — THE PHILOSOPHY -->
+    <section id="home-philosophy" class="py-24 sm:py-32 lg:py-36 bg-ivory text-charcoal border-b border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-7">
+            <div class="editorial-img-wrap bg-cream shadow-sm">
+              <picture>
+                <source srcset="/images/editorial/punarva-mysuru-marigold-jasmine-basket.webp" type="image/webp" />
+                <img
+                  src="/images/editorial/punarva-mysuru-marigold-jasmine-basket.jpg"
+                  alt="Freshly collected marigold and jasmine flowers arranged in a shallow traditional woven basket on natural stone in morning sunlight"
+                  width="1200"
+                  height="896"
+                  class="w-full h-auto object-cover aspect-[4/3]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-[11px] tracking-editorial uppercase text-charcoal-muted">
+              <span>Fig. 01 — Dawn Floral Gathering, Mysuru</span>
+              <span>Tagetes erecta &amp; Jasminum sambac</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 lg:pl-4">
+            <div class="inline-flex items-center gap-3 mb-5">
+              <span class="w-6 h-[1px] bg-forest"></span>
+              <span class="text-[11px] uppercase tracking-nav text-forest font-medium">The Philosophy</span>
+            </div>
+
+            <h2 id="philosophy-headline" class="font-serif text-4xl sm:text-5xl lg:text-[52px] leading-[1.12] text-charcoal">
+              Some offerings deserve a second life.
+            </h2>
+
+            <p id="philosophy-body" class="mt-7 text-base sm:text-[17px] leading-[1.8] text-charcoal/85 font-light">
+              Every day, flowers are offered in devotion at temples across India. When their ritual journey ends, a new one can begin. PUNARVA reimagines these recovered post-ritual temple flowers as eco-conscious fragrance products—giving each flower a renewed purpose through flower-based incense and botanical dhoop.
+            </p>
+
+            <div class="mt-8 pt-6 border-t border-charcoal/10">
+              <p class="font-serif italic text-lg text-forest">
+                “Honouring both the devotion of the offering and the integrity of the earth.”
+              </p>
+            </div>
+
+            <div class="mt-9">
+              <a
+                href="/our-story"
+                class="luxury-link text-xs uppercase tracking-nav text-forest font-medium hover:text-gold transition-colors"
+              >
+                <span>The PUNARVA Philosophy</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 — FROM FLOWERS TO FRAGRANCE (4-STAGE JOURNEY) -->
+    <section id="home-journey" class="py-24 sm:py-32 bg-cream/65 text-charcoal border-b border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16">
+          <div>
+            <div class="inline-flex items-center gap-3 mb-4">
+              <span class="w-6 h-[1px] bg-forest"></span>
+              <span class="text-[11px] uppercase tracking-nav text-forest font-medium">Circular Transformation</span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-[52px] leading-[1.1] text-charcoal">
+              From flowers to fragrance.
+            </h2>
+          </div>
+          <div class="flex items-center gap-4">
+            <p class="text-xs uppercase tracking-editorial text-charcoal-muted mr-2 hidden sm:block">
+              Four Stages of Renewal
+            </p>
+            <a
+              href="/our-process"
+              class="text-xs uppercase tracking-nav px-5 py-2.5 border border-forest text-forest hover:bg-forest hover:text-ivory transition-colors"
+            >
+              Examine Full Process →
+            </a>
+          </div>
+        </div>
+
+        <!-- Thin Connecting Progress Line (Desktop) -->
+        <div class="hidden lg:flex items-center justify-between mb-8 px-2" aria-hidden="true">
+          <div class="flex items-center w-full">
+            <span class="w-3 h-3 rounded-full bg-forest shrink-0"></span>
+            <div class="h-[1px] bg-gold/60 flex-grow"></div>
+            <span class="w-3 h-3 rounded-full bg-forest shrink-0"></span>
+            <div class="h-[1px] bg-gold/60 flex-grow"></div>
+            <span class="w-3 h-3 rounded-full bg-forest shrink-0"></span>
+            <div class="h-[1px] bg-gold/60 flex-grow"></div>
+            <span class="w-3 h-3 rounded-full bg-gold shrink-0"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <article class="group bg-ivory border border-charcoal/10 flex flex-col justify-between transition-all duration-500 hover:border-gold/70 hover:shadow-md">
+            <div>
+              <div class="editorial-img-wrap aspect-[4/3] bg-charcoal">
+                <picture>
+                  <source srcset="/images/editorial/punarva-stage-01-temple-floral-offering.webp" type="image/webp" />
+                  <img
+                    src="/images/editorial/punarva-stage-01-temple-floral-offering.jpg"
+                    alt="01 The Offering — Temple marigold garlands and jasmine blossoms gathered after morning rituals"
+                    width="1200"
+                    height="896"
+                    class="w-full h-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div class="absolute top-3 left-3 bg-forest/90 text-ivory px-3 py-1 text-[11px] tracking-nav uppercase">
+                  01
+                </div>
+              </div>
+              <div class="p-6 sm:p-7">
+                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage One</span>
+                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">01 — The Offering</h3>
+                <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
+                  Flowers gathered after temple rituals. Sacred marigold garlands and jasmine blossoms are respectfully collected once daily ceremonies conclude.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-5 pt-3 border-t border-charcoal/5 flex items-center justify-between text-[11px] text-charcoal-muted uppercase tracking-editorial">
+              <span>Sacred Botanicals</span>
+              <span>Dawn Collection</span>
+            </div>
+          </article>
+
+          <article class="group bg-ivory border border-charcoal/10 flex flex-col justify-between transition-all duration-500 hover:border-gold/70 hover:shadow-md">
+            <div>
+              <div class="editorial-img-wrap aspect-[4/3] bg-charcoal">
+                <picture>
+                  <source srcset="/images/editorial/punarva-mysuru-marigold-jasmine-basket.webp" type="image/webp" />
+                  <img
+                    src="/images/editorial/punarva-mysuru-marigold-jasmine-basket.jpg"
+                    alt="02 The Collection — Careful segregation and selection of usable temple floral material"
+                    width="1200"
+                    height="896"
+                    class="w-full h-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div class="absolute top-3 left-3 bg-forest/90 text-ivory px-3 py-1 text-[11px] tracking-nav uppercase">
+                  02
+                </div>
+              </div>
+              <div class="p-6 sm:p-7">
+                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage Two</span>
+                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">02 — The Collection</h3>
+                <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
+                  Careful segregation and selection of usable floral material. Threads, stems, and non-botanical elements are separated by hand to isolate pure petals.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-5 pt-3 border-t border-charcoal/5 flex items-center justify-between text-[11px] text-charcoal-muted uppercase tracking-editorial">
+              <span>Hand Segregation</span>
+              <span>Petal Purity</span>
+            </div>
+          </article>
+
+          <article class="group bg-ivory border border-charcoal/10 flex flex-col justify-between transition-all duration-500 hover:border-gold/70 hover:shadow-md">
+            <div>
+              <div class="editorial-img-wrap aspect-[4/3] bg-charcoal">
+                <picture>
+                  <source srcset="/images/editorial/punarva-craft-petal-sorting-stone-table.webp" type="image/webp" />
+                  <img
+                    src="/images/editorial/punarva-craft-petal-sorting-stone-table.jpg"
+                    alt="03 The Craft — Temple flowers dried, processed, blended, and formed into incense and dhoop"
+                    width="1376"
+                    height="768"
+                    class="w-full h-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div class="absolute top-3 left-3 bg-forest/90 text-ivory px-3 py-1 text-[11px] tracking-nav uppercase">
+                  03
+                </div>
+              </div>
+              <div class="p-6 sm:p-7">
+                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage Three</span>
+                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">03 — The Craft</h3>
+                <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
+                  Flowers dried, processed, blended, and formed into sustainable incense sticks and botanical dhoop using traditional natural binders and aromatic woods.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-5 pt-3 border-t border-charcoal/5 flex items-center justify-between text-[11px] text-charcoal-muted uppercase tracking-editorial">
+              <span>Small-Batch Craft</span>
+              <span>Mysuru Atelier</span>
+            </div>
+          </article>
+
+          <article class="group bg-ivory border border-charcoal/10 flex flex-col justify-between transition-all duration-500 hover:border-gold/70 hover:shadow-md">
+            <div>
+              <div class="editorial-img-wrap aspect-[4/3] bg-charcoal">
+                <picture>
+                  <source srcset="/images/editorial/punarva-fragrance-ritual-stone-incense-smoke.webp" type="image/webp" />
+                  <img
+                    src="/images/editorial/punarva-fragrance-ritual-stone-incense-smoke.jpg"
+                    alt="04 The Renewal — Finished botanical fragrance products burning softly in a quiet interior"
+                    width="1376"
+                    height="768"
+                    class="w-full h-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div class="absolute top-3 left-3 bg-gold text-forest-deep font-semibold px-3 py-1 text-[11px] tracking-nav uppercase">
+                  04
+                </div>
+              </div>
+              <div class="p-6 sm:p-7">
+                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage Four</span>
+                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">04 — The Renewal</h3>
+                <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
+                  Finished fragrance products returned to homes and, where formal operating partnerships permit, shared back with originating temple communities.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-5 pt-3 border-t border-charcoal/5 flex items-center justify-between text-[11px] text-charcoal-muted uppercase tracking-editorial">
+              <span>Contemplative Ritual</span>
+              <span>Partner Aligned</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="mt-8 text-xs text-charcoal-muted italic font-light">
+          *Operational Note: Temple community return initiatives operate specifically where formal temple partnership arrangements are established and active.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — THE PRODUCT COLLECTION -->
+    <section id="home-collection" class="py-24 sm:py-32 lg:py-36 bg-ivory text-charcoal border-b border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-6 h-[1px] bg-gold"></span>
+            <span class="text-[11px] uppercase tracking-nav text-forest font-medium">The Fragrance House</span>
+            <span class="w-6 h-[1px] bg-gold"></span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-[1.1] text-charcoal">
+            The Product Collection
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-charcoal/80 font-light leading-relaxed">
+            Signature expressions of renewed temple botanicals—flower-based incense sticks and botanical dhoop crafted in Mysuru.
+          </p>
+        </div>
+
+        <!-- Two Primary Collection Editorial Panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14">
+          <div class="group bg-cream/45 border border-charcoal/10 flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="editorial-img-wrap aspect-[4/3] bg-[#DFD3C3]">
+                <picture>
+                  <source srcset="/images/products/punarva-incense-marigold-vetiver-tube.webp" type="image/webp" />
+                  <img
+                    src="/images/products/punarva-incense-marigold-vetiver-tube.jpg"
+                    alt="PUNARVA Incense — Natural botanical incense sticks beside a minimalist cylindrical kraft paper container"
+                    width="1200"
+                    height="896"
+                    class="w-full h-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div class="absolute top-4 left-4 bg-ivory/95 backdrop-blur-sm px-3.5 py-1.5 text-[10px] uppercase tracking-nav text-forest border border-charcoal/10">
+                  Collection One
+                </div>
+              </div>
+              <div class="p-8 sm:p-10">
+                <div class="flex items-center justify-between gap-4">
+                  <h3 class="font-serif text-3xl sm:text-4xl text-charcoal">PUNARVA Incense</h3>
+                  <span class="text-xs uppercase tracking-editorial text-forest bg-botanical/20 px-3 py-1">Botanical Sticks</span>
+                </div>
+                <p class="mt-4 text-base sm:text-[17px] text-charcoal/85 font-light leading-relaxed">
+                  “An understated ritual of fragrance, shaped by the beauty of renewed botanicals.”
+                </p>
+                <div class="mt-6 pt-6 border-t border-charcoal/10 grid grid-cols-2 gap-4 text-xs text-charcoal/80">
+                  <div>
+                    <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Presentation</span>
+                    <span>Signature Botanical Boxes &amp; Cylinders</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Botanical Base</span>
+                    <span>Recovered Temple Flowers</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-8 sm:px-10 pb-8">
+              <a
+                href="/collection?category=Incense"
+                class="inline-block text-center w-full sm:w-auto px-8 py-4 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-all duration-300"
+              >
+                Discover Incense
+              </a>
+            </div>
+          </div>
+
+          <div class="group bg-cream/45 border border-charcoal/10 flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="editorial-img-wrap aspect-[4/3] bg-[#D8CBB8]">
+                <picture>
+                  <source srcset="/images/products/punarva-dhoop-cones-ceramic-dish.webp" type="image/webp" />
+                  <img
+                    src="/images/products/punarva-dhoop-cones-ceramic-dish.jpg"
+                    alt="PUNARVA Dhoop — Coreless botanical dhoop cones arranged on a sculptural ceramic dish with marigold petals"
+                    width="1200"
+                    height="896"
+                    class="w-full h-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div class="absolute top-4 left-4 bg-ivory/95 backdrop-blur-sm px-3.5 py-1.5 text-[10px] uppercase tracking-nav text-forest border border-charcoal/10">
+                  Collection Two
+                </div>
+              </div>
+              <div class="p-8 sm:p-10">
+                <div class="flex items-center justify-between gap-4">
+                  <h3 class="font-serif text-3xl sm:text-4xl text-charcoal">PUNARVA Dhoop</h3>
+                  <span class="text-xs uppercase tracking-editorial text-forest bg-botanical/20 px-3 py-1">Coreless Botanical Cones</span>
+                </div>
+                <p class="mt-4 text-base sm:text-[17px] text-charcoal/85 font-light leading-relaxed">
+                  “A deeper expression of ritual, crafted from flowers given a new beginning.”
+                </p>
+                <div class="mt-6 pt-6 border-t border-charcoal/10 grid grid-cols-2 gap-4 text-xs text-charcoal/80">
+                  <div>
+                    <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Form</span>
+                    <span>Sculptural Bamboo-Free Cones</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Atmosphere</span>
+                    <span>Warm Earthy &amp; Resinous Undertones</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-8 sm:px-10 pb-8">
+              <a
+                href="/collection?category=Dhoop"
+                class="inline-block text-center w-full sm:w-auto px-8 py-4 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-all duration-300"
+              >
+                Discover Dhoop
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Signature Editions Grid -->
+        <div class="mt-20 pt-14 border-t border-charcoal/10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Signature Fragrance Editions</span>
+              <h3 class="font-serif text-3xl text-charcoal mt-1">Explore Individual Offerings</h3>
+            </div>
+            <div class="flex items-center gap-4">
+              <button
+                id="home-edit-specs-btn"
+                type="button"
+                class="text-xs uppercase tracking-nav text-forest underline underline-offset-4 hover:text-gold"
+              >
+                Studio Configurator
+              </button>
+              <a
+                href="/collection"
+                class="text-xs uppercase tracking-nav px-4 py-2 bg-cream text-charcoal hover:bg-forest hover:text-ivory transition-colors"
+              >
+                View Full Catalogue →
+              </a>
+            </div>
+          </div>
+
+          <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 — A CLOSER LOOK AT THE CRAFT -->
+    <section id="home-craft" class="py-24 sm:py-32 bg-charcoal text-ivory overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="inline-flex items-center gap-3 mb-5">
+              <span class="w-6 h-[1px] bg-gold"></span>
+              <span class="text-[11px] uppercase tracking-nav text-gold">A Closer Look at the Craft</span>
+            </div>
+
+            <h2 id="craft-headline" class="font-serif text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] text-ivory">
+              Crafted with intention.
+            </h2>
+
+            <p id="craft-body" class="mt-6 text-base sm:text-[17px] leading-[1.8] text-ivory/85 font-light">
+              From the careful selection of temple flowers to the final fragrance, every stage is an opportunity to honour the material, the ritual, and the people behind the craft.
+            </p>
+
+            <div class="mt-9 space-y-5 border-t border-ivory/15 pt-7">
+              <div class="flex items-start gap-4">
+                <span class="text-xs font-serif italic text-gold mt-0.5">I.</span>
+                <div>
+                  <h3 class="text-xs uppercase tracking-nav text-ivory font-medium">Botanical Sorting</h3>
+                  <p class="text-xs text-ivory/75 mt-1 leading-relaxed">
+                    Collected temple blossoms are inspected on stone worktables to separate fresh marigold and jasmine petals from cotton garland threads.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <span class="text-xs font-serif italic text-gold mt-0.5">II.</span>
+                <div>
+                  <h3 class="text-xs uppercase tracking-nav text-ivory font-medium">Gentle Dehydration &amp; Milling</h3>
+                  <p class="text-xs text-ivory/75 mt-1 leading-relaxed">
+                    Petals are dried under controlled airflow and milled into a fine botanical base before blending with aromatic woods and resins.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <span class="text-xs font-serif italic text-gold mt-0.5">III.</span>
+                <div>
+                  <h3 class="text-xs uppercase tracking-nav text-ivory font-medium">Considered Packaging</h3>
+                  <p class="text-xs text-ivory/75 mt-1 leading-relaxed">
+                    Presented in unbleached paper cylinders and recyclable botanical board designed to protect fragrance integrity without excess ornamentation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10">
+              <a
+                href="/our-process"
+                class="luxury-link text-xs uppercase tracking-nav text-gold hover:text-ivory transition-colors"
+              >
+                <span>Explore Our Process</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 order-1 lg:order-2">
+            <div class="editorial-img-wrap border border-ivory/15">
+              <picture>
+                <source srcset="/images/editorial/punarva-craft-petal-sorting-stone-table.webp" type="image/webp" />
+                <img
+                  src="/images/editorial/punarva-craft-petal-sorting-stone-table.jpg"
+                  alt="Hands sorting marigold petals and jasmine blossoms on a clean natural stone work surface beside dried botanical powder and incense sticks"
+                  width="1376"
+                  height="768"
+                  class="w-full h-auto object-cover aspect-[16/10]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-[11px] uppercase tracking-editorial text-ivory/65">
+              <span>Mysuru Craft Studio — Material Preparation</span>
+              <span>Botanical Integrity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 — THE CLOSED LOOP -->
+    <section id="home-closed-loop" class="py-24 sm:py-32 bg-cream text-charcoal border-b border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-6 h-[1px] bg-forest"></span>
+            <span class="text-[11px] uppercase tracking-nav text-forest font-medium">The Circular Model</span>
+            <span class="w-6 h-[1px] bg-forest"></span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] text-charcoal">
+            Nothing sacred should be wasted.
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+            PUNARVA is designed to divert usable temple floral material from routine disposal and transform it into natural aromatic products. Select any node in the cycle below to inspect each stage.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col items-center justify-center">
+            <div class="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive PUNARVA Closed Loop Circular Diagram">
+                <circle cx="200" cy="200" r="156" stroke="#173D30" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.45" />
+                <circle cx="200" cy="200" r="140" stroke="#173D30" stroke-width="1.2" stroke-opacity="0.85" />
+                <circle cx="200" cy="200" r="88" stroke="#B89552" stroke-width="0.8" stroke-opacity="0.5" />
+                <path d="M200 54 L206 60 L194 60 Z" fill="#B89552" />
+
+                <g class="loop-node cursor-pointer" data-loop-index="0" tabindex="0" role="button" aria-label="Step 1: Temple Offering">
+                  <circle cx="200" cy="60" r="22" fill="#173D30" stroke="#B89552" stroke-width="1.5" />
+                  <text x="200" y="64" text-anchor="middle" fill="#F7F1E5" font-size="11" font-family="Manrope" letter-spacing="1">01</text>
+                  <text x="200" y="25" text-anchor="middle" fill="#302820" font-size="10" font-family="Manrope" font-weight="600" letter-spacing="1.5">TEMPLE OFFERING</text>
+                </g>
+
+                <g class="loop-node cursor-pointer" data-loop-index="1" tabindex="0" role="button" aria-label="Step 2: Collection">
+                  <circle cx="321" cy="130" r="22" fill="#F7F1E5" stroke="#173D30" stroke-width="1.5" />
+                  <text x="321" y="134" text-anchor="middle" fill="#173D30" font-size="11" font-family="Manrope" letter-spacing="1">02</text>
+                  <text x="321" y="96" text-anchor="middle" fill="#302820" font-size="10" font-family="Manrope" font-weight="500" letter-spacing="1.2">COLLECTION</text>
+                </g>
+
+                <g class="loop-node cursor-pointer" data-loop-index="2" tabindex="0" role="button" aria-label="Step 3: Processing">
+                  <circle cx="321" cy="270" r="22" fill="#F7F1E5" stroke="#173D30" stroke-width="1.5" />
+                  <text x="321" y="274" text-anchor="middle" fill="#173D30" font-size="11" font-family="Manrope" letter-spacing="1">03</text>
+                  <text x="321" y="308" text-anchor="middle" fill="#302820" font-size="10" font-family="Manrope" font-weight="500" letter-spacing="1.2">PROCESSING</text>
+                </g>
+
+                <g class="loop-node cursor-pointer" data-loop-index="3" tabindex="0" role="button" aria-label="Step 4: Incense and Dhoop">
+                  <circle cx="200" cy="340" r="22" fill="#F7F1E5" stroke="#173D30" stroke-width="1.5" />
+                  <text x="200" y="344" text-anchor="middle" fill="#173D30" font-size="11" font-family="Manrope" letter-spacing="1">04</text>
+                  <text x="200" y="378" text-anchor="middle" fill="#302820" font-size="10" font-family="Manrope" font-weight="500" letter-spacing="1.2">INCENSE &amp; DHOOP</text>
+                </g>
+
+                <g class="loop-node cursor-pointer" data-loop-index="4" tabindex="0" role="button" aria-label="Step 5: Consumer Ritual">
+                  <circle cx="79" cy="270" r="22" fill="#F7F1E5" stroke="#173D30" stroke-width="1.5" />
+                  <text x="79" y="274" text-anchor="middle" fill="#173D30" font-size="11" font-family="Manrope" letter-spacing="1">05</text>
+                  <text x="79" y="308" text-anchor="middle" fill="#302820" font-size="10" font-family="Manrope" font-weight="500" letter-spacing="1.2">CONSUMER RITUAL</text>
+                </g>
+
+                <g class="loop-node cursor-pointer" data-loop-index="5" tabindex="0" role="button" aria-label="Step 6: Renewed Purpose">
+                  <circle cx="79" cy="130" r="22" fill="#F7F1E5" stroke="#173D30" stroke-width="1.5" />
+                  <text x="79" y="134" text-anchor="middle" fill="#173D30" font-size="11" font-family="Manrope" letter-spacing="1">06</text>
+                  <text x="79" y="96" text-anchor="middle" fill="#302820" font-size="10" font-family="Manrope" font-weight="500" letter-spacing="1.2">RENEWED PURPOSE</text>
+                </g>
+
+                <text x="200" y="192" text-anchor="middle" fill="#173D30" font-size="16" font-family="Cormorant Garamond" letter-spacing="4">PUNARVA</text>
+                <text x="200" y="212" text-anchor="middle" fill="#9E7E40" font-size="9" font-family="Manrope" letter-spacing="2.5">CLOSED LOOP</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-8">
+            <div id="loop-detail-card" class="bg-ivory p-8 sm:p-10 border border-forest/20 shadow-sm">
+              <div class="flex items-center justify-between border-b border-charcoal/10 pb-4">
+                <span id="loop-stage-badge" class="text-[11px] uppercase tracking-nav text-gold font-semibold">
+                  Step 01 of 06 · Active Node
+                </span>
+                <span class="text-xs font-serif italic text-forest">Sacred Circularity</span>
+              </div>
+              <h3 id="loop-stage-title" class="font-serif text-3xl sm:text-4xl text-charcoal mt-5">
+                Temple Offering
+              </h3>
+              <p id="loop-stage-desc" class="mt-3 text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+                Every morning in Mysuru and across Karnataka, fresh marigold and jasmine blossoms are offered in temple sanctums. Once daily rituals conclude, these botanicals remain rich in natural essential oils and pigment.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <button type="button" data-loop-btn="0" class="loop-pill px-3 py-1.5 text-[10px] uppercase tracking-nav bg-forest text-ivory">01 Offering</button>
+                <button type="button" data-loop-btn="1" class="loop-pill px-3 py-1.5 text-[10px] uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10">02 Collection</button>
+                <button type="button" data-loop-btn="2" class="loop-pill px-3 py-1.5 text-[10px] uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10">03 Processing</button>
+                <button type="button" data-loop-btn="3" class="loop-pill px-3 py-1.5 text-[10px] uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10">04 Incense &amp; Dhoop</button>
+                <button type="button" data-loop-btn="4" class="loop-pill px-3 py-1.5 text-[10px] uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10">05 Ritual</button>
+                <button type="button" data-loop-btn="5" class="loop-pill px-3 py-1.5 text-[10px] uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10">06 Renewal</button>
+              </div>
+            </div>
+
+            <div class="bg-ivory/80 p-6 sm:p-8 border border-charcoal/10">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] uppercase tracking-nav text-forest font-semibold">Transparency &amp; Evidence Standard</span>
+                <span class="text-[10px] uppercase tracking-editorial px-2.5 py-0.5 bg-gold/20 text-charcoal">Measured vs. Projected</span>
+              </div>
+              <p class="text-xs text-charcoal/80 leading-relaxed">
+                We distinguish strictly between our active craft workflow and configurable batch estimates. Projected diversion figures are never presented as verified historical achievements until audited per batch.
+              </p>
+              <div class="mt-4 pt-4 border-t border-charcoal/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Botanical Input Ratio (Estimate)</span>
+                  <span class="font-serif text-lg text-forest">~3.2 kg Fresh Flowers → 1 kg Dry Base</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Verification Status</span>
+                  <span class="font-serif text-lg text-charcoal">Pilot Batch / Configurable Ledger</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 — THE FRAGRANCE RITUAL -->
+    <section id="home-ritual" class="relative py-28 sm:py-36 lg:py-44 bg-charcoal text-ivory overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-6">
+            <div class="editorial-img-wrap border border-ivory/15 shadow-2xl w-full mx-auto lg:mx-0">
+              <picture>
+                <source srcset="/images/editorial/punarva-fragrance-ritual-stone-incense-smoke.webp" type="image/webp" />
+                <img
+                  src="/images/editorial/punarva-fragrance-ritual-stone-incense-smoke.jpg"
+                  alt="A quiet interior with a limewashed wall, warm late-afternoon sunlight, a sculptural stone incense holder, and delicately rising smoke"
+                  width="1376"
+                  height="768"
+                  class="w-full h-auto object-cover aspect-[16/10]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="inline-flex items-center gap-3 mb-6">
+              <span class="w-8 h-[1px] bg-gold"></span>
+              <span class="text-[11px] uppercase tracking-nav text-gold">The Fragrance Ritual</span>
+            </div>
+
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-ivory">
+              Make space for the sacred.
+            </h2>
+
+            <p class="mt-6 text-base sm:text-lg lg:text-xl text-ivory/85 font-light leading-relaxed max-w-xl">
+              Small rituals. Meaningful moments. A renewed connection to the things we hold dear.
+            </p>
+
+            <p class="mt-5 text-sm text-ivory/75 font-light leading-relaxed max-w-lg">
+              Whether lighting a single stick at first light or placing a dhoop cone on raw stone as evening settles, fragrance marks a quiet threshold between the hurried world and stillness within.
+            </p>
+
+            <div class="mt-10 flex flex-wrap items-center gap-5">
+              <button
+                id="section-find-ritual-btn"
+                type="button"
+                class="px-8 py-4 bg-gold text-forest-deep text-xs uppercase tracking-nav font-medium hover:bg-ivory transition-all duration-300"
+              >
+                Find Your Ritual
+              </button>
+              <a
+                href="/collection"
+                class="luxury-link text-xs uppercase tracking-nav text-ivory/90 hover:text-gold"
+              >
+                <span>Browse All Offerings</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 — BRAND CLOSING STATEMENT -->
+    <section class="py-28 sm:py-36 bg-forest text-ivory text-center border-b border-ivory/10">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <div class="inline-flex flex-col items-center mb-8">
+          <svg class="w-14 h-14 text-gold mb-4" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.2" />
+            <path d="M32 50C26 45 23 39 26 33C28 37 30 40 32 42C34 40 36 37 38 33C41 39 38 45 32 50Z" stroke="#F7F1E5" stroke-width="1.2" />
+            <path d="M32 34C29 28 36 23 32 16C30 13 32 10 33 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+          <span class="font-serif text-2xl tracking-[0.3em] text-ivory">PUNARVA</span>
+        </div>
+
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.12] text-ivory">
+          Every flower has another story.
+        </h2>
+
+        <p class="mt-5 font-serif italic text-xl sm:text-2xl text-gold">
+          Sacred Origins. Renewed Purpose.
+        </p>
+
+        <div class="mt-11">
+          <a
+            href="/collection"
+            class="inline-block px-10 py-4 bg-ivory text-forest-deep text-xs uppercase tracking-nav font-medium hover:bg-gold hover:text-forest-deep transition-all duration-300"
+          >
+            Explore PUNARVA
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{{FOOTER}}
+{{OVERLAYS}}
+  <script type="module" src="/scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+{{HEAD_SEO}}
+</head>
+<body class="bg-ivory text-charcoal selection:bg-forest selection:text-ivory paper-texture min-h-screen flex flex-col">
+{{HEADER}}
+
+  <main id="app-main" class="flex-grow">
+    <section class="py-16 sm:py-24 bg-forest text-ivory">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-6 h-[1px] bg-gold"></span>
+            <span class="text-[11px] uppercase tracking-nav text-gold">The Collection</span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-6xl text-ivory">Botanical Fragrance Offerings</h1>
+          <p class="mt-4 text-sm sm:text-base text-ivory/85 font-light max-w-2xl leading-relaxed">
+            Explore PUNARVA flower-based incense sticks and botanical dhoop cones made using recovered post-ritual temple flowers in Mysuru. Select any edition to inspect details or test our demonstration ordering flow.
+          </p>
+        </div>
+        <div class="shrink-0 flex flex-wrap gap-3">
+          <a
+            href="/order"
+            class="px-5 py-3 bg-gold text-forest-deep text-[11px] uppercase tracking-nav font-medium hover:bg-ivory transition-colors"
+          >
+            Demo Order Page →
+          </a>
+          <button
+            id="collection-open-config-btn"
+            type="button"
+            class="px-5 py-3 border border-gold text-gold text-[11px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors"
+          >
+            Customize Product Data
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-24 bg-ivory text-charcoal">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-charcoal/10">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3" role="group" aria-label="Filter offerings by category">
+            <button type="button" data-cat-btn="All" class="cat-filter-btn px-5 py-2.5 text-xs uppercase tracking-nav bg-forest text-ivory transition-colors">
+              All Offerings
+            </button>
+            <button type="button" data-cat-btn="Incense" class="cat-filter-btn px-5 py-2.5 text-xs uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10 transition-colors">
+              PUNARVA Incense
+            </button>
+            <button type="button" data-cat-btn="Dhoop" class="cat-filter-btn px-5 py-2.5 text-xs uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10 transition-colors">
+              PUNARVA Dhoop
+            </button>
+          </div>
+          <p id="collection-count-label" class="text-xs uppercase tracking-editorial text-charcoal-muted">
+            Showing Botanical Editions
+          </p>
+        </div>
+
+        <!-- Catalogue Product Grid -->
+        <div id="catalogue-products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+          <!-- Static SEO Noscript / Initial Crawl Content -->
+          <noscript>
+            <div class="p-6 bg-cream border border-charcoal/15">
+              <h2 class="font-serif text-2xl text-charcoal">PUNARVA Botanical Incense Sticks &amp; Botanical Dhoop</h2>
+              <p class="text-sm text-charcoal/80 mt-2">
+                Our collection includes Earth Edition and Ivory Edition Floral Incense Sticks (20 sticks, made from recycled temple flowers), Sacred Marigold &amp; Vetiver Incense, Mysuru Mallige &amp; Sandalwood Note Incense, Temple Botanica Dhoop Cones, and Sacred Floret &amp; Natural Resin Dhoop. Please enable JavaScript for interactive filtering and demo ordering, or email punarvaflorals@gmail.com.
+              </p>
+            </div>
+          </noscript>
+        </div>
+
+        <!-- Transparent Commercial Status Banner -->
+        <div class="mt-16 p-6 sm:p-8 bg-cream/60 border border-charcoal/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <span class="text-[10px] uppercase tracking-nav text-forest font-semibold">Demonstration Storefront &amp; Configurable Specs</span>
+            <p class="text-xs sm:text-sm text-charcoal/85 mt-1 font-light leading-relaxed">
+              Verified product photographs and descriptions are displayed above. Unconfirmed fields—such as final retail pricing, exact net weights, and complete ingredient lists—are marked clearly and can be updated centrally in <code class="font-mono text-xs">config/site.config.js</code> or previewed in the Studio Configurator.
+            </p>
+          </div>
+          <button
+            id="banner-open-config-btn"
+            type="button"
+            class="shrink-0 px-5 py-2.5 bg-charcoal text-ivory text-[11px] uppercase tracking-nav hover:bg-forest transition-colors"
+          >
+            Open Data Editor
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{{FOOTER}}
+{{OVERLAYS}}
+  <script type="module" src="/scripts/app.js"></script>
+</body>
+</html>

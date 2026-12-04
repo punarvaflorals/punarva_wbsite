@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-forest: #173D30;
+  --color-ivory: #F7F1E5;
+  --color-cream: #EDE2CF;
+  --color-gold: #B89552;
+  --color-charcoal: #302820;
+  --color-botanical: #8B9B7C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F7F1E5;
+    color: #302820;
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+  }
+}
+
+/* Subtle Hero Zoom Animation */
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroSlowZoom 26s ease-out forwards;
+  will-change: transform;
+}
+
+/* Gentle Smoke Drift SVG Animation */
+@keyframes smokeDrift {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-8px) translateX(4px);
+    opacity: 0.85;
+  }
+}
+
+.animate-smoke {
+  animation: smokeDrift 9s ease-in-out infinite;
+}
+
+/* Reveal Animations */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  animation: fadeRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.delay-100 {
+  animation-delay: 0.12s;
+}
+.delay-200 {
+  animation-delay: 0.24s;
+}
+.delay-300 {
+  animation-delay: 0.36s;
+}
+.delay-400 {
+  animation-delay: 0.48s;
+}
+
+/* Editorial Image Hover Scale */
+.editorial-img-wrap {
+  overflow: hidden;
+  position: relative;
+}
+.editorial-img-wrap img {
+  transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.editorial-img-wrap:hover img {
+  transform: scale(1.045);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F1E5;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B9B7C;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #173D30;
+}
+
+/* Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-hero-zoom {
+    transform: scale(1) !important;
+    animation: none !important;
+  }
+}
+
+/* Subtle Paper Grain Overlay */
+.paper-texture {
+  background-image: radial-gradient(rgba(48, 40, 32, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Underline Link Hover */
+.luxury-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.luxury-link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.luxury-link:hover::after {
+  transform: scaleX(1);
+}

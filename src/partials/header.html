@@ -1,0 +1,152 @@
+  <!-- Keyboard Skip Link -->
+  <a
+    href="#app-main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:bg-forest-deep focus:text-ivory focus:border focus:border-gold focus:text-xs focus:uppercase focus:tracking-nav"
+  >
+    Skip to main content
+  </a>
+
+  <!-- =====================================================================
+       TASTEFUL TOP ANNOUNCEMENT STRIP
+       ===================================================================== -->
+  <div id="announcement-bar" class="bg-forest-deep text-ivory/90 text-[11px] tracking-nav uppercase py-2.5 px-4 border-b border-gold/20 transition-all duration-300 z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <span class="hidden sm:inline-block text-gold/90">Mysuru, Karnataka</span>
+      <p id="announcement-text" class="text-center mx-auto truncate">
+        Sacred Temple Botanicals · Small-Batch Botanical Incense &amp; Dhoop Crafted in Mysuru
+      </p>
+      <div class="flex items-center gap-4 shrink-0">
+        <button id="open-config-top-btn" type="button" class="text-[10px] tracking-nav uppercase text-gold hover:text-ivory transition-colors underline underline-offset-4" title="Edit Central Brand & Product Configuration">
+          Studio Config
+        </button>
+        <button id="dismiss-announcement-btn" type="button" class="text-ivory/75 hover:text-ivory transition-colors" aria-label="Dismiss announcement">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PRIMARY NAVIGATION BAR
+       ===================================================================== -->
+  <header id="main-header" class="sticky top-0 left-0 right-0 z-40 transition-all duration-500 bg-forest/95 backdrop-blur-md text-ivory border-b border-ivory/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+
+      <!-- Brand Logo Asset (Preserved Proportions & Spelling) -->
+      <a href="/" id="nav-logo-link" class="group flex items-center gap-3.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="PUNARVA Home">
+        <div id="brand-logo-container" class="flex items-center gap-3.5">
+          <!-- Vector Emblem: Sacred Marigold & Rising Smoke Circle -->
+          <svg class="w-9 h-9 text-gold shrink-0 transition-transform duration-700 group-hover:rotate-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.2" stroke-dasharray="180 6" />
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.5" />
+            <path d="M32 50C26 45 23 39 26 33C28 37 30 40 32 42C34 40 36 37 38 33C41 39 38 45 32 50Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.12" />
+            <path d="M25 48C19 44 17 37 21 32C22 36 24 39 27 42" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+            <path d="M39 48C45 44 47 37 43 32C42 36 40 39 37 42" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+            <path d="M32 34C29 28 36 23 32 16C30 13 32 10 33 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            <circle cx="32" cy="53" r="1.5" fill="currentColor" />
+          </svg>
+          <div>
+            <span class="block font-serif text-2xl sm:text-[27px] tracking-[0.26em] font-normal leading-none">PUNARVA</span>
+            <span class="block text-[9px] tracking-[0.3em] uppercase text-gold/95 mt-1 font-light">Mysuru · India</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 xl:gap-9" aria-label="Primary Navigation">
+        <a href="/" data-nav-key="home" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_home}}">
+          Home
+        </a>
+        <a href="/our-story" data-nav-key="story" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_story}}">
+          Our Story
+        </a>
+        <a href="/collection" data-nav-key="collection" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_collection}}">
+          The Collection
+        </a>
+        <a href="/our-process" data-nav-key="process" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_process}}">
+          Our Process
+        </a>
+        <a href="/sustainability" data-nav-key="sustainability" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_sustainability}}">
+          Sustainability
+        </a>
+        <a href="/contact" data-nav-key="contact" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_contact}}">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Right Utility Controls: Ritual Finder, Shopping Bag & Mobile Menu Trigger -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button id="open-ritual-finder-btn" type="button" class="hidden sm:inline-flex items-center gap-2 text-[10px] uppercase tracking-nav px-3.5 py-2 border border-gold/40 text-ivory hover:bg-gold hover:text-forest-deep transition-all duration-300">
+          <span>Ritual Guide</span>
+        </button>
+
+        <!-- Restrained Shopping / Ritual Selection Bag Icon -->
+        <button id="open-bag-btn" type="button" class="relative inline-flex items-center gap-2 py-2 px-2.5 text-ivory hover:text-gold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="Open Ritual Selection Bag">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+          <span class="text-[11px] tracking-widest uppercase hidden md:inline">Ritual Bag</span>
+          <span id="bag-count-badge" class="w-5 h-5 rounded-full bg-gold text-forest-deep text-[10px] font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-open-btn" type="button" class="lg:hidden p-2 text-ivory hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MOBILE FULL-SCREEN EDITORIAL MENU
+       ===================================================================== -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 z-50 bg-forest-deep text-ivory hidden flex-col justify-between p-6 sm:p-10 transition-opacity duration-500" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+    <div class="flex items-center justify-between border-b border-ivory/15 pb-6">
+      <div class="flex items-center gap-3">
+        <span class="font-serif text-2xl tracking-[0.26em] text-ivory">PUNARVA</span>
+        <span class="text-[10px] tracking-nav uppercase text-gold">Mysuru</span>
+      </div>
+      <button id="mobile-menu-close-btn" type="button" class="p-2 text-ivory/85 hover:text-gold text-xs uppercase tracking-nav flex items-center gap-2">
+        <span>Close</span>
+        <span class="text-lg" aria-hidden="true">✕</span>
+      </button>
+    </div>
+
+    <nav class="my-auto py-8 flex flex-col gap-4" aria-label="Mobile Navigation">
+      <a href="/" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">01</span>Home
+      </a>
+      <a href="/our-story" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">02</span>Our Story
+      </a>
+      <a href="/collection" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">03</span>The Collection
+      </a>
+      <a href="/our-process" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">04</span>Our Process
+      </a>
+      <a href="/sustainability" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">05</span>Sustainability
+      </a>
+      <a href="/contact" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">06</span>Contact
+      </a>
+      <a href="/order" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-gold hover:text-ivory transition-colors">
+        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">07</span>Order Request (Demo)
+      </a>
+    </nav>
+
+    <div class="border-t border-ivory/15 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-ivory/75">
+      <p class="font-serif italic text-base text-gold">Sacred Origins. Renewed Purpose.</p>
+      <div class="flex items-center gap-6">
+        <button id="mobile-open-ritual-btn" type="button" class="uppercase tracking-nav text-[11px] text-ivory hover:text-gold underline underline-offset-4">
+          Find Your Ritual
+        </button>
+        <button id="mobile-open-config-btn" type="button" class="uppercase tracking-nav text-[11px] text-gold hover:text-ivory underline underline-offset-4">
+          Studio Configurator
+        </button>
+      </div>
+    </div>
+  </div>

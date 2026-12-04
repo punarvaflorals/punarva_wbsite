@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+{{HEAD_SEO}}
+</head>
+<body class="bg-ivory text-charcoal selection:bg-forest selection:text-ivory paper-texture min-h-screen flex flex-col">
+{{HEADER}}
+
+  <main id="app-main" class="flex-grow">
+    <section class="py-16 sm:py-24 bg-forest text-ivory">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="inline-flex items-center gap-3 mb-4">
+          <span class="w-6 h-[1px] bg-gold"></span>
+          <span class="text-[11px] uppercase tracking-nav text-gold">Contact &amp; Partnerships</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-6xl text-ivory leading-tight">
+          Begin a conversation.
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-ivory/85 font-light max-w-2xl leading-relaxed">
+          Whether you are enquiring about botanical incense sticks, floral dhoop, boutique retail partnerships, or temple floral collection collaborations in Mysuru and across Karnataka, we welcome your correspondence.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-20 sm:py-28 bg-ivory text-charcoal">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <!-- Left: Verified & Configurable Business Information -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="flex items-start gap-4">
+              <picture>
+                <source srcset="/images/brand/punarva-logo-transparent.webp" type="image/webp" />
+                <img
+                  src="/images/brand/punarva-logo-transparent.png"
+                  alt="PUNARVA Official Logo"
+                  width="72"
+                  height="72"
+                  class="w-16 h-16 object-contain shrink-0"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <div>
+                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Studio Location</span>
+                <h2 class="font-serif text-3xl text-charcoal mt-1">PUNARVA</h2>
+                <p id="contact-address-display" class="mt-2 text-sm text-charcoal/85 font-light leading-relaxed">
+                  Mysuru, Karnataka, India
+                </p>
+                <p class="text-xs text-charcoal-muted mt-1">
+                  Detailed studio street address, map link, and Google Business Profile details will be published once verified.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-6 border-t border-charcoal/10 space-y-5 text-sm">
+              <div>
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Direct Electronic Mail</span>
+                <a id="contact-email-link" href="mailto:punarvaflorals@gmail.com" class="font-serif text-2xl text-forest hover:text-gold underline underline-offset-4 break-all">
+                  punarvaflorals@gmail.com
+                </a>
+              </div>
+
+              <div id="contact-phone-block">
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Telephone / Concierge</span>
+                <p id="contact-phone-display" class="text-sm text-charcoal/80 font-light mt-1">
+                  To be confirmed — please write to <a href="mailto:punarvaflorals@gmail.com" class="text-forest underline underline-offset-4">punarvaflorals@gmail.com</a>.
+                </p>
+              </div>
+
+              <div id="contact-hours-block">
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Studio Hours &amp; Map</span>
+                <p id="contact-hours-display" class="text-sm text-charcoal/80 font-light mt-1">
+                  Opening hours and map pin will be added upon Google Business Profile registration.
+                </p>
+              </div>
+
+              <div>
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted mb-2">Social Channels (Configurable)</span>
+                <div id="contact-social-links" class="flex flex-wrap gap-3 text-xs">
+                  <!-- Populated from SITE_CONFIG.social -->
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 bg-cream/70 border border-charcoal/10 text-xs text-charcoal/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] uppercase tracking-nav text-forest font-semibold">Central Configuration Ready</span>
+                <span class="px-2 py-0.5 bg-ivory text-[10px] uppercase">GBP Ready</span>
+              </div>
+              <p class="font-light leading-relaxed">
+                Address, telephone, opening hours, map URL, Google Business Profile link, Instagram, and YouTube handles are managed in one place (<code class="font-mono text-[11px]">config/site.config.js</code>) for seamless future updates.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Client & Partnership Enquiry Form -->
+          <div class="lg:col-span-7">
+            <div class="bg-cream/45 p-8 sm:p-12 border border-charcoal/10">
+              <h2 class="font-serif text-3xl text-charcoal">Send an Enquiry</h2>
+              <p class="text-xs text-charcoal-muted mt-1">All fields marked with * are required.</p>
+
+              <form id="contact-enquiry-form" class="mt-8 space-y-6" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label for="enq-name" class="block text-[11px] uppercase tracking-nav text-charcoal/85 mb-2">Full Name *</label>
+                    <input
+                      id="enq-name"
+                      name="name"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Your full name"
+                      class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                  <div>
+                    <label for="enq-email" class="block text-[11px] uppercase tracking-nav text-charcoal/85 mb-2">Email Address *</label>
+                    <input
+                      id="enq-email"
+                      name="email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="name@domain.com"
+                      class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label for="enq-type" class="block text-[11px] uppercase tracking-nav text-charcoal/85 mb-2">Nature of Enquiry *</label>
+                    <select
+                      id="enq-type"
+                      name="type"
+                      class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest"
+                    >
+                      <option value="Private Client / Collection Enquiry">Private Client / Collection Enquiry</option>
+                      <option value="Temple Floral Partnership">Temple Floral Collection Partnership</option>
+                      <option value="Boutique / Hospitality Wholesale">Boutique &amp; Hospitality Stockist</option>
+                      <option value="Press & Editorial">Press &amp; Editorial</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="enq-location" class="block text-[11px] uppercase tracking-nav text-charcoal/85 mb-2">City / Organisation</label>
+                    <input
+                      id="enq-location"
+                      name="location"
+                      type="text"
+                      placeholder="Mysuru / Bengaluru / Mumbai"
+                      class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="enq-message" class="block text-[11px] uppercase tracking-nav text-charcoal/85 mb-2">Message *</label>
+                  <textarea
+                    id="enq-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Share details regarding your fragrance preferences, temple partnership inquiry, or wholesale requirements..."
+                    class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest"
+                  ></textarea>
+                </div>
+
+                <div id="enq-feedback" role="alert" class="hidden p-4 text-xs border"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <button
+                    type="submit"
+                    class="px-8 py-4 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-all duration-300"
+                  >
+                    Prepare Enquiry Dispatch
+                  </button>
+                  <span class="text-[11px] text-charcoal-muted">
+                    Validates locally &amp; prepares a direct email to punarvaflorals@gmail.com
+                  </span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{{FOOTER}}
+{{OVERLAYS}}
+  <script type="module" src="/scripts/app.js"></script>
+</body>
+</html>

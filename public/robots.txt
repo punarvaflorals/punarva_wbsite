@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /order
+
+Sitemap: https://punarva.vercel.app/sitemap.xml

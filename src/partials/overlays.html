@@ -1,0 +1,292 @@
+  <!-- =====================================================================
+       MODAL 1: INDIVIDUAL PRODUCT DETAIL & ORDER ACTION
+       ===================================================================== -->
+  <div id="product-detail-modal" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
+    <div class="bg-ivory text-charcoal border border-charcoal/20 max-w-4xl w-full overflow-hidden shadow-2xl my-8">
+      <div class="flex items-center justify-between px-6 py-4 bg-forest text-ivory">
+        <span id="modal-product-collection" class="text-[10px] uppercase tracking-nav text-gold">Collection Edition</span>
+        <button id="close-product-modal-btn" type="button" class="text-xs uppercase tracking-nav text-ivory/85 hover:text-gold" aria-label="Close product details">
+          Close ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-6 bg-cream">
+          <img id="modal-product-img" src="/images/products/punarva-incense-marigold-vetiver-tube.webp" alt="PUNARVA Product" class="w-full h-full object-cover aspect-square" />
+        </div>
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="modal-product-status" class="text-[10px] uppercase tracking-editorial px-2.5 py-0.5 bg-botanical/25 text-forest font-medium">Demo Preview</span>
+              <span id="modal-product-price" class="font-serif text-xl text-forest">Price to be confirmed</span>
+            </div>
+            <h2 id="modal-product-name" class="font-serif text-3xl sm:text-4xl text-charcoal mt-3">PUNARVA Edition</h2>
+            <p id="modal-product-desc" class="mt-3 text-sm text-charcoal/85 font-light leading-relaxed"></p>
+
+            <div class="mt-6 pt-5 border-t border-charcoal/10 grid grid-cols-2 gap-4 text-xs">
+              <div>
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Fragrance Profile</span>
+                <span id="modal-product-notes" class="text-charcoal font-medium mt-0.5 block"></span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Pack Details</span>
+                <span id="modal-product-weight" class="text-charcoal font-medium mt-0.5 block"></span>
+              </div>
+              <div class="col-span-2">
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Botanical Ingredients</span>
+                <span id="modal-product-ingredients" class="text-charcoal font-light mt-0.5 block"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-charcoal/10 space-y-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="modal-order-now-btn" type="button" class="flex-grow px-6 py-3.5 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">
+                Order Now (Demo)
+              </button>
+              <button id="modal-add-bag-btn" type="button" class="px-5 py-3.5 border border-forest text-forest text-xs uppercase tracking-nav hover:bg-forest hover:text-ivory transition-colors">
+                + Ritual Bag
+              </button>
+              <button id="modal-edit-sku-btn" type="button" class="px-4 py-3.5 border border-charcoal/25 text-charcoal text-xs uppercase tracking-nav hover:bg-cream transition-colors">
+                Edit Spec
+              </button>
+            </div>
+            <p class="text-[11px] text-charcoal-muted">
+              Demonstration storefront: clicking Order Now opens our demo order request flow with no real payment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: INTERACTIVE RITUAL FINDER ("FIND YOUR RITUAL")
+       ===================================================================== -->
+  <div id="ritual-finder-modal" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="ritual-finder-heading">
+    <div class="bg-ivory text-charcoal border border-gold/40 max-w-2xl w-full p-6 sm:p-10 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-charcoal/10 pb-4">
+        <span class="text-[11px] uppercase tracking-nav text-forest font-semibold">Contemplative Scent Guide</span>
+        <button id="close-ritual-modal-btn" type="button" class="text-xs uppercase tracking-nav text-charcoal-muted hover:text-charcoal">Close ✕</button>
+      </div>
+
+      <h2 id="ritual-finder-heading" class="font-serif text-3xl sm:text-4xl text-charcoal mt-5">Find Your Fragrance Ritual</h2>
+      <p class="text-xs sm:text-sm text-charcoal/80 font-light mt-1">
+        Select the atmosphere and time of day to explore a fitting PUNARVA botanical expression.
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button type="button" data-ritual-mood="dawn" class="ritual-mood-btn p-4 text-left border border-forest bg-forest text-ivory transition-colors">
+          <span class="block text-[10px] uppercase tracking-nav text-gold">01 · Dawn</span>
+          <span class="font-serif text-xl block mt-1">Quiet Morning Clarity</span>
+          <span class="text-[11px] opacity-85 block mt-1">Delicate, luminous floral smoke</span>
+        </button>
+        <button type="button" data-ritual-mood="dusk" class="ritual-mood-btn p-4 text-left border border-charcoal/15 bg-cream/50 text-charcoal hover:border-forest transition-colors">
+          <span class="block text-[10px] uppercase tracking-nav text-forest">02 · Dusk</span>
+          <span class="font-serif text-xl block mt-1">Evening Grounding</span>
+          <span class="text-[11px] opacity-80 block mt-1">Deeper, earthy dhoop warmth</span>
+        </button>
+        <button type="button" data-ritual-mood="sanctuary" class="ritual-mood-btn p-4 text-left border border-charcoal/15 bg-cream/50 text-charcoal hover:border-forest transition-colors">
+          <span class="block text-[10px] uppercase tracking-nav text-forest">03 · Sanctuary</span>
+          <span class="font-serif text-xl block mt-1">Reading &amp; Stillness</span>
+          <span class="text-[11px] opacity-80 block mt-1">Soft jasmine &amp; warm woods</span>
+        </button>
+      </div>
+
+      <!-- Recommendation Result Box -->
+      <div id="ritual-recommendation-box" class="mt-6 p-6 bg-cream/70 border border-charcoal/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <span id="ritual-rec-tag" class="text-[10px] uppercase tracking-nav text-forest font-semibold">Recommended Ritual · Collection One</span>
+          <h3 id="ritual-rec-title" class="font-serif text-2xl text-charcoal mt-1">Sacred Marigold &amp; Vetiver Incense</h3>
+          <p id="ritual-rec-desc" class="text-xs text-charcoal/85 font-light mt-1 leading-relaxed">
+            Ideal for early-morning stillness beside an open window. Releases a fine, unhurried stream of warm botanical fragrance.
+          </p>
+        </div>
+        <button id="ritual-rec-select-btn" type="button" data-rec-id="incense-marigold" class="shrink-0 px-5 py-3 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">
+          Inspect Edition
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DRAWER 1: RITUAL SELECTION BAG & DEMO ORDER FLOW
+       ===================================================================== -->
+  <div id="ritual-bag-drawer" class="fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-sm hidden justify-end" role="dialog" aria-modal="true" aria-labelledby="bag-drawer-heading">
+    <div class="bg-ivory text-charcoal w-full max-w-md h-full flex flex-col justify-between p-6 sm:p-8 shadow-2xl overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-charcoal/10">
+          <div>
+            <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">PUNARVA Atelier</span>
+            <h2 id="bag-drawer-heading" class="font-serif text-2xl text-charcoal">Your Ritual Selection</h2>
+          </div>
+          <button id="close-bag-drawer-btn" type="button" class="text-xs uppercase tracking-nav text-charcoal-muted hover:text-charcoal">
+            Close ✕
+          </button>
+        </div>
+
+        <!-- Honest Demo Storefront Notice -->
+        <div class="mt-4 p-3.5 bg-cream/70 border border-charcoal/10 text-[11px] text-charcoal/85 leading-relaxed">
+          <strong>Demonstration Mode:</strong> Assemble your fragrance selection below and proceed to the Demo Order page or send an allocation enquiry. No real payment or live order processing takes place.
+        </div>
+
+        <div id="bag-items-container" class="mt-6 space-y-4"></div>
+      </div>
+
+      <div class="pt-6 border-t border-charcoal/15 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="uppercase tracking-nav text-xs text-charcoal/80">Estimated Total</span>
+          <span id="bag-total-display" class="font-serif text-xl text-forest">Price to be confirmed</span>
+        </div>
+        <a id="bag-proceed-order-btn" href="/order" class="block text-center w-full py-4 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">
+          Proceed to Demo Order →
+        </a>
+        <button id="bag-proceed-enquiry-btn" type="button" class="w-full py-3 border border-charcoal/25 text-charcoal text-[11px] uppercase tracking-nav hover:bg-cream transition-colors">
+          Or Send Direct Email Enquiry
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DRAWER 2: CENTRAL BRAND & PRODUCT CONFIGURATOR (LIVE CMS PREVIEW)
+       ===================================================================== -->
+  <div id="config-drawer" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden justify-end" role="dialog" aria-modal="true" aria-labelledby="config-drawer-heading">
+    <div class="bg-ivory text-charcoal w-full max-w-xl h-full flex flex-col justify-between p-6 sm:p-8 shadow-2xl overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-charcoal/15">
+          <div>
+            <span class="text-[10px] uppercase tracking-nav text-forest font-semibold">Central Editable Configuration</span>
+            <h2 id="config-drawer-heading" class="font-serif text-2xl sm:text-3xl text-charcoal">Brand &amp; SKU Studio Configurator</h2>
+          </div>
+          <button id="close-config-drawer-btn" type="button" class="text-xs uppercase tracking-nav text-charcoal-muted hover:text-charcoal">
+            Close ✕
+          </button>
+        </div>
+
+        <p class="mt-3 text-xs text-charcoal/80 font-light leading-relaxed">
+          Preview updates to brand copy, contact coordinates, or individual product specifications (name, fragrance profile, pack count, ingredients, price, and availability) locally in your browser, or export JSON to update <code class="font-mono text-[11px]">config/site.config.js</code>.
+        </p>
+
+        <!-- Config Section 1: Brand & Contact -->
+        <div class="mt-6 space-y-4 bg-cream/50 p-5 border border-charcoal/10">
+          <h3 class="text-xs uppercase tracking-nav text-forest font-semibold">1. Brand &amp; Contact Settings</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cfg-tagline" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Brand Tagline</label>
+              <input id="cfg-tagline" type="text" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs" />
+            </div>
+            <div>
+              <label for="cfg-origin" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Origin Location</label>
+              <input id="cfg-origin" type="text" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs" />
+            </div>
+            <div>
+              <label for="cfg-email" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Contact Email</label>
+              <input id="cfg-email" type="email" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs" />
+            </div>
+            <div>
+              <label for="cfg-phone" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Phone (Optional)</label>
+              <input id="cfg-phone" type="text" placeholder="Leave blank until confirmed" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Config Section 2: Editable Product Specifications -->
+        <div class="mt-6 space-y-4 bg-cream/50 p-5 border border-charcoal/10">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs uppercase tracking-nav text-forest font-semibold">2. Editable Product SKU Data</h3>
+            <select id="cfg-product-selector" aria-label="Select Product SKU" class="px-3 py-1.5 bg-ivory border border-charcoal/20 text-xs max-w-[240px]"></select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label for="cfg-prod-name" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Product Name</label>
+              <input id="cfg-prod-name" type="text" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs" />
+            </div>
+            <div>
+              <label for="cfg-prod-price" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Confirmed Price (INR ₹, optional)</label>
+              <input id="cfg-prod-price" type="number" min="0" placeholder="Leave blank if unconfirmed" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs" />
+            </div>
+            <div>
+              <label for="cfg-prod-weight" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Weight / Count</label>
+              <input id="cfg-prod-weight" type="text" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs" />
+            </div>
+            <div>
+              <label for="cfg-prod-notes" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Fragrance Notes</label>
+              <input id="cfg-prod-notes" type="text" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs" />
+            </div>
+            <div>
+              <label for="cfg-prod-availability" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Availability Status</label>
+              <select id="cfg-prod-availability" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs">
+                <option value="Demo Preview · Price Pending">Demo Preview · Price Pending</option>
+                <option value="Pre-Release / Configurable Spec">Pre-Release / Configurable Spec</option>
+                <option value="Small-Batch Available">Small-Batch Available</option>
+                <option value="Made to Order">Made to Order</option>
+                <option value="Temporarily Reserved">Temporarily Reserved</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="cfg-prod-ingredients" class="block text-[10px] uppercase tracking-nav text-charcoal/75 mb-1">Ingredients / Botanical Composition</label>
+              <input id="cfg-prod-ingredients" type="text" class="w-full px-3 py-2 bg-ivory border border-charcoal/20 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <div id="cfg-feedback" class="hidden mt-4 p-3 bg-forest/10 border border-forest text-xs text-forest"></div>
+      </div>
+
+      <div class="pt-6 border-t border-charcoal/15 flex flex-wrap items-center justify-between gap-3 mt-6">
+        <button id="cfg-save-btn" type="button" class="px-6 py-3 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">
+          Apply &amp; Save Preview
+        </button>
+        <div class="flex items-center gap-3">
+          <button id="cfg-copy-json-btn" type="button" class="px-4 py-3 border border-charcoal/25 text-xs uppercase tracking-nav hover:bg-cream transition-colors">
+            Copy Config JSON
+          </button>
+          <button id="cfg-reset-btn" type="button" class="px-3 py-3 text-xs uppercase tracking-nav text-charcoal-muted hover:text-charcoal underline">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: PRIVACY POLICY, TERMS & DEMO STOREFRONT DISCLOSURE
+       ===================================================================== -->
+  <div id="legal-modal" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="legal-modal-heading">
+    <div class="bg-ivory text-charcoal max-w-2xl w-full p-6 sm:p-10 border border-charcoal/20 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-charcoal/10">
+        <span class="text-[11px] uppercase tracking-nav text-forest font-semibold">Governance &amp; Site Disclosure</span>
+        <button id="close-legal-modal-btn" type="button" class="text-xs uppercase tracking-nav text-charcoal-muted hover:text-charcoal">Close ✕</button>
+      </div>
+      <div class="mt-5 space-y-5 text-xs sm:text-sm text-charcoal/85 font-light leading-relaxed">
+        <div>
+          <h3 id="legal-modal-heading" class="font-serif text-2xl text-charcoal">Privacy &amp; Data Stewardship</h3>
+          <p class="mt-1">
+            PUNARVA respects visitor privacy. Enquiry or demonstration order details entered on this site remain in your browser or are prepared for direct email correspondence to <a href="mailto:punarvaflorals@gmail.com" class="text-forest underline">punarvaflorals@gmail.com</a>. No third-party advertising cookies are used.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl text-charcoal">Demonstration Ordering &amp; Product Information</h3>
+          <p class="mt-1">
+            This website currently operates in demonstration mode and does not process real payments, live inventory, or automated order fulfillment. Product details, weights, and pricing marked as pending or configurable will be finalized prior to commercial launch.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl text-charcoal">Centralized Site Configuration</h3>
+          <p class="mt-1">
+            Domain URLs, verified contact details, social links (Instagram &amp; YouTube), future Google Business Profile metadata, and SKU specifications are maintained centrally in <code class="font-mono text-xs">config/site.config.js</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-forest-deep text-ivory px-5 py-3.5 border border-gold/50 shadow-xl text-xs tracking-editorial uppercase hidden items-center gap-3">
+    <span class="w-2 h-2 rounded-full bg-gold" aria-hidden="true"></span>
+    <span id="toast-message">Updated</span>
+  </div>
