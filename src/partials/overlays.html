@@ -15,20 +15,20 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 overflow-y-auto">
-        <!-- Left: Large Photography + Genuine Multi-View Switcher -->
+        <!-- Left: Large Photography + Genuine 4-View Switcher -->
         <div class="md:col-span-5 bg-cream/60 p-5 sm:p-6 flex flex-col justify-between gap-4 border-b md:border-b-0 md:border-r border-charcoal/10">
-          <div class="overflow-hidden bg-cream aspect-[4/5]">
+          <div class="overflow-hidden bg-ivory border border-charcoal/10 aspect-[4/5]">
             <img id="modal-product-img" src="/images/products/punarva-floral-incense-ivory-box.webp" alt="PUNARVA Product" class="w-full h-full object-cover transition-opacity duration-300" />
           </div>
-          <div id="modal-product-gallery" class="grid grid-cols-3 gap-2.5" aria-label="Product photography views"></div>
+          <div id="modal-product-gallery" class="grid grid-cols-4 gap-2" aria-label="Product photography views"></div>
         </div>
 
-        <!-- Right: Editorial Product Specification, Ingredients & Enquiry CTA -->
+        <!-- Right: Editorial Product Specification, Ingredients & Enquiry CTAs -->
         <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div>
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span id="modal-product-status" class="text-[10px] uppercase tracking-editorial px-2.5 py-0.5 bg-botanical/25 text-forest font-medium">Mysuru Atelier</span>
-              <span id="modal-product-price" class="font-serif text-lg text-forest">Enquire for Pricing</span>
+              <span id="modal-product-status" class="text-[10px] uppercase tracking-editorial px-2.5 py-0.5 bg-botanical/25 text-forest font-medium">Incense Sticks</span>
+              <span id="modal-product-packbadge" class="font-serif text-lg text-forest">20 Sticks</span>
             </div>
             <h2 id="modal-product-name" class="font-serif text-3xl sm:text-4xl text-charcoal mt-3 leading-tight">PUNARVA Edition</h2>
             <p id="modal-product-desc" class="mt-3 text-sm text-charcoal/85 font-light leading-relaxed"></p>
@@ -40,12 +40,12 @@
                 <span id="modal-product-weight" class="text-charcoal font-medium mt-0.5 block"></span>
               </div>
               <div>
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Packaging</span>
+                <span id="modal-product-packaging" class="text-charcoal font-light mt-0.5 block">Printed Paperboard Carton</span>
+              </div>
+              <div>
                 <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Origin</span>
                 <span id="modal-product-origin" class="text-charcoal font-light mt-0.5 block">Mysuru, India</span>
-              </div>
-              <div class="col-span-2 sm:col-span-1">
-                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Net Weight</span>
-                <span id="modal-product-netweight" class="text-charcoal font-light mt-0.5 block">Confirmed upon enquiry</span>
               </div>
               <div class="col-span-2 sm:col-span-3">
                 <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Fragrance Profile</span>
@@ -53,28 +53,29 @@
               </div>
             </div>
 
-            <!-- Expandable Ingredients & Composition Section -->
+            <!-- Ingredients & Composition Section -->
             <div id="modal-product-ingredients-panel" class="mt-5"></div>
 
             <!-- How to Use -->
             <div class="mt-4 p-4 bg-cream/45 border border-charcoal/10">
-              <span class="block text-[10px] uppercase tracking-nav text-forest font-semibold">How to Use</span>
+              <span class="block text-[10px] uppercase tracking-nav text-forest font-semibold">Ritual Guidance</span>
               <p id="modal-product-howtouse" class="mt-1.5 text-xs text-charcoal/85 font-light leading-relaxed"></p>
             </div>
           </div>
 
           <div class="pt-5 border-t border-charcoal/10 space-y-3">
-            <div class="flex flex-wrap items-center gap-3">
-              <button id="modal-order-now-btn" type="button" class="flex-grow px-6 py-3.5 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">
-                Enquire / Request Allocation →
-              </button>
-              <button id="modal-add-bag-btn" type="button" class="px-5 py-3.5 border border-forest text-forest text-xs uppercase tracking-nav hover:bg-forest hover:text-ivory transition-colors">
-                + Add to Selection
-              </button>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a id="modal-enquire-order-link" href="/contact#enquiry-form" class="flex-grow text-center px-6 py-3.5 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">
+                Enquire to Order
+              </a>
+              <a id="modal-enquire-wholesale-link" href="/contact#enquiry-form" class="px-5 py-3.5 border border-forest text-forest text-xs uppercase tracking-nav hover:bg-forest hover:text-ivory transition-colors text-center">
+                Request Wholesale Pricing
+              </a>
             </div>
-            <p class="text-[11px] text-charcoal-muted">
-              Pricing and dispatch details are confirmed directly by our Mysuru atelier.
-            </p>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-charcoal-muted">
+              <a id="modal-enquire-availability-link" href="/contact#enquiry-form" class="text-forest underline underline-offset-4 hover:text-gold">Contact for Availability</a>
+              <span>Direct email: <a href="mailto:punarvaflorals@gmail.com" class="text-forest underline underline-offset-4">punarvaflorals@gmail.com</a></span>
+            </div>
           </div>
         </div>
       </div>
@@ -131,45 +132,7 @@
   </div>
 
   <!-- =====================================================================
-       DRAWER 1: RITUAL SELECTION BAG & ALLOCATION ENQUIRY
-       ===================================================================== -->
-  <div id="ritual-bag-drawer" class="fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-sm hidden justify-end" role="dialog" aria-modal="true" aria-labelledby="bag-drawer-heading">
-    <div class="bg-ivory text-charcoal w-full max-w-md h-full flex flex-col justify-between p-6 sm:p-8 shadow-2xl overflow-y-auto">
-      <div>
-        <div class="flex items-center justify-between pb-5 border-b border-charcoal/10">
-          <div>
-            <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">PUNARVA Atelier</span>
-            <h2 id="bag-drawer-heading" class="font-serif text-2xl text-charcoal">Your Ritual Selection</h2>
-          </div>
-          <button id="close-bag-drawer-btn" type="button" class="text-xs uppercase tracking-nav text-charcoal-muted hover:text-charcoal">
-            Close ✕
-          </button>
-        </div>
-
-        <div class="mt-4 p-3.5 bg-cream/70 border border-charcoal/10 text-[11px] text-charcoal/85 leading-relaxed">
-          Assemble your preferred incense and dhoop editions below to request pricing and private allocation from our Mysuru atelier. No online payment is collected on this site.
-        </div>
-
-        <div id="bag-items-container" class="mt-6 space-y-4"></div>
-      </div>
-
-      <div class="pt-6 border-t border-charcoal/15 space-y-3">
-        <div class="flex items-center justify-between text-sm">
-          <span class="uppercase tracking-nav text-xs text-charcoal/80">Pricing</span>
-          <span id="bag-total-display" class="font-serif text-lg text-forest">Enquire for Pricing</span>
-        </div>
-        <a id="bag-proceed-order-btn" href="/order" class="block text-center w-full py-4 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">
-          Proceed to Allocation Enquiry →
-        </a>
-        <button id="bag-proceed-enquiry-btn" type="button" class="w-full py-3 border border-charcoal/25 text-charcoal text-[11px] uppercase tracking-nav hover:bg-cream transition-colors">
-          Or Send General Enquiry
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 3: PRIVACY POLICY & TERMS
+       MODAL 3: PRIVACY & CORRESPONDENCE
        ===================================================================== -->
   <div id="legal-modal" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="legal-modal-heading">
     <div class="bg-ivory text-charcoal max-w-2xl w-full p-6 sm:p-10 border border-charcoal/20 shadow-2xl max-h-[85vh] overflow-y-auto">
@@ -181,13 +144,13 @@
         <div>
           <h3 id="legal-modal-heading" class="font-serif text-2xl text-charcoal">Privacy &amp; Data Stewardship</h3>
           <p class="mt-1">
-            PUNARVA respects visitor privacy. Enquiry or allocation details entered on this site remain in your browser or are prepared for direct correspondence to <a href="mailto:punarvaflorals@gmail.com" class="text-forest underline">punarvaflorals@gmail.com</a>. No third-party advertising cookies are used.
+            PUNARVA respects visitor privacy. Enquiry fields entered on this site stay on your device and prepare direct email correspondence to <a href="mailto:punarvaflorals@gmail.com" class="text-forest underline">punarvaflorals@gmail.com</a>. No advertising cookies or hidden trackers are used.
           </p>
         </div>
         <div>
-          <h3 class="font-serif text-2xl text-charcoal">Enquiry-Based Allocation</h3>
+          <h3 class="font-serif text-2xl text-charcoal">Enquiry-Based Availability</h3>
           <p class="mt-1">
-            Product pricing, availability, and dispatch arrangements are confirmed personally by our Mysuru atelier following your enquiry. No online payment is processed on this website.
+            Order enquiries, wholesale pricing, and dispatch timelines are answered personally via email by our Mysuru team. No online payment or automated checkout is processed on this website.
           </p>
         </div>
       </div>

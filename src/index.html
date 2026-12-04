@@ -242,13 +242,13 @@
                   01
                 </div>
               </div>
-              <div class="p-6 sm:p-7">
-                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage One</span>
-                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">01 — The Offering</h3>
-                <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
-                  Marigold garlands and jasmine blossoms offered in temple devotion carry natural warmth and floral character once ceremonies conclude.
-                </p>
-              </div>
+                <div class="p-6 sm:p-7">
+                  <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage One</span>
+                  <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">01 — Temple Flower Collection</h3>
+                  <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
+                    Marigold garlands and jasmine blossoms offered in temple devotion carry natural warmth once daily rituals conclude.
+                  </p>
+                </div>
             </div>
             <div class="px-6 sm:px-7 pb-5 pt-3 border-t border-charcoal/5 flex items-center justify-between text-[11px] text-charcoal-muted uppercase tracking-editorial">
               <span>Sacred Botanicals</span>
@@ -276,10 +276,10 @@
                 </div>
               </div>
               <div class="p-6 sm:p-7">
-                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage Two</span>
-                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">02 — The Collection</h3>
+                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stages Two &amp; Three</span>
+                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">02 — Sorting &amp; Dehydration</h3>
                 <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
-                  Blossoms are gathered in breathable baskets and hand-segregated to remove threads and stems, isolating clean petals.
+                  Blossoms are gathered in breathable baskets, hand-segregated to remove threads and stems, and gently dried in warm air.
                 </p>
               </div>
             </div>
@@ -309,10 +309,10 @@
                 </div>
               </div>
               <div class="p-6 sm:p-7">
-                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage Three</span>
-                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">03 — The Craft</h3>
+                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stages Four &amp; Five</span>
+                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">03 — Milling &amp; Blending</h3>
                 <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
-                  Dried petals are milled and blended with sandalwood, jigat, resins, and herbs into refined incense sticks and dhoop cones.
+                  Dried petals are milled into floral powder and blended with sandalwood, jigat, resins, and herbs into sticks and cones.
                 </p>
               </div>
             </div>
@@ -342,10 +342,10 @@
                 </div>
               </div>
               <div class="p-6 sm:p-7">
-                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage Four</span>
-                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">04 — The Renewal</h3>
+                <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Stage Six</span>
+                <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal mt-1">04 — Packaging &amp; Renewal</h3>
                 <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-light">
-                  Each stick and cone enters homes as a calm daily ritual—completing a meaningful journey from sacred origin to renewed purpose.
+                  Sealed in Ivory and Earth paperboard cartons, each edition returns to quiet homes—completing a sacred journey renewed.
                 </p>
               </div>
             </div>
@@ -384,8 +384,10 @@
           </a>
         </div>
 
-        <!-- 4-Card Editorial Product Grid (Populated from SITE_CONFIG.products) -->
-        <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+        <!-- 4-Card Editorial Product Grid (Rendered from SITE_CONFIG.products) -->
+        <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+          {{HOME_PRODUCTS_HTML}}
+        </div>
 
         <!-- Two Editorial Collection Gateways -->
         <div class="mt-20 pt-14 border-t border-charcoal/10 grid grid-cols-1 lg:grid-cols-2 gap-10" data-reveal>
@@ -492,9 +494,9 @@
               <div class="flex items-start gap-4">
                 <span class="text-xs font-serif italic text-gold mt-0.5">III.</span>
                 <div>
-                  <h3 class="text-xs uppercase tracking-nav text-ivory font-medium">Archival Paper Cartons</h3>
+                  <h3 class="text-xs uppercase tracking-nav text-ivory font-medium">Printed Paperboard Cartons</h3>
                   <p class="text-xs text-ivory/75 mt-1 leading-relaxed">
-                    Housed in recyclable botanical paper cartons designed to preserve aroma cleanly with understated visual restraint.
+                    Housed in minimalist paperboard boxes printed with fine botanical linework to preserve botanical character cleanly.
                   </p>
                 </div>
               </div>

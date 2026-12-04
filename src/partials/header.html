@@ -56,19 +56,15 @@
         </a>
       </nav>
 
-      <!-- Right Utility Controls: Ritual Guide, Ritual Selection Bag & Mobile Menu Trigger -->
+      <!-- Right Utility Controls: Ritual Guide, Direct Enquiry & Mobile Menu -->
       <div class="flex items-center gap-3 sm:gap-4">
         <button id="open-ritual-finder-btn" type="button" class="hidden sm:inline-flex items-center gap-2 text-[10px] uppercase tracking-nav px-3.5 py-2 border border-gold/45 text-ivory hover:bg-gold hover:text-forest-deep transition-all duration-300">
           <span>Ritual Guide</span>
         </button>
 
-        <button id="open-bag-btn" type="button" class="relative inline-flex items-center gap-2 py-2 px-2.5 text-ivory hover:text-gold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="Open Ritual Selection Bag">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
-          </svg>
-          <span class="text-[11px] tracking-widest uppercase hidden md:inline">Selection</span>
-          <span id="bag-count-badge" class="w-5 h-5 rounded-full bg-gold text-forest-deep text-[10px] font-semibold flex items-center justify-center">0</span>
-        </button>
+        <a href="/contact#enquiry-form" class="hidden md:inline-flex items-center gap-2 text-[10px] uppercase tracking-nav px-3.5 py-2 bg-ivory/10 text-ivory border border-ivory/25 hover:bg-ivory hover:text-charcoal transition-all duration-300">
+          <span>Enquire</span>
+        </a>
 
         <button id="mobile-menu-open-btn" type="button" class="lg:hidden p-2 text-ivory hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -123,9 +119,6 @@
       </a>
       <a href="/contact" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors py-1">
         <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">06</span>Contact &amp; Enquiries
-      </a>
-      <a href="/order" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-gold hover:text-ivory transition-colors py-1">
-        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">07</span>Allocation Enquiry
       </a>
     </nav>
 

@@ -17,7 +17,7 @@
           Begin a conversation.
         </h1>
         <p class="mt-4 text-sm sm:text-base text-ivory/85 font-light max-w-2xl leading-relaxed">
-          Whether you are enquiring about pricing, boutique retail partnerships, or bespoke fragrance allocations from our Mysuru atelier, we welcome your note.
+          Whether you are enquiring to order an edition, requesting wholesale pricing, or checking current availability from our Mysuru atelier, we answer personally by email.
         </p>
       </div>
     </section>
@@ -25,7 +25,7 @@
     <section class="py-20 sm:py-28 bg-ivory text-charcoal">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
-          <!-- Left: Verified Atelier Coordinates -->
+          <!-- Left: Verified Atelier Correspondence Only -->
           <div class="lg:col-span-5 space-y-8" data-reveal>
             <div class="flex items-start gap-4">
               <picture>
@@ -51,42 +51,33 @@
 
             <div class="pt-6 border-t border-charcoal/10 space-y-6 text-sm">
               <div>
-                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Electronic Mail</span>
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Direct Email</span>
                 <a id="contact-email-link" href="mailto:punarvaflorals@gmail.com" class="font-serif text-2xl text-forest hover:text-gold underline underline-offset-4 break-all">
                   punarvaflorals@gmail.com
                 </a>
               </div>
 
-              <!-- Optional Future Local SEO Details (Rendered cleanly only when configured) -->
-              <div id="contact-phone-block" class="hidden">
-                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Telephone</span>
-                <p id="contact-phone-display" class="text-sm text-charcoal/85 font-light mt-1"></p>
-              </div>
-
-              <div id="contact-hours-block" class="hidden">
-                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted">Hours &amp; Location</span>
-                <p id="contact-hours-display" class="text-sm text-charcoal/85 font-light mt-1"></p>
-              </div>
-
               <div>
-                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted mb-3">Social Channels</span>
+                <span class="block text-[10px] uppercase tracking-nav text-charcoal-muted mb-3">Instagram</span>
                 <div id="contact-social-links" class="flex flex-wrap gap-3 text-xs"></div>
               </div>
             </div>
 
             <div class="p-6 bg-cream/65 border border-charcoal/10 text-xs text-charcoal/85 leading-relaxed space-y-2">
-              <span class="block text-[10px] uppercase tracking-nav text-forest font-semibold">Direct Correspondence</span>
+              <span class="block text-[10px] uppercase tracking-nav text-forest font-semibold">How Enquiries Work</span>
               <p class="font-light">
-                All product allocations, retail enquiries, and pricing requests are answered personally via <a href="mailto:punarvaflorals@gmail.com" class="text-forest underline underline-offset-4">punarvaflorals@gmail.com</a>.
+                This form prepares a structured product or wholesale enquiry email to <a href="mailto:punarvaflorals@gmail.com" class="text-forest underline underline-offset-4">punarvaflorals@gmail.com</a> using your email client (or clipboard copy). No automated order or online payment is processed on this page.
               </p>
             </div>
           </div>
 
-          <!-- Right: Validated Client & Partnership Enquiry Form -->
-          <div class="lg:col-span-7" data-reveal data-reveal-delay="120">
+          <!-- Right: Validated Product, Wholesale & Partnership Email Composer -->
+          <div id="enquiry-form" class="lg:col-span-7 scroll-mt-24" data-reveal data-reveal-delay="120">
             <div class="bg-cream/45 p-8 sm:p-12 border border-charcoal/10">
-              <h2 class="font-serif text-3xl text-charcoal">Send an Enquiry</h2>
-              <p class="text-xs text-charcoal-muted mt-1">Fields marked with * are required.</p>
+              <h2 class="font-serif text-3xl text-charcoal">Prepare an Email Enquiry</h2>
+              <p class="text-xs text-charcoal-muted mt-1">
+                Fields marked with * are required. Submitting opens a formatted email draft addressed to punarvaflorals@gmail.com.
+              </p>
 
               <form id="contact-enquiry-form" class="mt-8 space-y-6" novalidate>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -124,19 +115,47 @@
                       name="type"
                       class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest transition-colors"
                     >
-                      <option value="Product & Pricing Enquiry">Product &amp; Pricing Enquiry</option>
-                      <option value="Boutique & Retail Partnership">Boutique &amp; Retail Partnership</option>
+                      <option value="Enquire to Order">Enquire to Order</option>
+                      <option value="Request Wholesale Pricing">Request Wholesale Pricing</option>
+                      <option value="Contact for Availability">Contact for Availability</option>
                       <option value="Floral Recovery Collaboration">Floral Recovery Collaboration</option>
                       <option value="Press & Editorial">Press &amp; Editorial</option>
                     </select>
                   </div>
+                  <div>
+                    <label for="enq-product" class="block text-[11px] uppercase tracking-nav text-charcoal/85 mb-2">Edition of Interest</label>
+                    <select
+                      id="enq-product"
+                      name="product"
+                      class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest transition-colors"
+                    >
+                      <option value="">General / All Editions</option>
+                      <option value="Floral Incense Sticks — Ivory Edition (20 Sticks)">Floral Incense Sticks — Ivory Edition (20 Sticks)</option>
+                      <option value="Floral Incense Sticks — Earth Edition (20 Sticks)">Floral Incense Sticks — Earth Edition (20 Sticks)</option>
+                      <option value="Sandalwood Botanical Dhoop — Ivory Edition (12 Cones)">Sandalwood Botanical Dhoop — Ivory Edition (12 Cones)</option>
+                      <option value="Sandalwood Botanical Dhoop — Earth Edition (12 Cones)">Sandalwood Botanical Dhoop — Earth Edition (12 Cones)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label for="enq-location" class="block text-[11px] uppercase tracking-nav text-charcoal/85 mb-2">Organisation / City</label>
                     <input
                       id="enq-location"
                       name="location"
                       type="text"
-                      placeholder="Mysuru / Bengaluru / Organisation"
+                      placeholder="Mysuru / Bengaluru / Boutique Name"
+                      class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label for="enq-quantity" class="block text-[11px] uppercase tracking-nav text-charcoal/85 mb-2">Indicative Quantity</label>
+                    <input
+                      id="enq-quantity"
+                      name="quantity"
+                      type="text"
+                      placeholder="e.g., 4 boxes / Wholesale assortment"
                       class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest transition-colors"
                     />
                   </div>
@@ -149,7 +168,7 @@
                     name="subject"
                     type="text"
                     required
-                    placeholder="Product enquiry, gifting, or collaboration"
+                    placeholder="Order enquiry, wholesale pricing, or availability"
                     class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest transition-colors"
                   />
                 </div>
@@ -159,9 +178,9 @@
                   <textarea
                     id="enq-message"
                     name="message"
-                    rows="4"
+                    rows="5"
                     required
-                    placeholder="Share your fragrance preferences, quantity enquiry, or partnership details..."
+                    placeholder="Share your preferred editions, pack counts, or collaboration details..."
                     class="w-full px-4 py-3 bg-ivory border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-forest transition-colors"
                   ></textarea>
                 </div>
@@ -173,10 +192,10 @@
                     type="submit"
                     class="px-8 py-4 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-all duration-300"
                   >
-                    Prepare Email Enquiry
+                    Prepare Email to PUNARVA →
                   </button>
                   <span class="text-[11px] text-charcoal-muted">
-                    Prepares a direct message to punarvaflorals@gmail.com
+                    Sent via your email app to punarvaflorals@gmail.com
                   </span>
                 </div>
               </form>

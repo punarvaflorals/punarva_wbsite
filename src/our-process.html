@@ -7,6 +7,17 @@
 {{HEADER}}
 
   <main id="app-main" class="flex-grow">
+    <!-- Subtle Sticky Scroll-Responsive Stage Progress Indicator -->
+    <div id="process-sticky-bar" class="sticky top-20 z-30 bg-ivory/95 backdrop-blur-sm border-b border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-11 flex items-center justify-between text-[10px] uppercase tracking-nav text-charcoal-muted">
+        <span id="process-active-stage-label" class="text-forest font-semibold truncate">Stage 01 of 06 · Temple Flower Collection</span>
+        <span id="process-percent-label" class="font-mono text-charcoal-muted shrink-0">0%</span>
+      </div>
+      <div class="w-full h-[2px] bg-charcoal/10" aria-hidden="true">
+        <div id="process-top-progress" class="h-full bg-gold transition-[width] duration-150 ease-out" style="width: 0%;"></div>
+      </div>
+    </div>
+
     <section class="py-16 sm:py-24 bg-charcoal text-ivory border-b border-ivory/10">
       <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12" data-reveal>
         <div class="inline-flex items-center gap-3 mb-4">
@@ -17,26 +28,28 @@
           Discipline in every detail.
         </h1>
         <p class="mt-4 text-sm sm:text-base text-ivory/85 font-light max-w-2xl leading-relaxed">
-          Follow the documentary journey of how recovered temple blossoms are gathered, sorted by hand, dried, milled, blended, and packaged into PUNARVA incense sticks and botanical dhoop in Mysuru.
+          Follow the complete six-stage documentary process of how recovered temple blossoms in Mysuru are collected, sorted, dehydrated, milled, blended, and packaged into PUNARVA botanical incense sticks and dhoop cones.
         </p>
       </div>
     </section>
 
     <section class="py-20 sm:py-28 bg-ivory text-charcoal">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative">
-        <!-- Animated Scroll-Responsive Progress Timeline Rail (Desktop) -->
+        <!-- Animated Scroll-Responsive Vertical Progress Rail (Desktop) + Six Stages (SSR-rendered) -->
         <div id="process-timeline-wrapper" class="relative lg:pl-12">
           <div class="hidden lg:block absolute left-3 top-4 bottom-8 w-[2px] bg-charcoal/10" aria-hidden="true">
             <div id="process-timeline-fill" class="w-full bg-gold transition-[height] duration-150 ease-out" style="height: 0%;"></div>
           </div>
 
-          <div id="process-steps-container" class="space-y-14"></div>
+          <div id="process-steps-container" class="space-y-14">
+            {{PROCESS_STAGES_HTML}}
+          </div>
         </div>
 
         <div class="mt-16 pt-10 border-t border-charcoal/10 flex flex-col sm:flex-row items-center justify-between gap-6" data-reveal>
           <div>
             <p class="font-serif text-3xl text-charcoal">Experience the finished craft.</p>
-            <p class="text-xs text-charcoal-muted mt-1">Inspect our four botanical editions and their verified compositions.</p>
+            <p class="text-xs text-charcoal-muted mt-1">Inspect all four botanical editions and their verified formulations.</p>
           </div>
           <a href="/collection" class="px-8 py-4 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">
             Explore the Collection →

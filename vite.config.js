@@ -2,6 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig } from "vite";
 import { SITE_CONFIG } from "./config/site.config.js";
+import {
+  renderHomeProductsHtml,
+  renderCollectionProductsHtml,
+  renderProcessStagesHtml,
+} from "./lib/renderTemplates.js";
+import { handleAdminRequest } from "./lib/adminServer.js";
 
 const ROOT = process.cwd();
 const SRC_DIR = path.join(ROOT, "src");
@@ -16,24 +22,13 @@ function escapeHtmlAttr(str) {
     .replace(/>/g, "&gt;");
 }
 
-function getSocialSvgIcon(key) {
-  if (key === "instagram") {
-    return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>`;
-  }
-  return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" /><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" /></svg>`;
-}
-
 function buildFooterSocialHtml() {
-  const channels = [SITE_CONFIG.social.instagram, SITE_CONFIG.social.youtube];
-  return channels
-    .map((ch) => {
-      const icon = getSocialSvgIcon(ch.key);
-      if (ch.url && ch.url.trim()) {
-        return `<a href="${escapeHtmlAttr(ch.url.trim())}" target="_blank" rel="noopener noreferrer" aria-label="PUNARVA on ${escapeHtmlAttr(ch.label)}" class="inline-flex items-center gap-2 px-3 py-1.5 border border-gold/40 text-ivory hover:bg-gold hover:text-forest-deep transition-colors">${icon}<span>${escapeHtmlAttr(ch.label)}</span></a>`;
-      }
-      return `<button type="button" data-social-pending="${escapeHtmlAttr(ch.key)}" aria-label="PUNARVA ${escapeHtmlAttr(ch.label)} (Launching soon)" class="inline-flex items-center gap-2 px-3 py-1.5 border border-ivory/20 text-ivory/80 hover:border-gold hover:text-gold transition-colors">${icon}<span>${escapeHtmlAttr(ch.label)}</span></button>`;
-    })
-    .join("\n            ");
+  const ig = SITE_CONFIG.social.instagram;
+  if (!ig || !ig.url || !ig.url.trim()) return "";
+  return `<a href="${escapeHtmlAttr(ig.url.trim())}" target="_blank" rel="noopener noreferrer" aria-label="PUNARVA on ${escapeHtmlAttr(ig.label)} (${escapeHtmlAttr(ig.handle)})" class="inline-flex items-center gap-2 px-3 py-1.5 border border-gold/40 text-ivory hover:bg-gold hover:text-forest-deep transition-colors">
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+    <span>${escapeHtmlAttr(ig.handle || ig.label)}</span>
+  </a>`;
 }
 
 function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
@@ -43,23 +38,8 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
   const websiteId = `${siteUrl}/#website`;
 
   const sameAs = [];
-  if (SITE_CONFIG.social.instagram.url) sameAs.push(SITE_CONFIG.social.instagram.url);
-  if (SITE_CONFIG.social.youtube.url) sameAs.push(SITE_CONFIG.social.youtube.url);
-  if (SITE_CONFIG.contact.googleBusinessProfileUrl) {
-    sameAs.push(SITE_CONFIG.contact.googleBusinessProfileUrl);
-  }
-
-  const postalAddress = {
-    "@type": "PostalAddress",
-    addressLocality: SITE_CONFIG.contact.city,
-    addressRegion: SITE_CONFIG.contact.state,
-    addressCountry: SITE_CONFIG.contact.countryCode,
-  };
-  if (SITE_CONFIG.contact.streetAddress) {
-    postalAddress.streetAddress = SITE_CONFIG.contact.streetAddress;
-  }
-  if (SITE_CONFIG.contact.postalCode) {
-    postalAddress.postalCode = SITE_CONFIG.contact.postalCode;
+  if (SITE_CONFIG.social.instagram && SITE_CONFIG.social.instagram.url) {
+    sameAs.push(SITE_CONFIG.social.instagram.url);
   }
 
   const organizationNode = {
@@ -74,11 +54,13 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
     email: `mailto:${SITE_CONFIG.contact.email}`,
     slogan: SITE_CONFIG.brand.tagline,
     description: SITE_CONFIG.brand.category,
-    address: postalAddress,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: SITE_CONFIG.contact.city,
+      addressRegion: SITE_CONFIG.contact.state,
+      addressCountry: SITE_CONFIG.contact.countryCode,
+    },
   };
-  if (SITE_CONFIG.contact.phone) {
-    organizationNode.telephone = SITE_CONFIG.contact.phone;
-  }
   if (sameAs.length > 0) {
     organizationNode.sameAs = sameAs;
   }
@@ -121,7 +103,6 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
       process: "Our Process",
       sustainability: "Sustainability",
       contact: "Contact & Enquiries",
-      order: "Allocation Enquiry",
     };
     graph.push({
       "@type": "BreadcrumbList",
@@ -143,8 +124,10 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
   }
 
   if (pageKey === "collection" || pageKey === "home") {
-    const productItems = SITE_CONFIG.products.map((prod, idx) => {
-      const productEntity = {
+    const productItems = SITE_CONFIG.products.map((prod, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
         "@type": "Product",
         name: prod.name,
         description: prod.description,
@@ -163,23 +146,8 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
           name: SITE_CONFIG.brand.name,
         },
         material: "Recovered post-ritual temple flowers and natural botanical binders",
-      };
-
-      if (typeof prod.price === "number" && prod.price > 0) {
-        productEntity.offers = {
-          "@type": "Offer",
-          priceCurrency: prod.priceCurrency || "INR",
-          price: String(prod.price),
-          url: `${siteUrl}/collection#${prod.slug}`,
-        };
-      }
-
-      return {
-        "@type": "ListItem",
-        position: idx + 1,
-        item: productEntity,
-      };
-    });
+      },
+    }));
 
     graph.push({
       "@type": "ItemList",
@@ -188,12 +156,7 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
     });
   }
 
-  const payload = {
-    "@context": "https://schema.org",
-    "@graph": graph,
-  };
-
-  return `<script type="application/ld+json">\n${JSON.stringify(payload, null, 2)}\n  </script>`;
+  return `<script type="application/ld+json">\n${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2)}\n  </script>`;
 }
 
 function generateSeoFiles() {
@@ -203,7 +166,6 @@ function generateSeoFiles() {
 
   const robotsTxt = `User-agent: *
 Allow: /
-Disallow: /order
 Disallow: /admin
 
 Sitemap: ${siteUrl}/sitemap.xml
@@ -244,11 +206,17 @@ function punarvaTemplatePlugin() {
     },
     configureServer(server) {
       generateSeoFiles();
-      server.middlewares.use((req, _res, next) => {
+      server.middlewares.use((req, res, next) => {
         const cleanPath = (req.url || "/").split("?")[0];
-        if (cleanPath === "/admin") {
-          req.url = "/admin.html" + (req.url.includes("?") ? `?${req.url.split("?")[1]}` : "");
-          return next();
+        if (cleanPath === "/admin" || cleanPath === "/api/admin" || cleanPath.startsWith("/admin/")) {
+          handleAdminRequest(req, res).catch(next);
+          return;
+        }
+        if (cleanPath === "/order") {
+          res.statusCode = 302;
+          res.setHeader("Location", "/contact");
+          res.end();
+          return;
         }
         const routeMatch = Object.values(SITE_CONFIG.pages).find(
           (p) => p.path !== "/" && cleanPath === p.path
@@ -263,14 +231,6 @@ function punarvaTemplatePlugin() {
       order: "pre",
       handler(html, ctx) {
         const fileName = path.basename(ctx.filename || "index.html");
-        if (fileName === "admin.html") {
-          // Admin page is completely isolated from public customer partials
-          return html.replace(
-            "{{CONFIG_BOOTSTRAP}}",
-            `<script>window.__PUNARVA_SITE_CONFIG__ = ${JSON.stringify(SITE_CONFIG)};</script>`
-          );
-        }
-
         const pageKey = fileToPageKey[fileName] || "home";
         const pageMeta = SITE_CONFIG.pages[pageKey];
         const canonicalUrl =
@@ -324,7 +284,10 @@ function punarvaTemplatePlugin() {
           .replace("{{HEAD_SEO}}", renderedHead)
           .replace("{{HEADER}}", renderedHeader)
           .replace("{{FOOTER}}", renderedFooter)
-          .replace("{{OVERLAYS}}", overlaysPartial);
+          .replace("{{OVERLAYS}}", overlaysPartial)
+          .replace("{{HOME_PRODUCTS_HTML}}", () => renderHomeProductsHtml(SITE_CONFIG))
+          .replace("{{COLLECTION_PRODUCTS_HTML}}", () => renderCollectionProductsHtml(SITE_CONFIG))
+          .replace("{{PROCESS_STAGES_HTML}}", () => renderProcessStagesHtml(SITE_CONFIG));
       },
     },
   };
@@ -345,8 +308,6 @@ export default defineConfig({
         process: path.resolve(SRC_DIR, "our-process.html"),
         sustainability: path.resolve(SRC_DIR, "sustainability.html"),
         contact: path.resolve(SRC_DIR, "contact.html"),
-        order: path.resolve(SRC_DIR, "order.html"),
-        admin: path.resolve(SRC_DIR, "admin.html"),
       },
     },
   },

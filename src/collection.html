@@ -14,17 +14,17 @@
             <span class="w-6 h-[1px] bg-gold"></span>
             <span class="text-[11px] uppercase tracking-nav text-gold">The Collection</span>
           </div>
-          <h1 class="font-serif text-4xl sm:text-6xl text-ivory">Botanical Fragrance Offerings</h1>
+          <h1 class="font-serif text-4xl sm:text-6xl text-ivory">Four Botanical Editions</h1>
           <p class="mt-4 text-sm sm:text-base text-ivory/85 font-light max-w-2xl leading-relaxed">
-            Four considered editions—Floral Incense Sticks and Sandalwood Botanical Dhoop—crafted in Mysuru from recovered post-ritual temple flowers.
+            Explore Floral Incense Sticks (20 sticks) and Sandalwood Botanical Dhoop (12 cones) crafted from recovered post-ritual temple flowers in Mysuru—presented across signature Ivory and Earth cartons.
           </p>
         </div>
         <div class="shrink-0" data-reveal data-reveal-delay="120">
           <a
-            href="/order"
+            href="/contact?intent=wholesale#enquiry-form"
             class="inline-block px-6 py-3.5 bg-gold text-forest-deep text-[11px] uppercase tracking-nav font-medium hover:bg-ivory transition-colors"
           >
-            Allocation &amp; Pricing Enquiry →
+            Request Wholesale Pricing →
           </a>
         </div>
       </div>
@@ -32,43 +32,36 @@
 
     <section class="py-16 sm:py-24 bg-ivory text-charcoal">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <!-- Filter Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-charcoal/10">
+        <!-- Category Filter & Quick Jump Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-12 border-b border-charcoal/10">
           <div class="flex flex-wrap items-center gap-2 sm:gap-3" role="group" aria-label="Filter offerings by category">
             <button type="button" data-cat-btn="All" class="cat-filter-btn px-5 py-2.5 text-xs uppercase tracking-nav bg-forest text-ivory transition-colors">
-              All Editions
+              All Editions (4)
             </button>
             <button type="button" data-cat-btn="Incense" class="cat-filter-btn px-5 py-2.5 text-xs uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10 transition-colors">
-              Incense Sticks
+              Incense Sticks (2)
             </button>
             <button type="button" data-cat-btn="Dhoop" class="cat-filter-btn px-5 py-2.5 text-xs uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10 transition-colors">
-              Botanical Dhoop
+              Botanical Dhoop (2)
             </button>
           </div>
           <p id="collection-count-label" class="text-xs uppercase tracking-editorial text-charcoal-muted">
-            Showing 4 Editions
+            Showing 4 Botanical Editions
           </p>
         </div>
 
-        <!-- Catalogue Product Grid -->
-        <div id="catalogue-products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
-          <noscript>
-            <div class="p-6 bg-cream border border-charcoal/15">
-              <h2 class="font-serif text-2xl text-charcoal">PUNARVA Four Botanical Editions</h2>
-              <p class="text-sm text-charcoal/80 mt-2">
-                Our collection features Floral Incense Sticks (Ivory Edition &amp; Earth Edition, 20 sticks) and Sandalwood Botanical Dhoop (Ivory Edition &amp; Earth Edition, 12 cones), crafted from recycled post-ritual temple flowers in Mysuru. Please contact punarvaflorals@gmail.com for pricing and allocation enquiries.
-              </p>
-            </div>
-          </noscript>
+        <!-- Individual Detailed Product Showcase Sections (SSR-rendered from SITE_CONFIG) -->
+        <div id="catalogue-products-grid" class="space-y-14">
+          {{COLLECTION_PRODUCTS_HTML}}
         </div>
 
         <!-- Curated Studio & Field Visuals -->
-        <div class="mt-20 pt-14 border-t border-charcoal/10">
+        <div class="mt-24 pt-14 border-t border-charcoal/10">
           <div class="max-w-2xl mb-10" data-reveal>
             <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Studio &amp; Field Visuals</span>
             <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-1">Crafted Offerings in Frame</h2>
             <p class="text-xs sm:text-sm text-charcoal/80 font-light mt-2 leading-relaxed">
-              Genuine photography of our archival botanical cartons resting on carved sandstone and natural timber.
+              Original photographs of PUNARVA's printed paperboard cartons resting on carved sandstone and natural timber.
             </p>
           </div>
 
@@ -89,7 +82,7 @@
                 </picture>
               </div>
               <figcaption class="p-4 text-[11px] uppercase tracking-editorial text-charcoal-muted">
-                Complete Four-Edition Studio Lineup
+                Complete Four-Edition Lineup
               </figcaption>
             </figure>
 
