@@ -1,14 +1,12 @@
 /**
- * PUNARVA — Frontend Interactive Controller
- * Preserves all interactive flows across static multi-page routes.
+ * PUNARVA — Frontend Interactive & Motion Controller
+ * Clean customer-facing storefront experience (admin tools isolated in /admin).
  */
 (function () {
   const DEFAULT_CONFIG = window.__PUNARVA_SITE_CONFIG__ || {
     brand: {
       name: "PUNARVA",
       tagline: "Sacred Origins. Renewed Purpose.",
-      announcement:
-        "Sacred Temple Botanicals · Small-Batch Botanical Incense & Dhoop Crafted in Mysuru",
     },
     contact: {
       email: "punarvaflorals@gmail.com",
@@ -21,8 +19,8 @@
       googleBusinessProfileUrl: "",
     },
     social: {
-      instagram: { label: "Instagram", handle: "", url: "" },
-      youtube: { label: "YouTube", handle: "", url: "" },
+      instagram: { key: "instagram", label: "Instagram", handle: "", url: "" },
+      youtube: { key: "youtube", label: "YouTube", handle: "", url: "" },
     },
     products: [],
     closedLoopNodes: [],
@@ -30,9 +28,8 @@
   };
 
   const STORAGE_KEYS = {
-    config: "punarva_studio_preview_v4",
-    bag: "punarva_ritual_bag_v4",
-    announcementDismissed: "punarva_announcement_dismissed_v1",
+    config: "punarva_studio_preview_v5",
+    bag: "punarva_ritual_bag_v5",
   };
 
   const COMPOSITION_PALETTE = [
@@ -47,11 +44,101 @@
     "#A7B599",
   ];
 
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function formatPriceDisplay(price) {
+    if (typeof price === "number" && !Number.isNaN(price) && price > 0) {
+      return "₹" + price.toLocaleString("en-IN");
+    }
+    return "Enquire for Pricing";
+  }
+
+  function loadPreviewConfig() {
+    const cfg = clone(DEFAULT_CONFIG);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.config);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.brand && Array.isArray(parsed.products) && parsed.products.length) {
+          return parsed;
+        }
+      }
+    } catch (_err) {}
+    return cfg;
+  }
+
+  function loadBag() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.bag);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch (_err) {}
+    return {};
+  }
+
+  function saveBag(bag) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.bag, JSON.stringify(bag));
+    } catch (_err) {}
+  }
+
+  const SITE_CONFIG = loadPreviewConfig();
+  const ritualBag = loadBag();
+  let activeCategoryFilter = "All";
+  let activeProductModalId = null;
+  let toastTimeout = null;
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast-notification");
+    const text = document.getElementById("toast-message");
+    if (!toast || !text) return;
+    text.textContent = msg;
+    toast.classList.remove("hidden");
+    toast.classList.add("flex");
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.classList.add("hidden");
+      toast.classList.remove("flex");
+    }, 3200);
+  }
+
   function getSocialIconSvg(key) {
     if (key === "instagram") {
       return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>';
     }
     return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" /><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" /></svg>';
+  }
+
+  function buildPictureHtml(item, imgClass, eager) {
+    const webp = escapeHtml(item.image || item.src);
+    const fallback = escapeHtml(item.imageFallback || item.fallback || item.image || item.src);
+    const alt = escapeHtml(item.imageAlt || item.alt || item.name || "PUNARVA Botanical Fragrance");
+    const w = item.imageWidth || 1200;
+    const h = item.imageHeight || 896;
+    const loadingAttr = eager ? "" : ' loading="lazy"';
+    return (
+      "<picture>" +
+      `<source srcset="${webp}" type="image/webp" />` +
+      `<img src="${fallback}" alt="${alt}" width="${w}" height="${h}" decoding="async"${loadingAttr} class="${imgClass}" />` +
+      "</picture>"
+    );
   }
 
   function buildIngredientsAccordionHtml(prod, isOpenByDefault) {
@@ -92,14 +179,14 @@
         `<div class="h-2.5 w-full flex overflow-hidden border border-charcoal/15 bg-cream" role="img" aria-label="Horizontal botanical composition breakdown totaling ${totalPct}%">${stackedSegments}</div>` +
         `<ol class="space-y-0.5">${rows}</ol>` +
         `<div class="pt-2 border-t border-charcoal/15 flex items-center justify-between text-[11px] uppercase tracking-nav">` +
-        `<span class="text-charcoal-muted">Verified Formulation</span>` +
+        `<span class="text-charcoal-muted">Verified Botanical Composition</span>` +
         `<span class="text-forest font-semibold">Total: ${totalPct}%</span>` +
         `</div>` +
         `</div>`;
     } else {
       bodyHtml =
         '<div class="mt-3 p-3 bg-cream/65 border border-charcoal/10 text-xs text-charcoal/80 leading-relaxed">' +
-        `<p>${escapeHtml(prod.ingredientsSummary || "Awaiting verified ingredient formulation details.")}</p>` +
+        `<p>${escapeHtml(prod.ingredientsSummary || "Formulation details awaiting verified confirmation.")}</p>` +
         "</div>";
     }
 
@@ -108,108 +195,12 @@
       `<summary class="flex items-center justify-between gap-2 cursor-pointer list-none text-[11px] uppercase tracking-nav text-forest font-semibold select-none">` +
       `<span>Ingredients &amp; Composition</span>` +
       `<span class="flex items-center gap-2 text-[10px] font-normal text-charcoal-muted">` +
-      `<span>${hasFormulation ? "100% Verified" : "Pending"}</span>` +
+      `<span>${hasFormulation ? "Verified" : "Pending"}</span>` +
       `<svg class="w-3.5 h-3.5 transition-transform duration-200 group-open/ing:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 7.5l5 5 5-5"/></svg>` +
       `</span>` +
       `</summary>` +
       bodyHtml +
       `</details>`
-    );
-  }
-
-  function clone(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
-
-  function escapeHtml(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  function isValidEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  }
-
-  function formatPriceDisplay(price) {
-    if (typeof price === "number" && !Number.isNaN(price) && price > 0) {
-      return "₹" + price.toLocaleString("en-IN");
-    }
-    return "Price to be confirmed";
-  }
-
-  function loadStudioConfig() {
-    const cfg = clone(DEFAULT_CONFIG);
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.config);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.brand && Array.isArray(parsed.products) && parsed.products.length) {
-          return parsed;
-        }
-      }
-    } catch (_err) {
-      // Fallback to default config
-    }
-    return cfg;
-  }
-
-  function loadBag() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.bag);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === "object") return parsed;
-      }
-    } catch (_err) {
-      // Ignore storage errors
-    }
-    return {};
-  }
-
-  function saveBag(bag) {
-    try {
-      localStorage.setItem(STORAGE_KEYS.bag, JSON.stringify(bag));
-    } catch (_err) {
-      // Ignore storage errors
-    }
-  }
-
-  let SITE_CONFIG = loadStudioConfig();
-  let ritualBag = loadBag();
-  let activeCategoryFilter = "All";
-  let activeProductModalId = null;
-  let toastTimeout = null;
-
-  function showToast(msg) {
-    const toast = document.getElementById("toast-notification");
-    const text = document.getElementById("toast-message");
-    if (!toast || !text) return;
-    text.textContent = msg;
-    toast.classList.remove("hidden");
-    toast.classList.add("flex");
-    if (toastTimeout) clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-      toast.classList.add("hidden");
-      toast.classList.remove("flex");
-    }, 3200);
-  }
-
-  function buildPictureHtml(prod, imgClass, eager) {
-    const webp = escapeHtml(prod.image);
-    const fallback = escapeHtml(prod.imageFallback || prod.image);
-    const alt = escapeHtml(prod.imageAlt || prod.name);
-    const w = prod.imageWidth || 1200;
-    const h = prod.imageHeight || 896;
-    const loadingAttr = eager ? "" : ' loading="lazy"';
-    return (
-      "<picture>" +
-      `<source srcset="${webp}" type="image/webp" />` +
-      `<img src="${fallback}" alt="${alt}" width="${w}" height="${h}" decoding="async"${loadingAttr} class="${imgClass}" />` +
-      "</picture>"
     );
   }
 
@@ -220,33 +211,36 @@
 
     if (homeGrid) {
       homeGrid.innerHTML = "";
-      SITE_CONFIG.products.forEach((prod) => {
+      SITE_CONFIG.products.forEach((prod, idx) => {
         const card = document.createElement("article");
         card.className =
-          "bg-cream/35 border border-charcoal/10 flex flex-col justify-between group hover:border-gold/80 transition-all duration-300";
-        const priceLabel = formatPriceDisplay(prod.price);
+          "editorial-card bg-cream/40 border border-charcoal/10 flex flex-col justify-between group hover:border-gold/80";
+        card.setAttribute("data-reveal", "");
+        if (idx > 0) card.setAttribute("data-reveal-delay", String(idx * 90));
+
+        const ctaLabel =
+          typeof prod.price === "number" && prod.price > 0
+            ? `₹${prod.price.toLocaleString("en-IN")}`
+            : "Enquire for Pricing";
+
         card.innerHTML =
           "<div>" +
           `<div class="editorial-img-wrap aspect-[4/5] bg-cream cursor-pointer" data-open-prod="${escapeHtml(prod.id)}">` +
           buildPictureHtml(prod, "w-full h-full object-cover", false) +
-          `<div class="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[9px] uppercase tracking-nav text-forest">${escapeHtml(prod.collectionTitle)}</div>` +
+          `<div class="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[9px] uppercase tracking-nav text-forest border border-charcoal/10">${escapeHtml(prod.collectionTitle)}</div>` +
           "</div>" +
           '<div class="p-5">' +
-          '<div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-editorial text-charcoal-muted mb-1">' +
-          `<span>${escapeHtml(prod.weight)}</span>` +
-          `<span class="text-forest font-semibold shrink-0">${escapeHtml(priceLabel)}</span>` +
+          '<div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-editorial text-charcoal-muted mb-1.5">' +
+          `<span>${escapeHtml(prod.edition || "")}</span>` +
+          `<span class="text-forest font-semibold shrink-0">${escapeHtml(prod.weight)}</span>` +
           "</div>" +
-          `<h4 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-forest" data-open-prod="${escapeHtml(prod.id)}">${escapeHtml(prod.name)}</h4>` +
-          `<p class="mt-2 text-xs text-charcoal/80 font-light line-clamp-2">${escapeHtml(prod.notes)}</p>` +
-          `<span class="inline-block mt-3 text-[9px] uppercase tracking-editorial px-2 py-0.5 bg-gold/15 text-charcoal/80">${escapeHtml(prod.edition || prod.availability)}</span>` +
+          `<h3 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-forest transition-colors" data-open-prod="${escapeHtml(prod.id)}">${escapeHtml(prod.name)}</h3>` +
+          `<p class="mt-2.5 text-xs text-charcoal/80 font-light leading-relaxed line-clamp-3">${escapeHtml(prod.shortDescription || prod.description)}</p>` +
           "</div>" +
           "</div>" +
-          '<div class="px-5 pb-5 pt-3 border-t border-charcoal/5 flex flex-wrap items-center justify-between gap-2">' +
-          `<button type="button" data-open-prod="${escapeHtml(prod.id)}" class="text-[10px] uppercase tracking-nav text-forest hover:text-gold underline underline-offset-4">Details</button>` +
-          '<div class="flex items-center gap-2">' +
-          `<button type="button" data-add-bag="${escapeHtml(prod.id)}" class="px-3 py-2 border border-forest text-forest text-[10px] uppercase tracking-nav hover:bg-forest hover:text-ivory transition-colors">+ Bag</button>` +
-          `<button type="button" data-order-now="${escapeHtml(prod.id)}" class="px-3.5 py-2 bg-forest text-ivory text-[10px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">Order (Demo)</button>` +
-          "</div>" +
+          '<div class="px-5 pb-5 pt-3 border-t border-charcoal/10 flex items-center justify-between gap-2">' +
+          `<button type="button" data-open-prod="${escapeHtml(prod.id)}" class="luxury-link text-[10px] uppercase tracking-nav text-forest hover:text-gold transition-colors">Explore Product</button>` +
+          `<button type="button" data-order-now="${escapeHtml(prod.id)}" class="px-3.5 py-2 bg-forest text-ivory text-[10px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">${escapeHtml(ctaLabel)}</button>` +
           "</div>";
         homeGrid.appendChild(card);
       });
@@ -258,7 +252,7 @@
         (p) => activeCategoryFilter === "All" || p.collection === activeCategoryFilter
       );
       if (countLabel) {
-        countLabel.textContent = `Showing ${filtered.length} Product Edition${
+        countLabel.textContent = `Showing ${filtered.length} Edition${
           filtered.length === 1 ? "" : "s"
         }`;
       }
@@ -266,8 +260,12 @@
         const card = document.createElement("article");
         card.id = prod.slug || prod.id;
         card.className =
-          "bg-cream/40 border border-charcoal/10 grid grid-cols-1 sm:grid-cols-12 overflow-hidden group hover:border-gold/70 transition-all";
-        const priceLabel = formatPriceDisplay(prod.price);
+          "editorial-card bg-cream/40 border border-charcoal/10 grid grid-cols-1 sm:grid-cols-12 overflow-hidden group hover:border-gold/70";
+        const hasConfirmedPrice = typeof prod.price === "number" && prod.price > 0;
+        const priceDisplay = hasConfirmedPrice
+          ? `₹${prod.price.toLocaleString("en-IN")}`
+          : "Enquire for Pricing";
+
         card.innerHTML =
           `<div class="sm:col-span-5 editorial-img-wrap aspect-[4/5] sm:aspect-auto bg-cream cursor-pointer" data-open-prod="${escapeHtml(prod.id)}">` +
           buildPictureHtml(prod, "w-full h-full object-cover", false) +
@@ -276,19 +274,19 @@
           "<div>" +
           '<div class="flex items-center justify-between gap-2 flex-wrap">' +
           `<span class="text-[10px] uppercase tracking-nav text-gold font-semibold">${escapeHtml(prod.collectionTitle)} · ${escapeHtml(prod.edition || "")}</span>` +
-          `<span class="font-serif text-lg text-forest">${escapeHtml(priceLabel)}</span>` +
+          `<span class="font-serif text-base text-forest">${escapeHtml(priceDisplay)}</span>` +
           "</div>" +
-          `<h2 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2 cursor-pointer hover:text-forest" data-open-prod="${escapeHtml(prod.id)}">${escapeHtml(prod.name)}</h2>` +
-          `<p class="mt-2.5 text-xs sm:text-sm text-charcoal/85 font-light leading-relaxed">${escapeHtml(prod.shortDescription || prod.description)}</p>` +
-          '<div class="mt-4 pt-4 border-t border-charcoal/10 space-y-1.5 text-xs">' +
-          `<div><span class="text-charcoal-muted uppercase text-[10px] tracking-nav">Pack Count: </span><span class="text-charcoal font-medium">${escapeHtml(prod.weight)}</span></div>` +
-          `<div><span class="text-charcoal-muted uppercase text-[10px] tracking-nav">Status: </span><span class="text-forest font-medium">${escapeHtml(prod.availability)}</span></div>` +
+          `<h2 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2 cursor-pointer hover:text-forest transition-colors" data-open-prod="${escapeHtml(prod.id)}">${escapeHtml(prod.name)}</h2>` +
+          `<p class="mt-2.5 text-xs sm:text-sm text-charcoal/85 font-light leading-relaxed">${escapeHtml(prod.description)}</p>` +
+          '<div class="mt-4 pt-4 border-t border-charcoal/10 grid grid-cols-2 gap-3 text-xs">' +
+          `<div><span class="text-charcoal-muted uppercase text-[10px] tracking-nav block">Pack Count</span><span class="text-charcoal font-medium">${escapeHtml(prod.weight)}</span></div>` +
+          `<div><span class="text-charcoal-muted uppercase text-[10px] tracking-nav block">Origin</span><span class="text-charcoal">${escapeHtml((prod.specifications && prod.specifications.origin) || "Mysuru, India")}</span></div>` +
           "</div>" +
           `<div class="mt-4">${buildIngredientsAccordionHtml(prod, false)}</div>` +
           "</div>" +
           '<div class="mt-6 pt-4 border-t border-charcoal/10 flex flex-wrap items-center gap-2.5">' +
-          `<button type="button" data-order-now="${escapeHtml(prod.id)}" class="px-5 py-3 bg-forest text-ivory text-[10px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">Order (Demo)</button>` +
-          `<button type="button" data-add-bag="${escapeHtml(prod.id)}" class="px-4 py-3 border border-forest text-forest text-[10px] uppercase tracking-nav hover:bg-forest hover:text-ivory transition-colors">+ Ritual Bag</button>` +
+          `<button type="button" data-order-now="${escapeHtml(prod.id)}" class="px-5 py-3 bg-forest text-ivory text-[10px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">${hasConfirmedPrice ? "Request Allocation" : "Enquire for Pricing"}</button>` +
+          `<button type="button" data-add-bag="${escapeHtml(prod.id)}" class="px-4 py-3 border border-forest text-forest text-[10px] uppercase tracking-nav hover:bg-forest hover:text-ivory transition-colors">+ Selection</button>` +
           `<button type="button" data-open-prod="${escapeHtml(prod.id)}" class="px-4 py-3 border border-charcoal/20 text-[10px] uppercase tracking-nav text-charcoal hover:bg-cream transition-colors">Full Details</button>` +
           "</div>" +
           "</div>";
@@ -305,10 +303,12 @@
       const isEven = idx % 2 === 1;
       const row = document.createElement("article");
       row.className =
-        "grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-12 border-b border-charcoal/10";
+        "relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-14 border-b border-charcoal/10";
+      row.setAttribute("data-reveal", "");
       row.innerHTML =
+        `<span class="hidden lg:flex items-center justify-center absolute -left-[46px] top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-ivory border-2 border-gold text-[9px] font-mono text-forest font-semibold z-10" aria-hidden="true">${escapeHtml(st.num)}</span>` +
         `<div class="lg:col-span-5 ${isEven ? "lg:order-2" : ""}">` +
-        '<div class="editorial-img-wrap border border-charcoal/10 aspect-[4/3] bg-cream">' +
+        '<div class="editorial-img-wrap border border-charcoal/10 aspect-[4/3] bg-cream" data-reveal-mask>' +
         buildPictureHtml(st, "w-full h-full object-cover", false) +
         "</div>" +
         "</div>" +
@@ -333,7 +333,7 @@
     if (originBadge) originBadge.textContent = `${origin} · Botanical Fragrance House`;
 
     const footerOrigin = document.getElementById("footer-origin-text");
-    if (footerOrigin) footerOrigin.textContent = `Origin: ${origin}`;
+    if (footerOrigin) footerOrigin.textContent = origin;
 
     const footerEmail = document.getElementById("footer-email-link");
     if (footerEmail) {
@@ -357,18 +357,17 @@
       addrDisplay.textContent = parts.join(", ");
     }
 
+    const phoneBlock = document.getElementById("contact-phone-block");
     const phoneDisplay = document.getElementById("contact-phone-display");
-    if (phoneDisplay) {
-      if (SITE_CONFIG.contact.phone && SITE_CONFIG.contact.phone.trim()) {
-        const cleanTel = SITE_CONFIG.contact.phone.replace(/[^+\d]/g, "");
-        phoneDisplay.innerHTML = `<a href="tel:${escapeHtml(cleanTel)}" class="font-serif text-xl text-forest hover:text-gold">${escapeHtml(SITE_CONFIG.contact.phone)}</a>`;
-      } else {
-        phoneDisplay.innerHTML = `To be confirmed — please write to <a href="mailto:${escapeHtml(email)}" class="text-forest underline underline-offset-4">${escapeHtml(email)}</a>.`;
-      }
+    if (phoneBlock && phoneDisplay && SITE_CONFIG.contact.phone && SITE_CONFIG.contact.phone.trim()) {
+      const cleanTel = SITE_CONFIG.contact.phone.replace(/[^+\d]/g, "");
+      phoneDisplay.innerHTML = `<a href="tel:${escapeHtml(cleanTel)}" class="font-serif text-xl text-forest hover:text-gold">${escapeHtml(SITE_CONFIG.contact.phone)}</a>`;
+      phoneBlock.classList.remove("hidden");
     }
 
+    const hoursBlock = document.getElementById("contact-hours-block");
     const hoursDisplay = document.getElementById("contact-hours-display");
-    if (hoursDisplay) {
+    if (hoursBlock && hoursDisplay) {
       const items = [];
       if (SITE_CONFIG.contact.openingHours) items.push(escapeHtml(SITE_CONFIG.contact.openingHours));
       if (SITE_CONFIG.contact.mapUrl) {
@@ -381,8 +380,9 @@
           `<a href="${escapeHtml(SITE_CONFIG.contact.googleBusinessProfileUrl)}" target="_blank" rel="noopener noreferrer" class="text-forest underline underline-offset-4">Google Business Profile</a>`
         );
       }
-      if (items.length) {
+      if (items.length > 0) {
         hoursDisplay.innerHTML = items.join(" · ");
+        hoursBlock.classList.remove("hidden");
       }
     }
 
@@ -395,7 +395,7 @@
           if (ch.url && ch.url.trim()) {
             return `<a href="${escapeHtml(ch.url.trim())}" target="_blank" rel="noopener noreferrer" aria-label="PUNARVA on ${escapeHtml(ch.label)}" class="inline-flex items-center gap-2 px-4 py-2.5 border border-forest text-forest uppercase tracking-nav text-[11px] hover:bg-forest hover:text-ivory transition-colors">${icon}<span>${escapeHtml(ch.label)}</span></a>`;
           }
-          return `<button type="button" data-social-pending="${escapeHtml(ch.key)}" aria-label="${escapeHtml(ch.label)} (Configurable)" class="inline-flex items-center gap-2 px-4 py-2.5 border border-charcoal/25 text-charcoal hover:border-forest hover:text-forest uppercase tracking-nav text-[10px] transition-colors">${icon}<span>${escapeHtml(ch.label)} · Link Pending</span></button>`;
+          return `<button type="button" data-social-pending="${escapeHtml(ch.key)}" aria-label="PUNARVA ${escapeHtml(ch.label)} (Launching soon)" class="inline-flex items-center gap-2 px-4 py-2.5 border border-charcoal/25 text-charcoal hover:border-forest hover:text-forest uppercase tracking-nav text-[10px] transition-colors">${icon}<span>${escapeHtml(ch.label)}</span></button>`;
         })
         .join("");
     }
@@ -459,25 +459,73 @@
     document.getElementById("modal-product-collection").textContent = prod.collectionTitle;
     const editionEl = document.getElementById("modal-product-edition");
     if (editionEl) editionEl.textContent = prod.edition || "";
+
     const imgEl = document.getElementById("modal-product-img");
     imgEl.src = prod.imageFallback || prod.image;
     imgEl.alt = prod.imageAlt || prod.name;
-    document.getElementById("modal-product-status").textContent = prod.availability;
+
+    // Multi-view genuine product photography gallery switcher
+    const galleryEl = document.getElementById("modal-product-gallery");
+    if (galleryEl) {
+      const views =
+        Array.isArray(prod.gallery) && prod.gallery.length > 0
+          ? prod.gallery
+          : [{ label: "Packaging", src: prod.image, fallback: prod.imageFallback, alt: prod.imageAlt }];
+      galleryEl.innerHTML = views
+        .map((v, i) => {
+          const activeRing = i === 0 ? "border-forest ring-1 ring-forest" : "border-charcoal/20 opacity-75 hover:opacity-100";
+          return (
+            `<button type="button" data-gallery-idx="${i}" class="gallery-thumb-btn text-left border ${activeRing} bg-ivory transition-all overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">` +
+            `<img src="${escapeHtml(v.fallback || v.src)}" alt="${escapeHtml(v.alt)}" class="w-full aspect-square object-cover" />` +
+            `<span class="block px-1.5 py-1 text-[9px] uppercase tracking-editorial text-charcoal truncate">${escapeHtml(v.label)}</span>` +
+            `</button>`
+          );
+        })
+        .join("");
+
+      galleryEl.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-gallery-idx"), 10);
+          const chosen = views[idx];
+          if (!chosen) return;
+          imgEl.style.opacity = "0.25";
+          setTimeout(() => {
+            imgEl.src = chosen.fallback || chosen.src;
+            imgEl.alt = chosen.alt || prod.name;
+            imgEl.style.opacity = "1";
+          }, 120);
+          galleryEl.querySelectorAll(".gallery-thumb-btn").forEach((b) => {
+            b.className =
+              "gallery-thumb-btn text-left border border-charcoal/20 opacity-75 hover:opacity-100 bg-ivory transition-all overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+          });
+          btn.className =
+            "gallery-thumb-btn text-left border border-forest ring-1 ring-forest bg-ivory transition-all overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+        });
+      });
+    }
+
+    document.getElementById("modal-product-status").textContent = prod.collectionTitle;
     document.getElementById("modal-product-price").textContent = formatPriceDisplay(prod.price);
     document.getElementById("modal-product-name").textContent = prod.name;
     document.getElementById("modal-product-desc").textContent = prod.description;
     document.getElementById("modal-product-notes").textContent = prod.notes;
     document.getElementById("modal-product-weight").textContent = prod.weight;
+
     const netEl = document.getElementById("modal-product-netweight");
     if (netEl) {
       netEl.textContent =
-        (prod.specifications && prod.specifications.netWeight) || "Awaiting confirmation";
+        (prod.specifications && prod.specifications.netWeight) || "Confirmed upon enquiry";
     }
     const origEl = document.getElementById("modal-product-origin");
     if (origEl) {
       origEl.textContent =
         (prod.specifications && prod.specifications.origin) || "Mysuru, Karnataka, India";
     }
+    const howEl = document.getElementById("modal-product-howtouse");
+    if (howEl) {
+      howEl.textContent = prod.howToUse || "";
+    }
+
     const ingPanel = document.getElementById("modal-product-ingredients-panel");
     if (ingPanel) {
       ingPanel.innerHTML = buildIngredientsAccordionHtml(prod, true);
@@ -502,7 +550,7 @@
     renderOrderPageItems();
     if (!silent) {
       const prod = SITE_CONFIG.products.find((p) => p.id === prodId);
-      showToast((prod ? prod.name : "Edition") + " added to Ritual Bag");
+      showToast((prod ? prod.name : "Edition") + " added to selection");
     }
   }
 
@@ -535,14 +583,14 @@
       }
     });
 
-    let totalDisplay = "Price to be confirmed";
+    let totalDisplay = "Enquire for Pricing";
     if (totalItems > 0) {
       if (totalConfirmedPrice > 0 && !hasUnpricedItems) {
         totalDisplay = "₹" + totalConfirmedPrice.toLocaleString("en-IN");
       } else if (totalConfirmedPrice > 0 && hasUnpricedItems) {
-        totalDisplay = `₹${totalConfirmedPrice.toLocaleString("en-IN")} + unpriced items`;
+        totalDisplay = `₹${totalConfirmedPrice.toLocaleString("en-IN")} + quote items`;
       } else {
-        totalDisplay = `${totalItems} item${totalItems === 1 ? "" : "s"} · Price to be confirmed`;
+        totalDisplay = `${totalItems} item${totalItems === 1 ? "" : "s"} · Enquire for Pricing`;
       }
     }
 
@@ -563,8 +611,8 @@
     if (summary.totalItems === 0) {
       container.innerHTML =
         '<div class="py-12 text-center border border-dashed border-charcoal/20 p-6">' +
-        '<p class="font-serif text-2xl text-charcoal/75">Your Ritual Bag is empty.</p>' +
-        '<p class="text-xs text-charcoal-muted mt-1">Explore PUNARVA Incense and Dhoop editions to assemble a demonstration order or enquiry.</p>' +
+        '<p class="font-serif text-2xl text-charcoal/75">Your selection is empty.</p>' +
+        '<p class="text-xs text-charcoal-muted mt-1">Explore PUNARVA Incense Sticks and Botanical Dhoop to assemble a private allocation enquiry.</p>' +
         "</div>";
       return;
     }
@@ -578,9 +626,9 @@
         "p-4 bg-cream/55 border border-charcoal/10 flex items-center justify-between gap-4";
       item.innerHTML =
         "<div>" +
-        `<span class="text-[9px] uppercase tracking-nav text-gold font-semibold">${escapeHtml(prod.collectionTitle)}</span>` +
+        `<span class="text-[9px] uppercase tracking-nav text-gold font-semibold">${escapeHtml(prod.collectionTitle)} · ${escapeHtml(prod.edition || "")}</span>` +
         `<h3 class="font-serif text-lg text-charcoal">${escapeHtml(prod.name)}</h3>` +
-        `<span class="text-xs text-charcoal/75">${escapeHtml(formatPriceDisplay(prod.price))} · ${escapeHtml(prod.weight)}</span>` +
+        `<span class="text-xs text-charcoal/75">${escapeHtml(prod.weight)} · ${escapeHtml(formatPriceDisplay(prod.price))}</span>` +
         "</div>" +
         '<div class="flex items-center gap-2 shrink-0">' +
         `<button type="button" data-bag-dec="${escapeHtml(prod.id)}" aria-label="Decrease quantity" class="w-7 h-7 border border-charcoal/25 text-xs hover:bg-ivory">−</button>` +
@@ -603,8 +651,8 @@
     if (summary.totalItems === 0) {
       container.innerHTML =
         '<div class="py-10 text-center border border-dashed border-charcoal/20 p-6 bg-ivory">' +
-        '<p class="font-serif text-2xl text-charcoal/80">No items selected yet.</p>' +
-        '<p class="text-xs text-charcoal-muted mt-1">Use the Quick Add menu below or browse <a href="/collection" class="text-forest underline">The Collection</a> to select an offering.</p>' +
+        '<p class="font-serif text-2xl text-charcoal/80">No editions selected yet.</p>' +
+        '<p class="text-xs text-charcoal-muted mt-1">Select an edition below or browse <a href="/collection" class="text-forest underline">The Collection</a>.</p>' +
         "</div>";
       return;
     }
@@ -622,7 +670,7 @@
         '<div class="min-w-0">' +
         `<span class="block text-[9px] uppercase tracking-nav text-gold font-semibold">${escapeHtml(prod.collectionTitle)}</span>` +
         `<h3 class="font-serif text-lg text-charcoal truncate">${escapeHtml(prod.name)}</h3>` +
-        `<span class="text-xs text-charcoal-muted">${escapeHtml(formatPriceDisplay(prod.price))} · ${escapeHtml(prod.weight)}</span>` +
+        `<span class="text-xs text-charcoal-muted">${escapeHtml(prod.weight)} · ${escapeHtml(formatPriceDisplay(prod.price))}</span>` +
         "</div>" +
         "</div>" +
         '<div class="flex items-center gap-2 shrink-0">' +
@@ -634,85 +682,12 @@
     });
   }
 
-  function openConfigDrawer(optionalProductId) {
-    document.getElementById("cfg-tagline").value = SITE_CONFIG.brand.tagline;
-    document.getElementById("cfg-origin").value = SITE_CONFIG.contact.locationDisplay;
-    document.getElementById("cfg-email").value = SITE_CONFIG.contact.email;
-    document.getElementById("cfg-phone").value = SITE_CONFIG.contact.phone || "";
-
-    const sel = document.getElementById("cfg-product-selector");
-    sel.innerHTML = "";
-    SITE_CONFIG.products.forEach((p) => {
-      const opt = document.createElement("option");
-      opt.value = p.id;
-      opt.textContent = p.name;
-      sel.appendChild(opt);
-    });
-
-    const targetId = optionalProductId || SITE_CONFIG.products[0].id;
-    sel.value = targetId;
-    populateProductConfigFields(targetId);
-
-    const drawer = document.getElementById("config-drawer");
-    drawer.classList.remove("hidden");
-    drawer.classList.add("flex");
-  }
-
-  function populateProductConfigFields(prodId) {
-    const prod = SITE_CONFIG.products.find((p) => p.id === prodId);
-    if (!prod) return;
-    document.getElementById("cfg-prod-name").value = prod.name;
-    document.getElementById("cfg-prod-price").value =
-      typeof prod.price === "number" && prod.price > 0 ? prod.price : "";
-    document.getElementById("cfg-prod-weight").value = prod.weight;
-    document.getElementById("cfg-prod-notes").value = prod.notes;
-    document.getElementById("cfg-prod-availability").value = prod.availability;
-    document.getElementById("cfg-prod-ingredients").value =
-      prod.ingredientsSummary || (typeof prod.ingredients === "string" ? prod.ingredients : "");
-  }
-
-  function saveConfigChanges() {
-    SITE_CONFIG.brand.tagline =
-      document.getElementById("cfg-tagline").value.trim() || SITE_CONFIG.brand.tagline;
-    SITE_CONFIG.contact.locationDisplay =
-      document.getElementById("cfg-origin").value.trim() || SITE_CONFIG.contact.locationDisplay;
-    SITE_CONFIG.contact.email =
-      document.getElementById("cfg-email").value.trim() || SITE_CONFIG.contact.email;
-    SITE_CONFIG.contact.phone = document.getElementById("cfg-phone").value.trim();
-
-    const selectedId = document.getElementById("cfg-product-selector").value;
-    const prod = SITE_CONFIG.products.find((p) => p.id === selectedId);
-    if (prod) {
-      prod.name = document.getElementById("cfg-prod-name").value.trim() || prod.name;
-      const rawPrice = document.getElementById("cfg-prod-price").value.trim();
-      prod.price = rawPrice && Number(rawPrice) > 0 ? Number(rawPrice) : null;
-      prod.weight = document.getElementById("cfg-prod-weight").value.trim() || prod.weight;
-      prod.notes = document.getElementById("cfg-prod-notes").value.trim() || prod.notes;
-      prod.availability = document.getElementById("cfg-prod-availability").value;
-      const ingVal = document.getElementById("cfg-prod-ingredients").value.trim();
-      if (ingVal) prod.ingredientsSummary = ingVal;
-    }
-
-    try {
-      localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(SITE_CONFIG));
-    } catch (_err) {
-      // Ignore storage errors
-    }
-
-    renderContactDetails();
-    renderProducts();
-    renderBag();
-    renderOrderPageItems();
-    showToast("Studio preview updated");
-  }
-
   function initOrderPage() {
     const quickSelect = document.getElementById("order-quick-add-select");
     const quickBtn = document.getElementById("order-quick-add-btn");
     const orderForm = document.getElementById("demo-order-form");
     if (!orderForm) return;
 
-    // Handle ?product= query parameter when arriving from an "Order (Demo)" button
     const params = new URLSearchParams(window.location.search);
     const paramProduct = params.get("product");
     if (paramProduct) {
@@ -720,7 +695,6 @@
       if (exists && !ritualBag[paramProduct]) {
         addToBag(paramProduct, true);
       }
-      // Clean URL query cleanly without reload
       if (window.history && window.history.replaceState) {
         window.history.replaceState({}, "", "/order");
       }
@@ -731,7 +705,7 @@
       SITE_CONFIG.products.forEach((p) => {
         const opt = document.createElement("option");
         opt.value = p.id;
-        opt.textContent = `${p.name} (${p.collectionTitle})`;
+        opt.textContent = `${p.name} (${p.weight})`;
         quickSelect.appendChild(opt);
       });
       if (paramProduct && SITE_CONFIG.products.some((p) => p.id === paramProduct)) {
@@ -760,19 +734,19 @@
       const postal = document.getElementById("ord-postal").value.trim();
       const address = document.getElementById("ord-address").value.trim();
       const notes = document.getElementById("ord-notes").value.trim();
-      const demoAck = document.getElementById("ord-demo-ack").checked;
+      const ack = document.getElementById("ord-demo-ack").checked;
 
       const summary = computeBagSummary();
       const errors = [];
       if (summary.totalItems === 0) {
-        errors.push("Please add at least one PUNARVA product to your Ritual Selection.");
+        errors.push("Please select at least one PUNARVA edition.");
       }
       if (!name) errors.push("Full Name is required.");
       if (!email || !isValidEmail(email)) errors.push("Please enter a valid Email Address.");
       if (!city) errors.push("City & State are required.");
-      if (!address) errors.push("Delivery Address is required for the demonstration preview.");
-      if (!demoAck) {
-        errors.push("Please acknowledge that this is a demonstration order flow.");
+      if (!address) errors.push("Delivery Address is required.");
+      if (!ack) {
+        errors.push("Please confirm the enquiry-based allocation notice.");
       }
 
       if (errors.length > 0) {
@@ -783,16 +757,14 @@
 
       errBox.classList.add("hidden");
 
-      const refId =
-        "PUN-DEMO-" + Math.floor(1000 + Math.random() * 9000);
-
+      const refId = "PUN-REQ-" + Math.floor(1000 + Math.random() * 9000);
       const itemLines = [];
       const itemHtmlList = [];
       Object.keys(ritualBag).forEach((id) => {
         const qty = ritualBag[id];
         const prod = SITE_CONFIG.products.find((p) => p.id === id);
         if (prod && qty > 0) {
-          itemLines.push(`- ${prod.name} × ${qty} (${formatPriceDisplay(prod.price)})`);
+          itemLines.push(`- ${prod.name} × ${qty} (${prod.weight})`);
           itemHtmlList.push(
             `<li class="flex justify-between gap-4 py-1.5 border-b border-charcoal/10"><span>${escapeHtml(prod.name)} × <strong>${qty}</strong></span><span class="text-charcoal-muted">${escapeHtml(formatPriceDisplay(prod.price))}</span></li>`
           );
@@ -801,25 +773,25 @@
 
       document.getElementById("conf-ref-id").textContent = refId;
       document.getElementById("conf-summary-details").innerHTML =
-        `<div><span class="text-[10px] uppercase tracking-nav text-charcoal-muted block mb-1">Requested Offerings</span><ul class="text-xs">${itemHtmlList.join("")}</ul></div>` +
+        `<div><span class="text-[10px] uppercase tracking-nav text-charcoal-muted block mb-1">Requested Editions</span><ul class="text-xs">${itemHtmlList.join("")}</ul></div>` +
         `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs">` +
         `<div><span class="text-[10px] uppercase tracking-nav text-charcoal-muted block">Client</span><strong>${escapeHtml(name)}</strong><br/>${escapeHtml(email)}${phone ? `<br/>${escapeHtml(phone)}` : ""}</div>` +
-        `<div><span class="text-[10px] uppercase tracking-nav text-charcoal-muted block">Delivery Preview (${escapeHtml(orderType)})</span>${escapeHtml(address)}<br/>${escapeHtml(city)}${postal ? ` — ${escapeHtml(postal)}` : ""}</div>` +
+        `<div><span class="text-[10px] uppercase tracking-nav text-charcoal-muted block">Destination (${escapeHtml(orderType)})</span>${escapeHtml(address)}<br/>${escapeHtml(city)}${postal ? ` — ${escapeHtml(postal)}` : ""}</div>` +
         `</div>` +
         (notes ? `<div class="text-xs"><span class="text-[10px] uppercase tracking-nav text-charcoal-muted block">Notes</span>${escapeHtml(notes)}</div>` : "");
 
       const targetEmail = SITE_CONFIG.contact.email || "punarvaflorals@gmail.com";
-      const mailSubject = encodeURIComponent(`PUNARVA Demo Order Request — ${refId}`);
+      const mailSubject = encodeURIComponent(`PUNARVA Allocation Enquiry — ${refId}`);
       const mailBody = encodeURIComponent(
-        `Demo Reference: ${refId}\nRequest Type: ${orderType}\n\nSelected Items:\n${itemLines.join("\n")}\n\nClient Name: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nAddress: ${address}, ${city} ${postal}\nNotes: ${notes || "None"}\n\n(Submitted via PUNARVA Demonstration Storefront)`
+        `Reference: ${refId}\nRequest Type: ${orderType}\n\nSelected Editions:\n${itemLines.join("\n")}\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nAddress: ${address}, ${city} ${postal}\nNotes: ${notes || "None"}`
       );
       const mailtoBtn = document.getElementById("conf-mailto-btn");
       mailtoBtn.href = `mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}`;
-      mailtoBtn.textContent = `Send Request via Email (${targetEmail}) →`;
+      mailtoBtn.textContent = `Send via Email (${targetEmail}) →`;
 
       document.getElementById("demo-order-form-card").classList.add("hidden");
       document.getElementById("demo-order-confirmation").classList.remove("hidden");
-      showToast("Demo order confirmation generated");
+      showToast("Allocation summary prepared");
     });
 
     const newOrderBtn = document.getElementById("conf-new-order-btn");
@@ -832,13 +804,128 @@
     }
   }
 
+  function initScrollReveals() {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets = document.querySelectorAll("[data-reveal], [data-reveal-mask]");
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const delay = parseInt(el.getAttribute("data-reveal-delay") || "0", 10);
+          if (delay > 0) {
+            el.style.transitionDelay = `${delay}ms`;
+          }
+          el.classList.add("is-visible");
+          obs.unobserve(el);
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  function initScrollHeader() {
+    const header = document.getElementById("main-header");
+    if (!header) return;
+    const isHeroMode = header.getAttribute("data-header-mode") === "hero";
+
+    function updateHeader() {
+      const scrolled = window.scrollY > 40;
+      if (isHeroMode) {
+        if (scrolled) {
+          header.classList.remove(
+            "bg-gradient-to-b",
+            "from-[#12100E]/75",
+            "to-transparent",
+            "border-transparent"
+          );
+          header.classList.add(
+            "bg-forest-deep/95",
+            "backdrop-blur-md",
+            "border-gold/20",
+            "shadow-lg"
+          );
+        } else {
+          header.classList.add(
+            "bg-gradient-to-b",
+            "from-[#12100E]/75",
+            "to-transparent",
+            "border-transparent"
+          );
+          header.classList.remove(
+            "bg-forest-deep/95",
+            "backdrop-blur-md",
+            "border-gold/20",
+            "shadow-lg"
+          );
+        }
+      } else {
+        if (scrolled) {
+          header.classList.add("shadow-lg", "bg-forest-deep/95");
+        } else {
+          header.classList.remove("shadow-lg", "bg-forest-deep/95");
+        }
+      }
+    }
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+  }
+
+  function initParallaxAndProcessTimeline() {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const parallaxEls = document.querySelectorAll("[data-parallax]");
+    const timelineWrap = document.getElementById("process-timeline-wrapper");
+    const timelineFill = document.getElementById("process-timeline-fill");
+    if (!parallaxEls.length && (!timelineWrap || !timelineFill)) return;
+
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        if (window.innerWidth >= 1024 && parallaxEls.length) {
+          const vh = window.innerHeight;
+          parallaxEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const factor = parseFloat(el.getAttribute("data-parallax") || "0.05");
+            const offset = (rect.top + rect.height / 2 - vh / 2) * factor;
+            el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+          });
+        }
+        if (timelineWrap && timelineFill) {
+          const rect = timelineWrap.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const total = rect.height;
+          const progressed = Math.min(Math.max(vh * 0.65 - rect.top, 0), total);
+          const pct = total > 0 ? Math.round((progressed / total) * 100) : 0;
+          timelineFill.style.height = `${pct}%`;
+        }
+        ticking = false;
+      });
+    }
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     renderContactDetails();
     renderProducts();
     renderProcessStages();
     renderBag();
 
-    // Collection URL query filter (?category=Incense or ?category=Dhoop)
     if (document.getElementById("catalogue-products-grid")) {
       const catParam = new URLSearchParams(window.location.search).get("category");
       if (catParam === "Incense" || catParam === "Dhoop") {
@@ -847,34 +934,9 @@
     }
 
     initOrderPage();
-
-    // Announcement bar dismiss
-    const bar = document.getElementById("announcement-bar");
-    const dismissBtn = document.getElementById("dismiss-announcement-btn");
-    try {
-      if (bar && sessionStorage.getItem(STORAGE_KEYS.announcementDismissed) === "1") {
-        bar.classList.add("hidden");
-      }
-    } catch (_err) {}
-    if (dismissBtn && bar) {
-      dismissBtn.addEventListener("click", () => {
-        bar.classList.add("hidden");
-        try {
-          sessionStorage.setItem(STORAGE_KEYS.announcementDismissed, "1");
-        } catch (_err) {}
-      });
-    }
-
-    // Scroll header polish
-    window.addEventListener("scroll", () => {
-      const header = document.getElementById("main-header");
-      if (!header) return;
-      if (window.scrollY > 40) {
-        header.classList.add("shadow-lg", "bg-forest-deep/95");
-      } else {
-        header.classList.remove("shadow-lg", "bg-forest-deep/95");
-      }
-    });
+    initScrollHeader();
+    initScrollReveals();
+    initParallaxAndProcessTimeline();
 
     // Mobile menu
     const mobileMenu = document.getElementById("mobile-menu-overlay");
@@ -935,7 +997,7 @@
       });
     }
 
-    // Delegated Product & Bag clicks
+    // Delegated Product, Bag & Social clicks
     document.body.addEventListener("click", (e) => {
       const openProdEl = e.target.closest("[data-open-prod]");
       if (openProdEl) {
@@ -968,7 +1030,7 @@
       if (socialPending) {
         const chKey = socialPending.getAttribute("data-social-pending");
         const chLabel = chKey === "instagram" ? "Instagram" : "YouTube";
-        showToast(`Official ${chLabel} URL will be linked in config/site.config.js once launched`);
+        showToast(`Official PUNARVA ${chLabel} channel launching soon`);
       }
     });
 
@@ -991,15 +1053,6 @@
       modalAddBtn.addEventListener("click", () => {
         if (activeProductModalId) addToBag(activeProductModalId, false);
         closeProductModal();
-      });
-    }
-
-    const modalEditBtn = document.getElementById("modal-edit-sku-btn");
-    if (modalEditBtn) {
-      modalEditBtn.addEventListener("click", () => {
-        const idToEdit = activeProductModalId;
-        closeProductModal();
-        openConfigDrawer(idToEdit);
       });
     }
 
@@ -1033,22 +1086,22 @@
 
     const ritualMoods = {
       dawn: {
-        tag: "Recommended Ritual · PUNARVA Incense",
-        title: "PUNARVA Floral Incense Sticks — Ivory Edition",
-        desc: "Ideal for early-morning stillness beside an open window. Crafted from recycled post-ritual temple flowers in our ivory 20-stick box.",
+        tag: "Recommended Ritual · Incense Sticks",
+        title: "Floral Incense Sticks — Ivory Edition",
+        desc: "Ideal for early-morning stillness beside an open window. Crafted with 50% recycled dried temple flower powder, jigat, tulsi, and clove.",
         id: "floral-incense-ivory-box",
       },
       dusk: {
-        tag: "Recommended Ritual · PUNARVA Dhoop",
-        title: "PUNARVA Sandalwood Dhoop Cones — Earth Edition",
-        desc: "Crafted for evening grounding. Twelve sandalwood botanical dhoop cones made from recycled temple flowers in our earth-toned box.",
+        tag: "Recommended Ritual · Botanical Dhoop",
+        title: "Sandalwood Botanical Dhoop — Earth Edition",
+        desc: "Suited for evening grounding—12 sandalwood dhoop cones crafted from recycled temple flowers in our earth-toned carton.",
         id: "sandalwood-dhoop-earth-box",
       },
       sanctuary: {
-        tag: "Recommended Ritual · PUNARVA Dhoop",
-        title: "PUNARVA Sandalwood Dhoop Cones — Ivory Edition",
-        desc: "Warm sandalwood and temple floral undertones suited for reading, quiet reflection, and calm indoor spaces.",
-        id: "sandalwood-dhoop-ivory-box",
+        tag: "Recommended Ritual · Incense Sticks",
+        title: "Floral Incense Sticks — Earth Edition",
+        desc: "Rich sandalwood, dried rose petal, agarwood, and frankincense undertones suited for reading and calm indoor spaces.",
+        id: "floral-incense-earth-box",
       },
     };
 
@@ -1103,84 +1156,6 @@
       });
     }
 
-    // Configurator Drawer Triggers
-    [
-      "open-config-top-btn",
-      "home-edit-specs-btn",
-      "collection-open-config-btn",
-      "banner-open-config-btn",
-      "footer-open-config-btn",
-    ].forEach((btnId) => {
-      const el = document.getElementById(btnId);
-      if (el) el.addEventListener("click", () => openConfigDrawer());
-    });
-
-    const mobileConfigBtn = document.getElementById("mobile-open-config-btn");
-    if (mobileConfigBtn && mobileMenu) {
-      mobileConfigBtn.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        mobileMenu.classList.remove("flex");
-        openConfigDrawer();
-      });
-    }
-
-    const closeCfgBtn = document.getElementById("close-config-drawer-btn");
-    if (closeCfgBtn) {
-      closeCfgBtn.addEventListener("click", () => {
-        const d = document.getElementById("config-drawer");
-        d.classList.add("hidden");
-        d.classList.remove("flex");
-      });
-    }
-
-    const cfgSelector = document.getElementById("cfg-product-selector");
-    if (cfgSelector) {
-      cfgSelector.addEventListener("change", (e) => {
-        populateProductConfigFields(e.target.value);
-      });
-    }
-
-    const cfgSaveBtn = document.getElementById("cfg-save-btn");
-    if (cfgSaveBtn) cfgSaveBtn.addEventListener("click", saveConfigChanges);
-
-    const cfgResetBtn = document.getElementById("cfg-reset-btn");
-    if (cfgResetBtn) {
-      cfgResetBtn.addEventListener("click", () => {
-        SITE_CONFIG = clone(DEFAULT_CONFIG);
-        try {
-          localStorage.removeItem(STORAGE_KEYS.config);
-        } catch (_err) {}
-        openConfigDrawer();
-        renderContactDetails();
-        renderProducts();
-        renderBag();
-        renderOrderPageItems();
-        showToast("Reset to default PUNARVA configuration");
-      });
-    }
-
-    const cfgCopyBtn = document.getElementById("cfg-copy-json-btn");
-    if (cfgCopyBtn) {
-      cfgCopyBtn.addEventListener("click", async () => {
-        const jsonStr = JSON.stringify(SITE_CONFIG, null, 2);
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(jsonStr);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = jsonStr;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
-          showToast("Copied configuration JSON to clipboard");
-        } catch (_err) {
-          showToast("Unable to access clipboard automatically");
-        }
-      });
-    }
-
     // Legal Modal
     const legalModal = document.getElementById("legal-modal");
     const openLegalBtn = document.getElementById("footer-open-legal-btn");
@@ -1203,20 +1178,17 @@
       if (e.key !== "Escape") return;
       closeProductModal();
       closeRitualFinder();
-      [mobileMenu, bagDrawer, legalModal, document.getElementById("config-drawer")].forEach(
-        (panel) => {
-          if (panel && !panel.classList.contains("hidden")) {
-            panel.classList.add("hidden");
-            panel.classList.remove("flex");
-          }
+      [mobileMenu, bagDrawer, legalModal].forEach((panel) => {
+        if (panel && !panel.classList.contains("hidden")) {
+          panel.classList.add("hidden");
+          panel.classList.remove("flex");
         }
-      );
+      });
     });
 
     // Contact Enquiry Form
     const contactForm = document.getElementById("contact-enquiry-form");
     if (contactForm) {
-      // Prefill if redirected from Ritual Bag (?from=bag)
       if (new URLSearchParams(window.location.search).get("from") === "bag") {
         const summaryLines = [];
         Object.keys(ritualBag).forEach((id) => {
@@ -1226,11 +1198,10 @@
           }
         });
         if (summaryLines.length > 0) {
-          const msgBox = document.getElementById("enq-message");
-          msgBox.value =
-            "Hello PUNARVA,\n\nI would like to enquire about the following Ritual Selection:\n" +
+          document.getElementById("enq-message").value =
+            "Hello PUNARVA,\n\nI would like to enquire about pricing and availability for:\n" +
             summaryLines.join("\n") +
-            "\n\nPlease share product pricing and availability details.";
+            "\n\nThank you.";
         }
       }
 
@@ -1258,23 +1229,24 @@
         }
 
         const targetEmail = SITE_CONFIG.contact.email || "punarvaflorals@gmail.com";
-        const emailTitle = subject ? `PUNARVA — ${subject} (${name})` : `PUNARVA Enquiry — ${type} (${name})`;
-        const mailSubject = encodeURIComponent(emailTitle);
+        const mailSubject = encodeURIComponent(
+          subject ? `PUNARVA — ${subject} (${name})` : `PUNARVA Enquiry — ${type} (${name})`
+        );
         const mailBody = encodeURIComponent(
-          `Name: ${name}\nEmail: ${email}\nSubject: ${subject || type}\nCategory: ${type}\nLocation/Organisation: ${loc || "Not specified"}\n\nMessage:\n${msg}`
+          `Name: ${name}\nEmail: ${email}\nCategory: ${type}\nOrganisation/City: ${loc || "Not specified"}\nSubject: ${subject || type}\n\nMessage:\n${msg}`
         );
 
         feedback.className =
           "p-5 text-xs border border-forest bg-forest/10 text-charcoal block space-y-2";
         feedback.innerHTML =
-          '<div class="font-semibold text-forest uppercase tracking-nav text-[10px]">Enquiry Validated &amp; Ready</div>' +
-          `<p>Thank you, <strong>${escapeHtml(name)}</strong>. Your inquiry regarding <em>${escapeHtml(subject || type)}</em> is ready to send to PUNARVA.</p>` +
+          '<div class="font-semibold text-forest uppercase tracking-nav text-[10px]">Enquiry Prepared</div>' +
+          `<p>Thank you, <strong>${escapeHtml(name)}</strong>. Your message regarding <em>${escapeHtml(subject || type)}</em> is formatted. Please click below to send it via your email client to PUNARVA.</p>` +
           '<div class="pt-2">' +
           `<a href="mailto:${escapeHtml(targetEmail)}?subject=${mailSubject}&body=${mailBody}" class="inline-block px-5 py-2.5 bg-forest text-ivory text-[10px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">` +
-          `Open Email Client (${escapeHtml(targetEmail)}) →` +
+          `Send via Email (${escapeHtml(targetEmail)}) →` +
           "</a>" +
           "</div>";
-        showToast("Enquiry prepared for dispatch");
+        showToast("Enquiry formatted for email");
       });
     }
   });

@@ -7,33 +7,13 @@
   </a>
 
   <!-- =====================================================================
-       TASTEFUL TOP ANNOUNCEMENT STRIP
-       ===================================================================== -->
-  <div id="announcement-bar" class="bg-forest-deep text-ivory/90 text-[11px] tracking-nav uppercase py-2.5 px-4 border-b border-gold/20 transition-all duration-300 z-50">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <span class="hidden sm:inline-block text-gold/90">Mysuru, Karnataka</span>
-      <p id="announcement-text" class="text-center mx-auto truncate">
-        Sacred Origins. Renewed Purpose. · Botanical Incense &amp; Dhoop Crafted in Mysuru
-      </p>
-      <div class="flex items-center gap-4 shrink-0">
-        <button id="open-config-top-btn" type="button" class="text-[10px] tracking-nav uppercase text-gold hover:text-ivory transition-colors underline underline-offset-4" title="Edit Central Brand & Product Configuration">
-          Studio Config
-        </button>
-        <button id="dismiss-announcement-btn" type="button" class="text-ivory/75 hover:text-ivory transition-colors" aria-label="Dismiss announcement">
-          ✕
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
        PRIMARY NAVIGATION BAR
        ===================================================================== -->
-  <header id="main-header" class="sticky top-0 left-0 right-0 z-40 transition-all duration-500 bg-forest/95 backdrop-blur-md text-ivory border-b border-ivory/10">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+  <header id="main-header" data-header-mode="{{HEADER_MODE}}" class="{{HEADER_CLASS}} z-40 transition-all duration-500 text-ivory border-b">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
 
-      <!-- Official PUNARVA Logo (Actual Transparent Asset on Contrast-Safe Ivory Crest) -->
-      <a href="/" id="nav-logo-link" class="group flex items-center gap-3.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="PUNARVA Home">
+      <!-- Official PUNARVA Logo -->
+      <a href="/" id="nav-logo-link" class="group flex items-center gap-3.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold animate-logo-reveal" aria-label="PUNARVA Home">
         <div id="brand-logo-container" class="flex items-center gap-3.5">
           <div class="bg-ivory p-1 border border-gold/50 shrink-0 shadow-sm transition-transform duration-500 group-hover:scale-[1.03]">
             <picture>
@@ -56,42 +36,40 @@
 
       <!-- Desktop Navigation Links -->
       <nav class="hidden lg:flex items-center gap-7 xl:gap-9" aria-label="Primary Navigation">
-        <a href="/" data-nav-key="home" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_home}}">
+        <a href="/" data-nav-key="home" class="nav-item relative text-[11px] uppercase tracking-nav py-1.5 transition-colors {{NAV_ACTIVE_home}}">
           Home
         </a>
-        <a href="/our-story" data-nav-key="story" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_story}}">
+        <a href="/our-story" data-nav-key="story" class="nav-item relative text-[11px] uppercase tracking-nav py-1.5 transition-colors {{NAV_ACTIVE_story}}">
           Our Story
         </a>
-        <a href="/collection" data-nav-key="collection" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_collection}}">
+        <a href="/collection" data-nav-key="collection" class="nav-item relative text-[11px] uppercase tracking-nav py-1.5 transition-colors {{NAV_ACTIVE_collection}}">
           Collection
         </a>
-        <a href="/our-process" data-nav-key="process" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_process}}">
+        <a href="/our-process" data-nav-key="process" class="nav-item relative text-[11px] uppercase tracking-nav py-1.5 transition-colors {{NAV_ACTIVE_process}}">
           Our Process
         </a>
-        <a href="/sustainability" data-nav-key="sustainability" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_sustainability}}">
+        <a href="/sustainability" data-nav-key="sustainability" class="nav-item relative text-[11px] uppercase tracking-nav py-1.5 transition-colors {{NAV_ACTIVE_sustainability}}">
           Sustainability
         </a>
-        <a href="/contact" data-nav-key="contact" class="nav-item text-[11px] uppercase tracking-nav py-1 transition-colors {{NAV_ACTIVE_contact}}">
+        <a href="/contact" data-nav-key="contact" class="nav-item relative text-[11px] uppercase tracking-nav py-1.5 transition-colors {{NAV_ACTIVE_contact}}">
           Contact
         </a>
       </nav>
 
-      <!-- Right Utility Controls: Ritual Finder, Shopping Bag & Mobile Menu Trigger -->
+      <!-- Right Utility Controls: Ritual Guide, Ritual Selection Bag & Mobile Menu Trigger -->
       <div class="flex items-center gap-3 sm:gap-4">
-        <button id="open-ritual-finder-btn" type="button" class="hidden sm:inline-flex items-center gap-2 text-[10px] uppercase tracking-nav px-3.5 py-2 border border-gold/40 text-ivory hover:bg-gold hover:text-forest-deep transition-all duration-300">
+        <button id="open-ritual-finder-btn" type="button" class="hidden sm:inline-flex items-center gap-2 text-[10px] uppercase tracking-nav px-3.5 py-2 border border-gold/45 text-ivory hover:bg-gold hover:text-forest-deep transition-all duration-300">
           <span>Ritual Guide</span>
         </button>
 
-        <!-- Restrained Shopping / Ritual Selection Bag Icon -->
         <button id="open-bag-btn" type="button" class="relative inline-flex items-center gap-2 py-2 px-2.5 text-ivory hover:text-gold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="Open Ritual Selection Bag">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
           </svg>
-          <span class="text-[11px] tracking-widest uppercase hidden md:inline">Ritual Bag</span>
+          <span class="text-[11px] tracking-widest uppercase hidden md:inline">Selection</span>
           <span id="bag-count-badge" class="w-5 h-5 rounded-full bg-gold text-forest-deep text-[10px] font-semibold flex items-center justify-center">0</span>
         </button>
 
-        <!-- Mobile Menu Toggle -->
         <button id="mobile-menu-open-btn" type="button" class="lg:hidden p-2 text-ivory hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -128,38 +106,33 @@
     </div>
 
     <nav class="my-auto py-8 flex flex-col gap-4" aria-label="Mobile Navigation">
-      <a href="/" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+      <a href="/" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors py-1">
         <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">01</span>Home
       </a>
-      <a href="/our-story" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+      <a href="/our-story" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors py-1">
         <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">02</span>Our Story
       </a>
-      <a href="/collection" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+      <a href="/collection" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors py-1">
         <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">03</span>The Collection
       </a>
-      <a href="/our-process" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+      <a href="/our-process" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors py-1">
         <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">04</span>Our Process
       </a>
-      <a href="/sustainability" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+      <a href="/sustainability" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors py-1">
         <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">05</span>Sustainability
       </a>
-      <a href="/contact" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors">
+      <a href="/contact" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-ivory hover:text-gold transition-colors py-1">
         <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">06</span>Contact &amp; Enquiries
       </a>
-      <a href="/order" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-gold hover:text-ivory transition-colors">
-        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">07</span>Order Request (Demo)
+      <a href="/order" class="mobile-nav-item text-left font-serif text-3xl sm:text-4xl text-gold hover:text-ivory transition-colors py-1">
+        <span class="text-xs font-sans tracking-nav text-gold/80 mr-4">07</span>Allocation Enquiry
       </a>
     </nav>
 
     <div class="border-t border-ivory/15 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-ivory/75">
       <p class="font-serif italic text-base text-gold">Sacred Origins. Renewed Purpose.</p>
-      <div class="flex items-center gap-6">
-        <button id="mobile-open-ritual-btn" type="button" class="uppercase tracking-nav text-[11px] text-ivory hover:text-gold underline underline-offset-4">
-          Find Your Ritual
-        </button>
-        <button id="mobile-open-config-btn" type="button" class="uppercase tracking-nav text-[11px] text-gold hover:text-ivory underline underline-offset-4">
-          Studio Configurator
-        </button>
-      </div>
+      <button id="mobile-open-ritual-btn" type="button" class="uppercase tracking-nav text-[11px] text-ivory hover:text-gold underline underline-offset-4 text-left">
+        Find Your Ritual
+      </button>
     </div>
   </div>

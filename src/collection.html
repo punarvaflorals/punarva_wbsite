@@ -9,30 +9,23 @@
   <main id="app-main" class="flex-grow">
     <section class="py-16 sm:py-24 bg-forest text-ivory">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
+        <div data-reveal>
           <div class="inline-flex items-center gap-3 mb-4">
             <span class="w-6 h-[1px] bg-gold"></span>
             <span class="text-[11px] uppercase tracking-nav text-gold">The Collection</span>
           </div>
           <h1 class="font-serif text-4xl sm:text-6xl text-ivory">Botanical Fragrance Offerings</h1>
           <p class="mt-4 text-sm sm:text-base text-ivory/85 font-light max-w-2xl leading-relaxed">
-            Explore PUNARVA flower-based incense sticks and botanical dhoop cones made using recovered post-ritual temple flowers in Mysuru. Select any edition to inspect details or test our demonstration ordering flow.
+            Four considered editions—Floral Incense Sticks and Sandalwood Botanical Dhoop—crafted in Mysuru from recovered post-ritual temple flowers.
           </p>
         </div>
-        <div class="shrink-0 flex flex-wrap gap-3">
+        <div class="shrink-0" data-reveal data-reveal-delay="120">
           <a
             href="/order"
-            class="px-5 py-3 bg-gold text-forest-deep text-[11px] uppercase tracking-nav font-medium hover:bg-ivory transition-colors"
+            class="inline-block px-6 py-3.5 bg-gold text-forest-deep text-[11px] uppercase tracking-nav font-medium hover:bg-ivory transition-colors"
           >
-            Demo Order Page →
+            Allocation &amp; Pricing Enquiry →
           </a>
-          <button
-            id="collection-open-config-btn"
-            type="button"
-            class="px-5 py-3 border border-gold text-gold text-[11px] uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors"
-          >
-            Customize Product Data
-          </button>
         </div>
       </div>
     </section>
@@ -43,45 +36,44 @@
         <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-charcoal/10">
           <div class="flex flex-wrap items-center gap-2 sm:gap-3" role="group" aria-label="Filter offerings by category">
             <button type="button" data-cat-btn="All" class="cat-filter-btn px-5 py-2.5 text-xs uppercase tracking-nav bg-forest text-ivory transition-colors">
-              All Offerings
+              All Editions
             </button>
             <button type="button" data-cat-btn="Incense" class="cat-filter-btn px-5 py-2.5 text-xs uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10 transition-colors">
-              PUNARVA Incense
+              Incense Sticks
             </button>
             <button type="button" data-cat-btn="Dhoop" class="cat-filter-btn px-5 py-2.5 text-xs uppercase tracking-nav bg-cream text-charcoal hover:bg-forest/10 transition-colors">
-              PUNARVA Dhoop
+              Botanical Dhoop
             </button>
           </div>
           <p id="collection-count-label" class="text-xs uppercase tracking-editorial text-charcoal-muted">
-            Showing Botanical Editions
+            Showing 4 Editions
           </p>
         </div>
 
         <!-- Catalogue Product Grid -->
         <div id="catalogue-products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
-          <!-- Static SEO Noscript / Initial Crawl Content -->
           <noscript>
             <div class="p-6 bg-cream border border-charcoal/15">
-              <h2 class="font-serif text-2xl text-charcoal">PUNARVA Floral Incense Sticks &amp; Sandalwood Dhoop Cones</h2>
+              <h2 class="font-serif text-2xl text-charcoal">PUNARVA Four Botanical Editions</h2>
               <p class="text-sm text-charcoal/80 mt-2">
-                Our product collection features PUNARVA Floral Incense Sticks (Earth &amp; Ivory Editions, 20 sticks) and PUNARVA Sandalwood Dhoop Cones (Earth &amp; Ivory Editions, 12 cones), crafted from recycled post-ritual temple flowers in Mysuru. Please enable JavaScript for interactive filtering and demo ordering, or email punarvaflorals@gmail.com.
+                Our collection features Floral Incense Sticks (Ivory Edition &amp; Earth Edition, 20 sticks) and Sandalwood Botanical Dhoop (Ivory Edition &amp; Earth Edition, 12 cones), crafted from recycled post-ritual temple flowers in Mysuru. Please contact punarvaflorals@gmail.com for pricing and allocation enquiries.
               </p>
             </div>
           </noscript>
         </div>
 
-        <!-- Curated Studio & Temple Field Visuals -->
+        <!-- Curated Studio & Field Visuals -->
         <div class="mt-20 pt-14 border-t border-charcoal/10">
-          <div class="max-w-2xl mb-10">
+          <div class="max-w-2xl mb-10" data-reveal>
             <span class="text-[10px] uppercase tracking-nav text-gold font-semibold">Studio &amp; Field Visuals</span>
             <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-1">Crafted Offerings in Frame</h2>
             <p class="text-xs sm:text-sm text-charcoal/80 font-light mt-2 leading-relaxed">
-              From studio editions of our four botanical boxes to field photographs captured on carved sandstone and weathered wood in Mysuru.
+              Genuine photography of our archival botanical cartons resting on carved sandstone and natural timber.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <figure class="bg-cream/40 border border-charcoal/10 overflow-hidden">
+            <figure class="editorial-card bg-cream/40 border border-charcoal/10 overflow-hidden" data-reveal-mask>
               <div class="editorial-img-wrap aspect-[4/5] bg-cream">
                 <picture>
                   <source srcset="/images/editorial/punarva-collection-lineup-stone.webp" type="image/webp" />
@@ -101,7 +93,7 @@
               </figcaption>
             </figure>
 
-            <figure class="bg-cream/40 border border-charcoal/10 overflow-hidden">
+            <figure class="editorial-card bg-cream/40 border border-charcoal/10 overflow-hidden" data-reveal-mask>
               <div class="editorial-img-wrap aspect-[4/5] bg-cream">
                 <picture>
                   <source srcset="/images/editorial/punarva-real-incense-boxes-temple-stone.webp" type="image/webp" />
@@ -121,7 +113,7 @@
               </figcaption>
             </figure>
 
-            <figure class="bg-cream/40 border border-charcoal/10 overflow-hidden">
+            <figure class="editorial-card bg-cream/40 border border-charcoal/10 overflow-hidden" data-reveal-mask>
               <div class="editorial-img-wrap aspect-[4/5] bg-cream">
                 <picture>
                   <source srcset="/images/editorial/punarva-real-incense-boxes-bench.webp" type="image/webp" />
@@ -141,23 +133,6 @@
               </figcaption>
             </figure>
           </div>
-        </div>
-
-        <!-- Transparent Commercial Status Banner -->
-        <div class="mt-16 p-6 sm:p-8 bg-cream/60 border border-charcoal/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div>
-            <span class="text-[10px] uppercase tracking-nav text-forest font-semibold">Demonstration Storefront &amp; Configurable Specs</span>
-            <p class="text-xs sm:text-sm text-charcoal/85 mt-1 font-light leading-relaxed">
-              Verified product photographs and descriptions are displayed above. Unconfirmed fields—such as final retail pricing, exact net weights, and complete ingredient lists—are marked clearly and can be updated centrally in <code class="font-mono text-xs">config/site.config.js</code> or previewed in the Studio Configurator.
-            </p>
-          </div>
-          <button
-            id="banner-open-config-btn"
-            type="button"
-            class="shrink-0 px-5 py-2.5 bg-charcoal text-ivory text-[11px] uppercase tracking-nav hover:bg-forest transition-colors"
-          >
-            Open Data Editor
-          </button>
         </div>
       </div>
     </section>

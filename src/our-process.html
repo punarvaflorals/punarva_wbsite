@@ -8,7 +8,7 @@
 
   <main id="app-main" class="flex-grow">
     <section class="py-16 sm:py-24 bg-charcoal text-ivory border-b border-ivory/10">
-      <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12" data-reveal>
         <div class="inline-flex items-center gap-3 mb-4">
           <span class="w-6 h-[1px] bg-gold"></span>
           <span class="text-[11px] uppercase tracking-nav text-gold">Our Process · Six Stages of Craft</span>
@@ -17,14 +17,31 @@
           Discipline in every detail.
         </h1>
         <p class="mt-4 text-sm sm:text-base text-ivory/85 font-light max-w-2xl leading-relaxed">
-          A transparent look at how post-ritual temple floral offerings are collected, segregated, dried, milled, blended, and packaged into botanical incense sticks and dhoop in Mysuru.
+          Follow the documentary journey of how recovered temple blossoms are gathered, sorted by hand, dried, milled, blended, and packaged into PUNARVA incense sticks and botanical dhoop in Mysuru.
         </p>
       </div>
     </section>
 
     <section class="py-20 sm:py-28 bg-ivory text-charcoal">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div id="process-steps-container" class="space-y-12"></div>
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative">
+        <!-- Animated Scroll-Responsive Progress Timeline Rail (Desktop) -->
+        <div id="process-timeline-wrapper" class="relative lg:pl-12">
+          <div class="hidden lg:block absolute left-3 top-4 bottom-8 w-[2px] bg-charcoal/10" aria-hidden="true">
+            <div id="process-timeline-fill" class="w-full bg-gold transition-[height] duration-150 ease-out" style="height: 0%;"></div>
+          </div>
+
+          <div id="process-steps-container" class="space-y-14"></div>
+        </div>
+
+        <div class="mt-16 pt-10 border-t border-charcoal/10 flex flex-col sm:flex-row items-center justify-between gap-6" data-reveal>
+          <div>
+            <p class="font-serif text-3xl text-charcoal">Experience the finished craft.</p>
+            <p class="text-xs text-charcoal-muted mt-1">Inspect our four botanical editions and their verified compositions.</p>
+          </div>
+          <a href="/collection" class="px-8 py-4 bg-forest text-ivory text-xs uppercase tracking-nav hover:bg-gold hover:text-forest-deep transition-colors">
+            Explore the Collection →
+          </a>
+        </div>
       </div>
     </section>
   </main>

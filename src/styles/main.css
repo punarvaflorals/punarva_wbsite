@@ -4,9 +4,12 @@
 
 :root {
   --color-forest: #173D30;
+  --color-forest-deep: #102B22;
   --color-ivory: #F7F1E5;
   --color-cream: #EDE2CF;
   --color-gold: #B89552;
+  --color-marigold: #C98A3A;
+  --color-terracotta: #9E5A42;
   --color-charcoal: #302820;
   --color-botanical: #8B9B7C;
 }
@@ -35,39 +38,42 @@
   }
 }
 
+/* =========================================================
+   LUXURY MOTION SYSTEM
+   ========================================================= */
+
 /* Subtle Hero Zoom Animation */
 @keyframes heroSlowZoom {
   0% {
-    transform: scale(1);
+    transform: scale(1.06);
   }
   100% {
-    transform: scale(1.07);
+    transform: scale(1);
   }
 }
 
 .animate-hero-zoom {
-  animation: heroSlowZoom 26s ease-out forwards;
+  animation: heroSlowZoom 22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform;
 }
 
-/* Gentle Smoke Drift SVG Animation */
-@keyframes smokeDrift {
-  0%,
+/* Elegant Logo Reveal on Load */
+@keyframes logoReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
   100% {
-    transform: translateY(0px) translateX(0px);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translateY(-8px) translateX(4px);
-    opacity: 0.85;
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-.animate-smoke {
-  animation: smokeDrift 9s ease-in-out infinite;
+.animate-logo-reveal {
+  animation: logoReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Reveal Animations */
+/* Hero Staggered Editorial Text Reveal */
 @keyframes fadeRise {
   from {
     opacity: 0;
@@ -80,20 +86,115 @@
 }
 
 .reveal-up {
-  animation: fadeRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  animation: fadeRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .delay-100 {
   animation-delay: 0.12s;
 }
 .delay-200 {
-  animation-delay: 0.24s;
+  animation-delay: 0.26s;
 }
 .delay-300 {
-  animation-delay: 0.36s;
+  animation-delay: 0.4s;
 }
 .delay-400 {
-  animation-delay: 0.48s;
+  animation-delay: 0.54s;
+}
+.delay-500 {
+  animation-delay: 0.68s;
+}
+
+/* Scroll-Triggered Reveals (Progressive enhancement via .js-ready on <html>) */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Editorial Image Reveal Mask */
+.js-ready [data-reveal-mask] {
+  clip-path: inset(0 0 12% 0);
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    clip-path 1.15s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.9s ease-out,
+    transform 1.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.js-ready [data-reveal-mask].is-visible {
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Signature Brand Animation: Delicate Incense Smoke Thread */
+@keyframes smokeDrift {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) scaleY(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translateY(-12px) translateX(5px) scaleY(1.04);
+    opacity: 0.72;
+  }
+}
+
+.animate-smoke {
+  animation: smokeDrift 10s ease-in-out infinite;
+}
+
+/* Signature Brand Animation: Sparse Botanical Petal Drift */
+@keyframes petalDriftA {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.35;
+  }
+  82% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(28px, 110px, 0) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petalDriftB {
+  0% {
+    transform: translate3d(0, -8px, 0) rotate(8deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.28;
+  }
+  80% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate3d(-24px, 95px, 0) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal-a {
+  animation: petalDriftA 16s ease-in-out infinite;
+}
+
+.animate-petal-b {
+  animation: petalDriftB 19s ease-in-out 4s infinite;
 }
 
 /* Editorial Image Hover Scale */
@@ -106,6 +207,19 @@
 }
 .editorial-img-wrap:hover img {
   transform: scale(1.045);
+}
+
+/* Refined Card Elevation */
+.editorial-card {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px -20px rgba(16, 43, 34, 0.16);
 }
 
 /* Custom Scrollbar */
@@ -123,20 +237,13 @@
   background: #173D30;
 }
 
-/* Respect Reduced Motion Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .animate-hero-zoom {
-    transform: scale(1) !important;
-    animation: none !important;
-  }
+/* Horizontal Timeline Scrollbar Subtle Hide on Desktop */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Subtle Paper Grain Overlay */
@@ -166,4 +273,31 @@
 }
 .luxury-link:hover::after {
   transform: scaleX(1);
+}
+
+/* Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-hero-zoom,
+  .reveal-up,
+  .animate-logo-reveal,
+  .js-ready [data-reveal],
+  .js-ready [data-reveal-mask] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+  .animate-smoke,
+  .animate-petal-a,
+  .animate-petal-b {
+    animation: none !important;
+  }
 }

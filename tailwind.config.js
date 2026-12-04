@@ -25,6 +25,14 @@ export default {
           light: "#CDB076",
           muted: "#9E7E40",
         },
+        marigold: {
+          DEFAULT: "#C98A3A",
+          muted: "#B5782E",
+        },
+        terracotta: {
+          DEFAULT: "#9E5A42",
+          soft: "#B8745B",
+        },
         charcoal: {
           DEFAULT: "#302820",
           muted: "#5A4E43",

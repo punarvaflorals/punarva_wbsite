@@ -31,7 +31,7 @@ function buildFooterSocialHtml() {
       if (ch.url && ch.url.trim()) {
         return `<a href="${escapeHtmlAttr(ch.url.trim())}" target="_blank" rel="noopener noreferrer" aria-label="PUNARVA on ${escapeHtmlAttr(ch.label)}" class="inline-flex items-center gap-2 px-3 py-1.5 border border-gold/40 text-ivory hover:bg-gold hover:text-forest-deep transition-colors">${icon}<span>${escapeHtmlAttr(ch.label)}</span></a>`;
       }
-      return `<button type="button" data-social-pending="${escapeHtmlAttr(ch.key)}" aria-label="${escapeHtmlAttr(ch.label)} (Configurable)" class="inline-flex items-center gap-2 px-3 py-1.5 border border-ivory/20 text-ivory/80 hover:border-gold hover:text-gold transition-colors">${icon}<span>${escapeHtmlAttr(ch.label)}</span></button>`;
+      return `<button type="button" data-social-pending="${escapeHtmlAttr(ch.key)}" aria-label="PUNARVA ${escapeHtmlAttr(ch.label)} (Launching soon)" class="inline-flex items-center gap-2 px-3 py-1.5 border border-ivory/20 text-ivory/80 hover:border-gold hover:text-gold transition-colors">${icon}<span>${escapeHtmlAttr(ch.label)}</span></button>`;
     })
     .join("\n            ");
 }
@@ -121,7 +121,7 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
       process: "Our Process",
       sustainability: "Sustainability",
       contact: "Contact & Enquiries",
-      order: "Demo Order Request",
+      order: "Allocation Enquiry",
     };
     graph.push({
       "@type": "BreadcrumbList",
@@ -142,7 +142,6 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
     });
   }
 
-  // Add verified Product structured data on Collection page (and Home featured collection)
   if (pageKey === "collection" || pageKey === "home") {
     const productItems = SITE_CONFIG.products.map((prod, idx) => {
       const productEntity = {
@@ -166,7 +165,6 @@ function buildJsonLd(pageKey, pageMeta, canonicalUrl) {
         material: "Recovered post-ritual temple flowers and natural botanical binders",
       };
 
-      // Only emit Offer price when genuinely confirmed (never fabricate prices)
       if (typeof prod.price === "number" && prod.price > 0) {
         productEntity.offers = {
           "@type": "Offer",
@@ -206,6 +204,7 @@ function generateSeoFiles() {
   const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /order
+Disallow: /admin
 
 Sitemap: ${siteUrl}/sitemap.xml
 `;
@@ -245,9 +244,12 @@ function punarvaTemplatePlugin() {
     },
     configureServer(server) {
       generateSeoFiles();
-      // Support Vercel-style clean URLs during local `vite` dev server
       server.middlewares.use((req, _res, next) => {
         const cleanPath = (req.url || "/").split("?")[0];
+        if (cleanPath === "/admin") {
+          req.url = "/admin.html" + (req.url.includes("?") ? `?${req.url.split("?")[1]}` : "");
+          return next();
+        }
         const routeMatch = Object.values(SITE_CONFIG.pages).find(
           (p) => p.path !== "/" && cleanPath === p.path
         );
@@ -261,6 +263,14 @@ function punarvaTemplatePlugin() {
       order: "pre",
       handler(html, ctx) {
         const fileName = path.basename(ctx.filename || "index.html");
+        if (fileName === "admin.html") {
+          // Admin page is completely isolated from public customer partials
+          return html.replace(
+            "{{CONFIG_BOOTSTRAP}}",
+            `<script>window.__PUNARVA_SITE_CONFIG__ = ${JSON.stringify(SITE_CONFIG)};</script>`
+          );
+        }
+
         const pageKey = fileToPageKey[fileName] || "home";
         const pageMeta = SITE_CONFIG.pages[pageKey];
         const canonicalUrl =
@@ -289,7 +299,16 @@ function punarvaTemplatePlugin() {
           .replace("{{JSON_LD}}", jsonLd)
           .replace("{{CONFIG_BOOTSTRAP}}", configBootstrap);
 
-        let renderedHeader = headerPartial;
+        const isHome = pageKey === "home";
+        let renderedHeader = headerPartial
+          .replace("{{HEADER_MODE}}", isHome ? "hero" : "solid")
+          .replace(
+            "{{HEADER_CLASS}}",
+            isHome
+              ? "fixed top-0 left-0 right-0 bg-gradient-to-b from-[#12100E]/75 to-transparent border-transparent"
+              : "sticky top-0 left-0 right-0 bg-forest/95 backdrop-blur-md border-ivory/10"
+          );
+
         for (const k of ["home", "story", "collection", "process", "sustainability", "contact"]) {
           const activeClasses =
             k === pageKey ? "text-gold border-b border-gold" : "hover:text-gold";
@@ -327,6 +346,7 @@ export default defineConfig({
         sustainability: path.resolve(SRC_DIR, "sustainability.html"),
         contact: path.resolve(SRC_DIR, "contact.html"),
         order: path.resolve(SRC_DIR, "order.html"),
+        admin: path.resolve(SRC_DIR, "admin.html"),
       },
     },
   },

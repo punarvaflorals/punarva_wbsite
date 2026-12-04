@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /order
+Disallow: /admin
 
-Sitemap: https://punarva.vercel.app/sitemap.xml
+Sitemap: https://punarva-wbsite.vercel.app/sitemap.xml
