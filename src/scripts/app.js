@@ -592,13 +592,16 @@
     document.querySelectorAll("[data-card-gallery-target]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const prodId = btn.getAttribute("data-card-gallery-target");
+        const nextWebp = btn.getAttribute("data-gallery-webp");
         const nextSrc = btn.getAttribute("data-gallery-src");
         const nextAlt = btn.getAttribute("data-gallery-alt");
+        const mainWebp = document.getElementById(`card-main-webp-${prodId}`);
         const mainImg = document.getElementById(`card-main-img-${prodId}`);
         if (!mainImg || !nextSrc) return;
 
         mainImg.style.opacity = "0.35";
         setTimeout(() => {
+          if (mainWebp && nextWebp) mainWebp.srcset = nextWebp;
           mainImg.src = nextSrc;
           if (nextAlt) mainImg.alt = nextAlt;
           mainImg.style.opacity = "1";
