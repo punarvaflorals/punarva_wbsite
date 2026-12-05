@@ -273,6 +273,22 @@
           ? `₹${prod.price.toLocaleString("en-IN")}`
           : "";
     }
+    const modalDiscountEl = document.getElementById("modal-product-discount");
+    if (modalDiscountEl) {
+      if (
+        typeof prod.originalPrice === "number" &&
+        typeof prod.price === "number" &&
+        prod.originalPrice > prod.price &&
+        prod.price > 0
+      ) {
+        const pct = Math.round(((prod.originalPrice - prod.price) / prod.originalPrice) * 100);
+        modalDiscountEl.textContent = `${pct}% OFF`;
+        modalDiscountEl.classList.remove("hidden");
+      } else {
+        modalDiscountEl.textContent = "";
+        modalDiscountEl.classList.add("hidden");
+      }
+    }
     document.getElementById("modal-product-name").textContent = prod.name;
     document.getElementById("modal-product-desc").textContent = prod.description;
     document.getElementById("modal-product-notes").textContent = prod.notes;
