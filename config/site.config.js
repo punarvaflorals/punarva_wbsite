@@ -68,7 +68,8 @@ export const SITE_CONFIG = {
         "Floral Incense Sticks — Ivory Edition | Upcycled Temple Flower Incense | PUNARVA",
       seoDescription:
         "PUNARVA Floral Incense Sticks (Ivory Edition, 20 sticks) crafted with 50% recycled dried temple flower powder, jigat, coconut husk, tulsi, and clove in Mysuru.",
-      price: 169,
+      originalPrice: 169,
+      price: 99,
       priceCurrency: "INR",
       weight: "20 Sticks",
       specifications: {
@@ -149,7 +150,8 @@ export const SITE_CONFIG = {
         "Floral Incense Sticks — Earth Edition | Temple Flower & Sandalwood Incense | PUNARVA",
       seoDescription:
         "PUNARVA Floral Incense Sticks (Earth Edition, 20 sticks) crafted with 45% recycled dried temple flower powder, 18% sandalwood powder, rose petal, oud, and loban in Mysuru.",
-      price: 349,
+      originalPrice: 349,
+      price: 149,
       priceCurrency: "INR",
       weight: "20 Sticks",
       specifications: {
@@ -231,7 +233,8 @@ export const SITE_CONFIG = {
         "Sandalwood Botanical Dhoop — Ivory Edition (12 Cones) | Temple Flower Dhoop | PUNARVA",
       seoDescription:
         "PUNARVA Sandalwood Botanical Dhoop Cones (Ivory Edition, 12 cones) crafted from sandalwood and recycled post-ritual temple flowers in Mysuru.",
-      price: 149,
+      originalPrice: 149,
+      price: 99,
       priceCurrency: "INR",
       weight: "12 Cones",
       specifications: {
@@ -303,7 +306,8 @@ export const SITE_CONFIG = {
         "Sandalwood Botanical Dhoop — Earth Edition (12 Cones) | Temple Flower Dhoop | PUNARVA",
       seoDescription:
         "PUNARVA Sandalwood Botanical Dhoop Cones (Earth Edition, 12 cones) crafted from sandalwood and recycled post-ritual temple flowers in Mysuru.",
-      price: 299,
+      originalPrice: 299,
+      price: 149,
       priceCurrency: "INR",
       weight: "12 Cones",
       specifications: {

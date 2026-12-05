@@ -256,6 +256,16 @@
     document.getElementById("modal-product-status").textContent = prod.collectionTitle;
     const packBadgeEl = document.getElementById("modal-product-packbadge");
     if (packBadgeEl) packBadgeEl.textContent = prod.weight;
+    const modalOrigPriceEl = document.getElementById("modal-product-original-price");
+    if (modalOrigPriceEl) {
+      if (typeof prod.originalPrice === "number" && prod.originalPrice > 0) {
+        modalOrigPriceEl.textContent = `₹${prod.originalPrice.toLocaleString("en-IN")}`;
+        modalOrigPriceEl.classList.remove("hidden");
+      } else {
+        modalOrigPriceEl.textContent = "";
+        modalOrigPriceEl.classList.add("hidden");
+      }
+    }
     const modalPriceEl = document.getElementById("modal-product-price");
     if (modalPriceEl) {
       modalPriceEl.textContent =
